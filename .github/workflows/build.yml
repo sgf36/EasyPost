@@ -66,7 +66,28 @@ jobs:
         run: python -m pip install --upgrade pip && pip install -r requirements-dev.txt
 
       - name: Run tests
-        run: python -m pytest tests/ -v
+        shell: bash
+        run: |
+          # PySide6/Qt can segfault during process-exit cleanup on macOS CI
+          # runners ("QObject: shared QObject was deleted directly", SIGSEGV
+          # exit 139) AFTER every test has already passed. The segfault exit
+          # code replaces pytest's own exit code, making a green run red.
+          #
+          # --junitxml is flushed before cleanup runs, so the XML captures
+          # the real result. The || true prevents the crash from failing the
+          # step; the Python check reads the XML and exits 1 only when tests
+          # actually failed. An incomplete XML (mid-run crash) fails the parse
+          # and exits 1, so real crashes are not masked.
+          python -m pytest tests/ -v --junitxml=test-results.xml || true
+          python -c "
+          import xml.etree.ElementTree as ET, sys
+          tree = ET.parse('test-results.xml')
+          suite = tree.find('.//testsuite')
+          failures = int(suite.attrib.get('failures', 0))
+          errors = int(suite.attrib.get('errors', 0))
+          if failures + errors:
+              sys.exit(1)
+          "
 
       # Direct-download builds (macOS .dmg) enforce the Paddle license gate by
       # bundling this flag file; the Windows leg omits it so the Microsoft Store
@@ -307,6 +328,38 @@ jobs:
 
           security delete-keychain "$KEYCHAIN"
 
+      # After altool uploads the binary, Apple processes it (2-10 min). This
+      # step polls until the build is VALID, sets the "What's New" text from
+      # store_assets/RELEASE-NOTES-*.md, and submits for App Review.
+      - name: Submit Mac App Store build for review
+        if: matrix.os == 'macos-latest' && env.HAS_MAS_SIGNING == 'true' && github.event_name != 'pull_request'
+        timeout-minutes: 20
+        env:
+          HAS_MAS_SIGNING: ${{ secrets.MAS_CERTIFICATE_P12_BASE64 != '' }}
+          ASC_API_KEY_P8_BASE64: ${{ secrets.ASC_API_KEY_P8_BASE64 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          APP_VERSION="$(python3 -c 'import re,pathlib; print(re.search(r"APP_VERSION\s*=\s*\"([^\"]+)\"", pathlib.Path("app/config.py").read_text()).group(1))')"
+
+          # Extract "What's New" copy from the release notes (the blockquoted
+          # section under "Copy for the store listings").
+          WHATS_NEW="$(python3 -c "
+          import pathlib, re
+          notes = pathlib.Path('store_assets/RELEASE-NOTES-' + '$APP_VERSION' + '.md').read_text()
+          m = re.search(r'## Copy for the store listings.*?((?:^>.*\n?)+)', notes, re.DOTALL | re.MULTILINE)
+          if not m:
+              raise SystemExit('No store-listing copy found in RELEASE-NOTES-$APP_VERSION.md')
+          print(re.sub(r'^> ?', '', m.group(1), flags=re.MULTILINE).strip())
+          ")"
+
+          python3 packaging/mas/submit_for_review.py \
+            --version "$APP_VERSION" \
+            --build-number "$BUILD_NUMBER" \
+            --whats-new "$WHATS_NEW"
+
       # Packages dist/EasyPostDesktop/ (the PyInstaller output above) into
       # dist/EasyPostDesktop.msix for Microsoft Store submission via Partner
       # Center — see packaging/build_msix.py and README.
@@ -377,7 +430,7 @@ jobs:
       # CI-AZURE-SIGNING-SETUP.md before changing any of the three.
       - name: Azure login (OIDC) for signing
         if: matrix.os == 'windows-latest' && vars.AZURE_SIGNING_READY == 'true' && github.event_name != 'pull_request'
-        uses: azure/login@v2
+        uses: azure/login@v3
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
@@ -505,7 +558,7 @@ jobs:
         locale: ${{ fromJSON(needs.locales.outputs.list) }}
     runs-on: ${{ matrix.target.os }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'

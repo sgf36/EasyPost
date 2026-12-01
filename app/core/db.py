@@ -263,6 +263,9 @@ _COLUMN_MIGRATIONS = [
     # recording waited for the purchase to settle never reached History, and
     # this is what makes the backfill look at each of them once.
     ("batches", "shipments_recorded", "INTEGER NOT NULL DEFAULT 0"),
+    ("shipments", "scan_form_id", "TEXT"),
+    ("scan_forms", "local_form_path", "TEXT"),
+    ("shipments", "provider", "TEXT DEFAULT 'easypost'"),
 ]
 
 

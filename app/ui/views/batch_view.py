@@ -6,12 +6,14 @@ shipments come back with ``rates: []`` and ``selected_rate: None``, and
 carrier and service are declared up front through the ServicePicker instead.
 """
 
+import logging
 from pathlib import Path
 
-from PySide6.QtCore import QTimer
+from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
+    QCompleter,
     QGridLayout,
     QFileDialog,
     QFormLayout,
@@ -40,6 +42,7 @@ from app.services.batches import (
     batch_label_urls,
     bought_shipment_ids,
     buy_batch,
+    carrier_choices,
     create_batch,
     generate_batch_label,
     parse_import,
@@ -50,10 +53,12 @@ from app.services.batches import (
     revalidate,
     save_batch_locally,
     record_batch_shipments,
+    service_reference_rows,
     write_csv_template,
     write_xlsx_template,
 )
 from app.services.label_sheets import build_combined_labels
+from app.services.manifests import create_scan_form, save_scan_form_locally
 from app.services.packages import predefined_package_choices
 from app.ui.open_file import open_label
 from app.ui.widgets.async_worker import run_async
@@ -61,6 +66,8 @@ from app.ui.widgets.print_sheet_dialog import PrintSheetDialog
 from app.ui.widgets.purchase_confirm import confirm_if_production
 from app.ui.widgets.review_nudge import schedule_review_prompt
 from app.ui.widgets.service_picker import ServicePicker
+
+logger = logging.getLogger(__name__)
 
 # States EasyPost is still working through. Batch creation and purchase are both
 # asynchronous, so the app polls until the state settles rather than leaving the
@@ -156,15 +163,24 @@ class BatchView(QWidget):
         row = QHBoxLayout()
 
         self._from_combo = QComboBox()
-        # A combo will not shrink below the width of its longest address unless
-        # told it may, so in German — where "Vorlage herunterladen" and
-        # "Datei wählen…" are half again as long as their English labels — the
-        # row overflowed and cut the second button off the edge of the window.
-        # The address is the elastic part here; the buttons are not.
         self._from_combo.setMinimumContentsLength(12)
         self._from_combo.setSizeAdjustPolicy(
             QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon
         )
+        self._from_combo.setEditable(True)
+        self._from_combo.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
+        completer = self._from_combo.completer()
+        if completer is not None:
+            completer.setCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
+            completer.setFilterMode(Qt.MatchFlag.MatchContains)
+            completer.setCompletionMode(QCompleter.CompletionMode.PopupCompletion)
+        le = self._from_combo.lineEdit()
+        if le:
+            def _restore(c=self._from_combo):
+                idx = c.currentIndex()
+                if idx >= 0:
+                    c.setEditText(c.itemText(idx))
+            le.editingFinished.connect(_restore)
         template_btn = QPushButton(tr("batch_shipments.download_template_button"))
         template_btn.clicked.connect(self._on_download_template)
         browse_btn = QPushButton(tr("batch_shipments.choose_csv_button"))
@@ -179,11 +195,12 @@ class BatchView(QWidget):
 
     def _build_preview_group(self) -> QGroupBox:
         group = QGroupBox(tr("batch_shipments.preview_group_title"))
-        self._preview_table = QTableWidget(0, 4)
+        self._preview_table = QTableWidget(0, 5)
         self._preview_table.setHorizontalHeaderLabels([
             tr("batch_shipments.col_line"),
             tr("batch_shipments.col_to"),
             tr("batch_shipments.col_parcel"),
+            tr("batch_shipments.col_carrier_service"),
             tr("batch_shipments.col_errors"),
         ])
         self._preview_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
@@ -341,6 +358,10 @@ class BatchView(QWidget):
         self._export_sheet_btn.setEnabled(False)
         self._export_sheet_btn.clicked.connect(self._on_export_sheet)
 
+        self._manifest_btn = QPushButton(tr("batch_shipments.manifest_button"))
+        self._manifest_btn.setEnabled(False)
+        self._manifest_btn.clicked.connect(self._on_manifest)
+
         self._status_label = QLabel(tr("batch_shipments.no_batch_label"))
         self._status_label.setWordWrap(True)
 
@@ -362,6 +383,7 @@ class BatchView(QWidget):
             self._buy_batch_btn,
             self._generate_labels_btn,
             self._export_sheet_btn,
+            self._manifest_btn,
         )):
             row.addWidget(button, index // 3, index % 3)
 
@@ -436,7 +458,16 @@ class BatchView(QWidget):
         # must not touch a widget.
         carrier = self._service_picker.current_carrier()
         self._pending_task = run_async(
-            lambda: (write_xlsx_template(path, predefined_package_choices(carrier)), path)[1], self
+            lambda: (
+                write_xlsx_template(
+                    path,
+                    predefined_package_choices(carrier),
+                    carrier_dropdown=carrier_choices(),
+                    service_ref=service_reference_rows(),
+                ),
+                path,
+            )[1],
+            self,
         )
         self._pending_task.succeeded.connect(
             lambda saved: QMessageBox.information(
@@ -487,30 +518,41 @@ class BatchView(QWidget):
                     f"{row.fields.get('length','')}x{row.fields.get('width','')}"
                     f"x{row.fields.get('height','')} / {row.fields.get('weight','')}oz"
                 )
+            row_carrier = row.fields.get("carrier", "").strip()
+            row_service = row.fields.get("service", "").strip()
+            carrier_service = f"{row_carrier} / {row_service}" if row_carrier or row_service else ""
             self._preview_table.setItem(row_idx, 0, QTableWidgetItem(str(row.line_number)))
             self._preview_table.setItem(row_idx, 1, QTableWidgetItem(to_summary))
             self._preview_table.setItem(row_idx, 2, QTableWidgetItem(parcel_summary))
-            self._preview_table.setItem(row_idx, 3, QTableWidgetItem("; ".join(row.errors)))
+            self._preview_table.setItem(row_idx, 3, QTableWidgetItem(carrier_service))
+            self._preview_table.setItem(row_idx, 4, QTableWidgetItem("; ".join(row.errors)))
 
         self._valid_row_count = valid_count
         self._update_create_enabled()
 
+    def _all_rows_have_carrier_service(self) -> bool:
+        """True when every valid row specifies its own carrier and service."""
+        return all(
+            r.fields.get("carrier", "").strip() and r.fields.get("service", "").strip()
+            for r in self._parsed_rows if r.is_valid
+        )
+
     def _update_create_enabled(self) -> None:
-        """A batch can only be created once there is something to ship AND a
-        service to ship it by — without the latter the batch is created and then
-        cannot be bought at all, so the button stays disabled rather than
-        producing a dead batch."""
+        """A batch can only be created once there is something to ship AND
+        every row will have a carrier/service — either from the picker or from
+        the row's own columns."""
         rows_ready = getattr(self, "_valid_row_count", 0) > 0
-        # An international batch also needs its declaration signed. Without it
-        # the batch is created and every label fails at purchase, so the button
-        # stays disabled rather than producing a batch that cannot be bought —
-        # the same reasoning as the service picker above.
         declaration = self._declaration()
         customs_ready = declaration is None or (
             bool(declaration["customs_signer"]) and self._customs_certify_checkbox.isChecked()
         )
+        # The picker provides the fallback carrier/service. When every row
+        # carries its own, the picker is not needed.
+        service_ready = self._service_picker.is_complete() or (
+            rows_ready and self._all_rows_have_carrier_service()
+        )
         self._create_batch_btn.setEnabled(
-            rows_ready and self._service_picker.is_complete() and customs_ready
+            rows_ready and service_ready and customs_ready
         )
         # Rating needs a sender and a valid row, and an international one needs
         # its declaration too — the rated shipment carries the same customs_info
@@ -528,7 +570,7 @@ class BatchView(QWidget):
             return
 
         selection = self._service_picker.selection()
-        if selection is None:
+        if selection is None and not self._all_rows_have_carrier_service():
             QMessageBox.warning(
                 self,
                 tr("batch_shipments.missing_service_title"),
@@ -537,6 +579,7 @@ class BatchView(QWidget):
             return
 
         self._selection = selection
+
         self._create_batch_btn.setEnabled(False)
         self._label_prompt_shown = False
         self._label_urls = []
@@ -545,10 +588,10 @@ class BatchView(QWidget):
             lambda: create_batch(
                 from_id,
                 self._parsed_rows,
-                carrier=selection.carrier,
-                service=selection.service,
-                delivery_confirmation=selection.delivery_confirmation,
-                insurance=selection.insurance,
+                carrier=selection.carrier if selection else None,
+                service=selection.service if selection else None,
+                delivery_confirmation=selection.delivery_confirmation if selection else None,
+                insurance=selection.insurance if selection else None,
                 from_country=self._from_country(),
                 declaration=self._declaration(),
             ),
@@ -686,6 +729,7 @@ class BatchView(QWidget):
         # EasyPost is still building the combined PDF, and asking for it again
         # mid-generation just restarts the wait.
         self._generate_labels_btn.setEnabled(state in ("purchased", "label_generated"))
+        self._manifest_btn.setEnabled(state in ("purchased", "label_generated"))
         # Once bought, each shipment carries its own label — offer the print
         # sheet, though the URLs have to be fetched before it can be enabled.
         self._fetch_label_urls(batch)
@@ -851,4 +895,44 @@ class BatchView(QWidget):
             lambda exc: QMessageBox.critical(
                 self, tr("common.error"), tr("batch_shipments.generate_labels_failed_body", error=format_api_error(exc))
             )
+        )
+
+    def _on_manifest(self) -> None:
+        if not self._current_batch:
+            return
+        ids = bought_shipment_ids(self._current_batch)
+        if not ids:
+            return
+        self._manifest_btn.setEnabled(False)
+        self._pending_task = run_async(lambda: create_scan_form(ids), self)
+        self._pending_task.succeeded.connect(lambda sf: self._on_manifest_created(sf, ids))
+        self._pending_task.failed.connect(self._on_manifest_failed)
+
+    def _on_manifest_created(self, scan_form, shipment_ids: list[str]) -> None:
+        self._manifest_btn.setEnabled(True)
+        save_scan_form_locally(scan_form)
+        form_url = getattr(scan_form, "form_url", None)
+        count = len(shipment_ids)
+        if form_url:
+            reply = QMessageBox.question(
+                self,
+                tr("batch_shipments.manifest_created_title"),
+                tr("batch_shipments.manifest_created_body", count=count),
+                QMessageBox.StandardButton.Open | QMessageBox.StandardButton.Close,
+            )
+            if reply == QMessageBox.StandardButton.Open:
+                open_label(form_url)
+        else:
+            QMessageBox.information(
+                self,
+                tr("batch_shipments.manifest_created_title"),
+                tr("batch_shipments.manifest_created_body", count=count),
+            )
+
+    def _on_manifest_failed(self, exc: Exception) -> None:
+        self._manifest_btn.setEnabled(True)
+        QMessageBox.critical(
+            self,
+            tr("batch_shipments.manifest_created_title"),
+            tr("batch_shipments.manifest_failed_body", error=format_api_error(exc)),
         )

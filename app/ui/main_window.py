@@ -39,6 +39,7 @@ from app.ui.views.dashboard_view import DashboardView
 from app.ui.views.history_view import HistoryView
 from app.ui.views.hts_lookup_view import HtsLookupView
 from app.ui.views.insurance_view import InsuranceView
+from app.ui.views.manifests_view import ManifestsView
 from app.ui.views.license_gate import LicenseGate
 from app.ui.views.manifests_view import ManifestsView
 from app.ui.views.pair_mobile_view import PairMobileView
@@ -184,6 +185,7 @@ class MainWindow(QMainWindow):
         self._claims_view = ClaimsView()
         self._manifests_view = ManifestsView()
         self._batch_view = BatchView()
+        self._manifests_view = ManifestsView()
         self._reports_view = ReportsView()
         self._hts_lookup_view = HtsLookupView()
         self._pair_mobile_view = PairMobileView()
@@ -272,6 +274,11 @@ class MainWindow(QMainWindow):
                         "main_window.nav_batch_shipments",
                         self._batch_view,
                         self._batch_view.on_show,
+                    ),
+                    (
+                        "main_window.nav_manifests",
+                        self._manifests_view,
+                        self._manifests_view.on_show,
                     ),
                     (
                         "main_window.nav_address_book",
@@ -535,6 +542,41 @@ class MainWindow(QMainWindow):
 
         if relay_should_run(load_settings()):
             self._pending_relay_task = run_async(relay_client.start, self)
+
+    def ensure_active(self) -> None:
+        """Force the window to become the key window and deliver keyboard
+        focus to the visible input field.
+
+        macOS Tahoe (26.x) and Golden Gate (27.x) silently prevent windows
+        from becoming key on launch.  This method uses every available path:
+        Qt-level activation, NSApplication activation, and direct
+        NSWindow.makeKeyAndOrderFront to ensure keyboard events arrive.
+        """
+        self.activateWindow()
+        self.raise_()
+        handle = self.windowHandle()
+        if handle:
+            handle.requestActivate()
+        try:
+            import objc  # type: ignore[import-untyped]
+
+            ns_app = objc.lookUpClass("NSApplication").sharedApplication()
+            try:
+                ns_app.activate()
+            except AttributeError:
+                ns_app.activateIgnoringOtherApps_(True)
+            ns_window = ns_app.keyWindow() or ns_app.mainWindow()
+            if not ns_window:
+                windows = ns_app.orderedWindows()
+                if windows and windows.count() > 0:
+                    ns_window = windows.objectAtIndex_(0)
+            if ns_window:
+                ns_window.makeKeyAndOrderFront_(None)
+        except Exception:
+            pass
+        current = self._root_stack.currentWidget()
+        if current is self._setup_wizard:
+            self._setup_wizard.focus_first_field()
 
     def _maybe_resume_webhook(self) -> None:
         """Re-starts the webhook push-update tunnel on launch if it was

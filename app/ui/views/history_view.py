@@ -32,6 +32,11 @@ from app.services.insurance import (
     is_pending,
     validate_amount,
 )
+from app.services.click_drop import (
+    create_click_drop_manifest,
+    void_click_drop_order,
+)
+from app.services.manifests import create_manifest, save_manifest_locally
 from app.services.shipments import (
     is_refund_pending,
     list_shipments,
@@ -51,6 +56,7 @@ _COLUMN_KEYS = [
     "history.column_service",
     "history.column_rate",
     "history.column_status",
+    "history.column_manifest",
     "history.column_insured",
     "history.column_refund_status",
     None,
@@ -105,10 +111,13 @@ class HistoryView(QWidget):
         reload_btn.clicked.connect(self.refresh_table)
         export_btn = QPushButton(tr("history.export_sheet_button"))
         export_btn.clicked.connect(self._on_export_sheet)
+        manifest_btn = QPushButton(tr("history.create_manifest_button"))
+        manifest_btn.clicked.connect(self._on_create_manifest)
 
         buttons = QHBoxLayout()
         buttons.addWidget(reload_btn)
         buttons.addWidget(export_btn)
+        buttons.addWidget(manifest_btn)
         buttons.addStretch(1)
 
         layout = QVBoxLayout()
@@ -148,6 +157,7 @@ class HistoryView(QWidget):
                 display_service(rec.service or ""),
                 format_money(rec.rate_amount, rec.rate_currency) if rec.rate_amount else "",
                 display_status(rec.status),
+                "✓" if rec.scan_form_id else "—",
                 # Insurance is always US dollars whatever the shipment is priced
                 # in (see services/insurance.py), so this column cannot borrow
                 # the rate's currency — and a bare figure beside "3.85 GBP" in
@@ -168,19 +178,26 @@ class HistoryView(QWidget):
                 open_btn.clicked.connect(partial(open_label, rec.label_url))
                 actions_layout.addWidget(open_btn)
 
-            insure_btn = QPushButton(
-                tr("history.insure_button")
-                if not rec.insured_amount
-                else tr("history.update_insurance_button")
-            )
-            insure_btn.clicked.connect(partial(self._on_insure_clicked, rec.id))
-            actions_layout.addWidget(insure_btn)
+            is_cd = rec.id.startswith("cd_") if rec.id else False
 
-            if not rec.refund_status:
+            if not is_cd:
+                insure_btn = QPushButton(
+                    tr("history.insure_button")
+                    if not rec.insured_amount
+                    else tr("history.update_insurance_button")
+                )
+                insure_btn.clicked.connect(partial(self._on_insure_clicked, rec.id))
+                actions_layout.addWidget(insure_btn)
+
+            if is_cd and not rec.refund_status:
+                void_btn = QPushButton(tr("history.void_order_button"))
+                void_btn.clicked.connect(partial(self._on_void_cd_clicked, rec.id))
+                actions_layout.addWidget(void_btn)
+            elif not is_cd and not rec.refund_status:
                 refund_btn = QPushButton(tr("history.request_refund_button"))
                 refund_btn.clicked.connect(partial(self._on_refund_clicked, rec.id))
                 actions_layout.addWidget(refund_btn)
-            elif is_refund_pending(rec.refund_status):
+            elif not is_cd and is_refund_pending(rec.refund_status):
                 check_btn = QPushButton(tr("history.check_refund_status_button"))
                 check_btn.clicked.connect(partial(self._on_check_refund_clicked, rec.id))
                 actions_layout.addWidget(check_btn)
@@ -271,3 +288,131 @@ class HistoryView(QWidget):
         QMessageBox.information(
             self, tr("history.refund_status_title"), tr("history.refund_status_body", status=status)
         )
+
+    def _on_void_cd_clicked(self, shipment_id: str) -> None:
+        if not confirm_if_production(
+            self, tr("history.confirm_void_order")
+        ):
+            return
+        mark_session_friction()
+        order_id = int(shipment_id.removeprefix("cd_"))
+        self._pending_task = run_async(lambda: void_click_drop_order(order_id), self)
+        self._pending_task.succeeded.connect(lambda _: self._on_void_complete())
+        self._pending_task.failed.connect(
+            lambda exc: QMessageBox.critical(
+                self, tr("history.error_title"), tr("history.void_failed", error=format_api_error(exc))
+            )
+        )
+
+    def _on_void_complete(self) -> None:
+        self.refresh_table()
+        QMessageBox.information(
+            self,
+            tr("history.void_complete_title"),
+            tr("history.void_complete_body"),
+        )
+
+    def _on_create_manifest(self) -> None:
+        rows = sorted({idx.row() for idx in self._table.selectionModel().selectedRows()})
+        selected = [self._records[r] for r in rows if r < len(self._records)]
+
+        cd_eligible = [
+            s for s in selected
+            if (s.id or "").startswith("cd_") and s.tracking_code and not s.scan_form_id
+        ]
+        ep_eligible = [
+            s for s in selected
+            if s.tracking_code and not s.scan_form_id
+            and not (s.id or "").startswith("cd_")
+        ]
+
+        if cd_eligible and ep_eligible:
+            QMessageBox.warning(
+                self,
+                tr("history.manifest_created_title"),
+                tr("history.manifest_mixed_carrier"),
+            )
+            return
+
+        if cd_eligible:
+            self._on_create_cd_manifest()
+            return
+
+        eligible = ep_eligible
+        if not eligible:
+            QMessageBox.information(
+                self,
+                tr("history.manifest_created_title"),
+                tr("history.manifest_none_selected"),
+            )
+            return
+
+        carriers = {s.carrier for s in eligible if s.carrier}
+        if len(carriers) > 1:
+            QMessageBox.warning(
+                self,
+                tr("history.manifest_created_title"),
+                tr("history.manifest_mixed_carrier"),
+            )
+            return
+
+        ids = [s.id for s in eligible]
+        self._pending_task = run_async(lambda: create_manifest(ids), self)
+        self._pending_task.succeeded.connect(lambda result: self._on_manifest_created(result, ids))
+        self._pending_task.failed.connect(
+            lambda exc: QMessageBox.critical(
+                self,
+                tr("history.manifest_created_title"),
+                tr("history.manifest_failed_body", error=format_api_error(exc)),
+            )
+        )
+
+    def _on_create_cd_manifest(self) -> None:
+        self._pending_task = run_async(create_click_drop_manifest, self)
+        self._pending_task.succeeded.connect(self._on_cd_manifest_created)
+        self._pending_task.failed.connect(
+            lambda exc: QMessageBox.critical(
+                self,
+                tr("history.manifest_created_title"),
+                tr("history.manifest_failed_body", error=format_api_error(exc)),
+            )
+        )
+
+    def _on_cd_manifest_created(self, result) -> None:
+        self.refresh_table()
+        if result.pdf_path:
+            reply = QMessageBox.question(
+                self,
+                tr("history.manifest_created_title"),
+                tr("history.cd_manifest_created_body"),
+                QMessageBox.StandardButton.Open | QMessageBox.StandardButton.Close,
+            )
+            if reply == QMessageBox.StandardButton.Open:
+                open_label(result.pdf_path)
+        else:
+            QMessageBox.information(
+                self,
+                tr("history.manifest_created_title"),
+                tr("history.cd_manifest_pending_body"),
+            )
+
+    def _on_manifest_created(self, result, shipment_ids: list[str]) -> None:
+        save_manifest_locally(result.scan_form, shipment_ids, result.local_pdf_path)
+        self.refresh_table()
+        path_to_open = result.local_pdf_path or getattr(result.scan_form, "form_url", None)
+        count = len(shipment_ids)
+        if path_to_open:
+            reply = QMessageBox.question(
+                self,
+                tr("history.manifest_created_title"),
+                tr("history.manifest_created_body", count=count),
+                QMessageBox.StandardButton.Open | QMessageBox.StandardButton.Close,
+            )
+            if reply == QMessageBox.StandardButton.Open:
+                open_label(path_to_open)
+        else:
+            QMessageBox.information(
+                self,
+                tr("history.manifest_created_title"),
+                tr("history.manifest_created_body", count=count),
+            )

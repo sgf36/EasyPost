@@ -1,5 +1,6 @@
 """Create a shipment, shop rates, buy a label, and save/open it."""
 
+import logging
 from functools import partial
 
 import requests
@@ -8,6 +9,7 @@ from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
+    QCompleter,
     QDoubleSpinBox,
     QFileDialog,
     QFormLayout,
@@ -36,7 +38,14 @@ from app.core.countries import COUNTRIES
 from app.core.errors import carrier_messages, format_api_error
 from app.core.settings import load_settings, save_settings
 from app.i18n import tr
-from app.services.addresses import address_choice_label, list_addresses
+from app.services.addresses import (
+    AddressRecord,
+    AddressVerificationError,
+    address_choice_label,
+    list_addresses,
+    save_address_locally,
+    verify_address,
+)
 from app.services.carriers import carriers_present_in, for_carrier
 from app.services.formatting import display_carrier, humanize_code
 from app.services import rates as rate_rules
@@ -47,6 +56,7 @@ from app.services.packages import (
     list_saved_packages,
     save_package,
 )
+from app.services.manifests import create_scan_form, save_scan_form_locally
 from app.services.tracking import track_shipment
 from app.services.shipments import (
     buy_shipment,
@@ -63,6 +73,8 @@ from app.ui.widgets.chips import badge
 from app.ui.widgets.print_sheet_dialog import PrintSheetDialog
 from app.ui.widgets.purchase_confirm import confirm_if_production
 from app.ui.widgets.review_nudge import schedule_review_prompt
+
+logger = logging.getLogger(__name__)
 
 # Carrier & service | Rate | Est. days | Buy. Rates are shown in a QTreeWidget
 # grouped by carrier: the carrier is a top-level (header) row and each service
@@ -93,16 +105,33 @@ _LABEL_FILE_TYPES = {
 }
 
 
-def _narrowable_combo() -> QComboBox:
-    """A combo whose longest entry does not set the page's minimum width.
+_NEW_RECIPIENT = "__new__"
 
-    An address choice reads "Label — street, city, state", and Qt sizes a combo
-    to its longest entry by default, so one long saved address widened the whole
-    page. The full text is still shown in the open list.
+
+def _narrowable_combo() -> QComboBox:
+    """A filterable combo whose longest entry does not set the page's width.
+
+    Editable with a substring-matching completer so the user can type to narrow
+    the dropdown.  Selecting from the popup commits the choice; if focus leaves
+    without a selection the display reverts to the previously chosen item.
     """
     combo = QComboBox()
     combo.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
     combo.setMinimumContentsLength(16)
+    combo.setEditable(True)
+    combo.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
+    completer = combo.completer()
+    if completer is not None:
+        completer.setCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
+        completer.setFilterMode(Qt.MatchFlag.MatchContains)
+        completer.setCompletionMode(QCompleter.CompletionMode.PopupCompletion)
+    le = combo.lineEdit()
+    if le:
+        def _restore(c=combo):
+            idx = c.currentIndex()
+            if idx >= 0:
+                c.setEditText(c.itemText(idx))
+        le.editingFinished.connect(_restore)
     return combo
 
 
@@ -564,13 +593,16 @@ class CreateShipmentView(QWidget):
 
         self._from_combo = _narrowable_combo()
         self._to_combo = _narrowable_combo()
-        # Shown while no recipient is chosen, which is how a new shipment starts
-        # (see refresh_address_choices).
-        self._to_combo.setPlaceholderText(tr("create_shipment.to_placeholder"))
+        le = self._to_combo.lineEdit()
+        if le:
+            le.setPlaceholderText(tr("create_shipment.to_placeholder"))
         self._from_combo.currentIndexChanged.connect(self._update_customs_visibility)
         self._to_combo.currentIndexChanged.connect(self._update_customs_visibility)
+        self._to_combo.currentIndexChanged.connect(self._on_to_combo_changed)
         refresh_btn = QPushButton(tr("create_shipment.reload_button"))
         refresh_btn.clicked.connect(self.refresh_address_choices)
+
+        self._inline_recipient_widget = self._build_inline_recipient_form()
 
         # From and To on lines of their own. Side by side, with the reload
         # button, they needed 1,146px in Tamil.
@@ -581,7 +613,8 @@ class CreateShipmentView(QWidget):
         addr_grid.addWidget(self._from_combo, 0, 1)
         addr_grid.addWidget(QLabel(tr("create_shipment.to_label")), 1, 0)
         addr_grid.addWidget(self._to_combo, 1, 1)
-        addr_grid.addWidget(refresh_btn, 2, 1, alignment=Qt.AlignmentFlag.AlignLeft)
+        addr_grid.addWidget(self._inline_recipient_widget, 2, 0, 1, 2)
+        addr_grid.addWidget(refresh_btn, 3, 1, alignment=Qt.AlignmentFlag.AlignLeft)
         addr_grid.setColumnStretch(1, 1)
 
         mode_row = self._build_address_mode_row()
@@ -742,6 +775,46 @@ class CreateShipmentView(QWidget):
         row.addWidget(self._mode_full_radio)
         row.addWidget(self._mode_zip_radio)
         return row
+
+    def _build_inline_recipient_form(self) -> QWidget:
+        """Address fields for a new recipient entered directly on this page."""
+        widget = QWidget()
+        widget.setVisible(False)
+        form = QFormLayout(widget)
+        form.setContentsMargins(8, 4, 0, 4)
+        form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
+
+        self._inline_name = QLineEdit()
+        self._inline_company = QLineEdit()
+        self._inline_street1 = QLineEdit()
+        self._inline_street2 = QLineEdit()
+        self._inline_city = QLineEdit()
+        self._inline_state = QLineEdit()
+        self._inline_zip = QLineEdit()
+        self._inline_country = self._country_combo()
+        self._inline_phone = QLineEdit()
+        self._inline_email = QLineEdit()
+
+        form.addRow(tr("address_book.name_field"), self._inline_name)
+        form.addRow(tr("address_book.company_field"), self._inline_company)
+        form.addRow(tr("address_book.street1_field"), self._inline_street1)
+        form.addRow(tr("address_book.street2_field"), self._inline_street2)
+        form.addRow(tr("address_book.city_field"), self._inline_city)
+        form.addRow(tr("address_book.state_field"), self._inline_state)
+        form.addRow(tr("address_book.zip_field"), self._inline_zip)
+        form.addRow(tr("address_book.country_field"), self._inline_country)
+        form.addRow(tr("address_book.phone_field"), self._inline_phone)
+        form.addRow(tr("address_book.email_field"), self._inline_email)
+
+        self._save_to_book_cb = QCheckBox(tr("create_shipment.save_to_address_book"))
+        self._save_to_book_cb.setChecked(True)
+        form.addRow("", self._save_to_book_cb)
+
+        return widget
+
+    def _on_to_combo_changed(self) -> None:
+        is_new = self._to_combo.currentData() == _NEW_RECIPIENT
+        self._inline_recipient_widget.setVisible(is_new)
 
     def _build_zip_row(self) -> QWidget:
         self._from_zip_input = QLineEdit()
@@ -1191,9 +1264,32 @@ class CreateShipmentView(QWidget):
                 self._invalidate_rates()
                 return
 
+    def _get_to_record(self) -> AddressRecord | None:
+        """The recipient, from the address book or the inline form."""
+        to_id = self._to_combo.currentData()
+        if to_id == _NEW_RECIPIENT:
+            return AddressRecord(
+                id="",
+                mode="",
+                label=None,
+                name=self._inline_name.text().strip() or None,
+                company=self._inline_company.text().strip() or None,
+                street1=self._inline_street1.text().strip() or None,
+                street2=self._inline_street2.text().strip() or None,
+                city=self._inline_city.text().strip() or None,
+                state=self._inline_state.text().strip() or None,
+                zip=self._inline_zip.text().strip() or None,
+                country=self._inline_country.currentData() or None,
+                phone=self._inline_phone.text().strip() or None,
+                email=self._inline_email.text().strip() or None,
+                verified=False,
+                is_favorite=False,
+            )
+        return self._address_by_id.get(to_id)
+
     def _is_international(self) -> bool:
         from_rec = self._address_by_id.get(self._from_combo.currentData())
-        to_rec = self._address_by_id.get(self._to_combo.currentData())
+        to_rec = self._get_to_record()
         return customs.is_international(
             getattr(from_rec, "country", None), getattr(to_rec, "country", None)
         )
@@ -1732,12 +1828,14 @@ class CreateShipmentView(QWidget):
         self._open_label_btn.clicked.connect(self._on_open_label)
         self._track_btn = QPushButton(tr("create_shipment.track_button"))
         self._track_btn.clicked.connect(self.tracking_requested.emit)
+        self._manifest_btn = QPushButton(tr("create_shipment.manifest_button"))
+        self._manifest_btn.clicked.connect(self._on_manifest_shipment)
 
         details = QVBoxLayout()
         details.addWidget(self._result_heading)
         details.addWidget(self._result_label)
         for button in (self._print_label_btn, self._save_label_btn,
-                       self._open_label_btn, self._track_btn):
+                       self._open_label_btn, self._track_btn, self._manifest_btn):
             row = QHBoxLayout()
             row.addWidget(button)
             row.addStretch(1)
@@ -1820,6 +1918,9 @@ class CreateShipmentView(QWidget):
             combo.clear()
             for rec in records:
                 combo.addItem(address_choice_label(rec), rec.id)
+        self._to_combo.addItem(
+            tr("create_shipment.new_recipient_option"), _NEW_RECIPIENT
+        )
         self._from_combo.setCurrentIndex(
             max(self._from_combo.findData(previous_from), 0) if records else -1
         )
@@ -1827,6 +1928,7 @@ class CreateShipmentView(QWidget):
         self._to_combo.setCurrentIndex(self._to_combo.findData(previous_to))
         for combo in (self._from_combo, self._to_combo):
             combo.blockSignals(False)
+        self._on_to_combo_changed()
         self._update_customs_visibility()
         if (self._from_combo.currentData(), self._to_combo.currentData()) != (
             previous_from, previous_to
@@ -1904,6 +2006,14 @@ class CreateShipmentView(QWidget):
             line.textChanged.connect(self._invalidate_rates)
         self._customs_certify_checkbox.toggled.connect(self._invalidate_rates)
         self._mode_full_radio.toggled.connect(self._invalidate_rates)
+        for inline_line in (
+            self._inline_name, self._inline_company, self._inline_street1,
+            self._inline_street2, self._inline_city, self._inline_state,
+            self._inline_zip, self._inline_phone, self._inline_email,
+        ):
+            inline_line.textChanged.connect(self._invalidate_rates)
+        self._inline_country.currentIndexChanged.connect(self._invalidate_rates)
+        self._inline_country.currentIndexChanged.connect(self._update_customs_visibility)
 
     def _begin_rating(self) -> int:
         """Start a rating request and return the generation its reply must
@@ -1940,6 +2050,7 @@ class CreateShipmentView(QWidget):
 
         from_id = self._from_combo.currentData()
         to_id = self._to_combo.currentData()
+        inline = to_id == _NEW_RECIPIENT
         if self._from_combo.count() < 2 or not from_id:
             QMessageBox.warning(
                 self,
@@ -1948,9 +2059,6 @@ class CreateShipmentView(QWidget):
             )
             return
         if not to_id:
-            # There are addresses to choose from; the user has not chosen one.
-            # "Verify at least two addresses first" would send them to the
-            # Address Book for nothing.
             QMessageBox.warning(
                 self,
                 tr("create_shipment.missing_addresses_title"),
@@ -1958,7 +2066,17 @@ class CreateShipmentView(QWidget):
             )
             self._to_combo.setFocus()
             return
-        if from_id == to_id:
+
+        to_rec = self._get_to_record()
+        if inline:
+            if not (to_rec and to_rec.street1 and to_rec.city):
+                QMessageBox.warning(
+                    self,
+                    tr("create_shipment.missing_addresses_title"),
+                    tr("create_shipment.inline_missing_street_city"),
+                )
+                return
+        elif from_id == to_id:
             QMessageBox.warning(
                 self,
                 tr("create_shipment.same_address_title"),
@@ -1970,14 +2088,9 @@ class CreateShipmentView(QWidget):
         customs_info = None
         if self._is_international():
             from_rec = self._address_by_id.get(from_id)
-            to_rec = self._address_by_id.get(to_id)
             if not (from_rec.name or from_rec.company or "").strip() or not (
                 to_rec.name or to_rec.company or ""
             ).strip():
-                # Carriers require a name or company on both addresses for the
-                # customs declaration. EasyPost's error for this is buried in
-                # a generic 400 ("malformed syntax") unless the detailed
-                # errors list is surfaced — see app/core/errors.py.
                 QMessageBox.warning(
                     self,
                     tr("create_shipment.missing_name_title"),
@@ -1985,11 +2098,6 @@ class CreateShipmentView(QWidget):
                 )
                 return
             if not (from_rec.phone or "").strip() or not (to_rec.phone or "").strip():
-                # Carriers require a phone number on both addresses for an
-                # international label. USPS reports a useless generic 400 when
-                # it's missing rather than a clear validation error (DHL/FedEx
-                # do report it clearly) — catch it here instead of letting the
-                # user hit that opaque error at buy time.
                 QMessageBox.warning(
                     self,
                     tr("create_shipment.missing_phone_title"),
@@ -2010,13 +2118,27 @@ class CreateShipmentView(QWidget):
 
         package_data = self._package_combo.currentData()
         params = dict(
-            to_address_id=to_id,
             from_address_id=from_id,
             weight=self._weight_oz(),
             reference=self._reference_input.text().strip(),
             customs_info=customs_info,
             delivery_confirmation=self._signature_combo.currentData(),
         )
+        if inline:
+            params["to_address"] = {
+                "name": to_rec.name or None,
+                "company": to_rec.company or None,
+                "street1": to_rec.street1,
+                "street2": to_rec.street2 or None,
+                "city": to_rec.city,
+                "state": to_rec.state or None,
+                "zip": to_rec.zip or None,
+                "country": to_rec.country or "US",
+                "phone": to_rec.phone or None,
+                "email": to_rec.email or None,
+            }
+        else:
+            params["to_address_id"] = to_id
         if isinstance(package_data, tuple) and package_data[0] == "predefined":
             params["predefined_package"] = package_data[1].name
         else:
@@ -2123,6 +2245,42 @@ class CreateShipmentView(QWidget):
                 self, tr("create_shipment.no_rates_title"), body
             )
 
+    def _maybe_save_inline_recipient(self) -> None:
+        """If an inline recipient was entered and save-to-address-book is
+        ticked, verify + save it in the background after a purchase."""
+        if self._to_combo.currentData() != _NEW_RECIPIENT:
+            return
+        if not self._save_to_book_cb.isChecked():
+            return
+        rec = self._get_to_record()
+        if not rec or not rec.street1 or not rec.city:
+            return
+
+        def _do_save():
+            try:
+                addr = verify_address(
+                    name=rec.name or "",
+                    company=rec.company or "",
+                    street1=rec.street1,
+                    street2=rec.street2 or "",
+                    city=rec.city,
+                    state=rec.state or "",
+                    zip=rec.zip or "",
+                    country=rec.country or "US",
+                    phone=rec.phone or "",
+                    email=rec.email or "",
+                )
+                save_address_locally(addr, label=rec.name or rec.company, verified=True)
+            except AddressVerificationError as exc:
+                save_address_locally(exc.address, label=rec.name or rec.company, verified=False)
+            except Exception:
+                logger.warning("Could not save inline recipient to address book", exc_info=True)
+
+        task = run_async(_do_save, self)
+        task.succeeded.connect(lambda _: self.refresh_address_choices())
+
+    # ── Currency / carrier helpers ───────────────────────────────────────
+
     def _sender_currency(self) -> str | None:
         """The sender's own currency, or None when the country is not one the
         customs table knows (then the majority of quotes decides)."""
@@ -2169,7 +2327,9 @@ class CreateShipmentView(QWidget):
         )
 
     def _on_buy_clicked(self, rate) -> None:
-        if self._current_shipment is None or self._purchase_in_flight or self._label_bought:
+        if self._purchase_in_flight or self._label_bought:
+            return
+        if self._current_shipment is None:
             return
         # Before the confirmation rather than after it: test mode has none, and a
         # second click would otherwise start a second purchase.
@@ -2255,9 +2415,8 @@ class CreateShipmentView(QWidget):
         self._result_group.setVisible(True)
         self._reveal_result()
 
-        # A bought label is the moment of satisfaction, so it is where the review
-        # prompt belongs. Both calls are no-ops on builds with no storefront, and
-        # every other gate is applied inside them.
+        self._maybe_save_inline_recipient()
+
         note_successful_shipment()
         schedule_review_prompt(self)
 
@@ -2269,6 +2428,42 @@ class CreateShipmentView(QWidget):
     def _on_open_label(self) -> None:
         if getattr(self, "_pending_label_url", None):
             open_label(self._pending_label_url)
+
+    def _on_manifest_shipment(self) -> None:
+        if not self._current_shipment:
+            return
+        sid = self._current_shipment.id
+        self._manifest_btn.setEnabled(False)
+        self._pending_task = run_async(lambda: create_scan_form([sid]), self)
+        self._pending_task.succeeded.connect(lambda result: self._on_manifest_done(result))
+        self._pending_task.failed.connect(self._on_manifest_error)
+
+    def _on_manifest_done(self, scan_form) -> None:
+        save_scan_form_locally(scan_form)
+        path_to_open = getattr(scan_form, "form_url", None)
+        if path_to_open:
+            reply = QMessageBox.question(
+                self,
+                tr("create_shipment.manifest_created_title"),
+                tr("create_shipment.manifest_created_body"),
+                QMessageBox.StandardButton.Open | QMessageBox.StandardButton.Close,
+            )
+            if reply == QMessageBox.StandardButton.Open:
+                open_label(path_to_open)
+        else:
+            QMessageBox.information(
+                self,
+                tr("create_shipment.manifest_created_title"),
+                tr("create_shipment.manifest_created_body"),
+            )
+
+    def _on_manifest_error(self, exc: Exception) -> None:
+        self._manifest_btn.setEnabled(True)
+        QMessageBox.critical(
+            self,
+            tr("create_shipment.manifest_created_title"),
+            tr("create_shipment.manifest_failed_body", error=format_api_error(exc)),
+        )
 
     def _on_save_label(self) -> None:
         url = getattr(self, "_pending_label_url", None)
@@ -2292,10 +2487,15 @@ class CreateShipmentView(QWidget):
         if not path:
             return
         try:
-            response = requests.get(url, timeout=30)
-            response.raise_for_status()
-            with open(path, "wb") as f:
-                f.write(response.content)
+            import os
+            if os.path.isfile(url):
+                import shutil
+                shutil.copy2(url, path)
+            else:
+                response = requests.get(url, timeout=30)
+                response.raise_for_status()
+                with open(path, "wb") as f:
+                    f.write(response.content)
             QMessageBox.information(
                 self, tr("create_shipment.saved_title"), tr("create_shipment.saved_body", path=path)
             )
