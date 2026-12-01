@@ -158,7 +158,23 @@ def find_or_create_version(client: ASCClient, app_id: str, version: str) -> str:
             },
         }
     }
-    result = client.post("/appStoreVersions", body)
+    try:
+        result = client.post("/appStoreVersions", body)
+    except requests.exceptions.HTTPError as e:
+        if e.response is not None and e.response.status_code == 409:
+            print(f"  Version {version} already exists (409 Conflict), reusing...")
+            data = client.get(
+                f"/apps/{app_id}/appStoreVersions",
+                **{
+                    "filter[versionString]": version,
+                    "filter[platform]": PLATFORM,
+                },
+            )
+            for v in data["data"]:
+                print(f"  Found existing version in state {v['attributes']['appStoreState']} ({v['id']})")
+                return v["id"]
+            raise RuntimeError(f"409 Conflict but no version {version} found") from e
+        raise
     version_id = result["data"]["id"]
     print(f"  Created version {version_id}")
     return version_id
