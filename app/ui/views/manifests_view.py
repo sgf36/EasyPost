@@ -73,7 +73,9 @@ class ManifestsView(QWidget):
         buttons.addWidget(self._create_btn)
 
         group_layout = QVBoxLayout()
-        group_layout.addWidget(QLabel(tr("manifests.eligible_label")))
+        eligible_lbl = QLabel(tr("manifests.eligible_label"))
+        eligible_lbl.setWordWrap(True)
+        group_layout.addWidget(eligible_lbl)
         group_layout.addWidget(self._shipments_list)
         group_layout.addLayout(buttons)
         group.setLayout(group_layout)
