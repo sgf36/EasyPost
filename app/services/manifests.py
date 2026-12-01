@@ -7,6 +7,10 @@ the pickup driver scans at collection.
 
 ScanForms are immutable once created. A shipment can belong to at most one
 ScanForm, and return shipments cannot be manifested.
+
+Royal Mail requires separate physical bags for domestic and international
+parcels. Each bag needs its own manifest document, so a mixed set of
+shipments produces one ScanForm per group (domestic, international).
 """
 
 import logging
@@ -14,6 +18,7 @@ from dataclasses import dataclass
 from typing import Optional
 
 from app.core.client import client_manager
+from app.core.customs import is_international
 from app.core.db import db_cursor
 
 logger = logging.getLogger(__name__)
@@ -31,6 +36,53 @@ def create_scan_form(shipment_ids: list[str]):
     client = client_manager.get_client()
     shipments = [{"id": sid} for sid in shipment_ids]
     return client.scan_form.create(shipments=shipments)
+
+
+def _split_domestic_international(
+    shipment_ids: list[str],
+) -> tuple[list[str], list[str]]:
+    """Split shipment IDs into (domestic, international) based on stored countries.
+
+    Shipments whose country data is missing (pre-migration rows) are treated
+    as domestic — a single combined manifest is the existing behaviour, and
+    forcing those into an international bag would be worse than the status quo.
+    """
+    if not shipment_ids:
+        return [], []
+    mode = client_manager.active_mode
+    placeholders = ",".join("?" * len(shipment_ids))
+    with db_cursor() as cur:
+        cur.execute(
+            f"SELECT id, from_country, to_country FROM shipments "
+            f"WHERE mode = ? AND id IN ({placeholders})",
+            [mode, *shipment_ids],
+        )
+        rows = {row["id"]: row for row in cur.fetchall()}
+
+    domestic, international = [], []
+    for sid in shipment_ids:
+        row = rows.get(sid)
+        if row and is_international(row["from_country"], row["to_country"]):
+            international.append(sid)
+        else:
+            domestic.append(sid)
+    return domestic, international
+
+
+def create_scan_forms_split(shipment_ids: list[str]) -> list:
+    """Create separate ScanForms for domestic and international shipments.
+
+    Returns a list of ScanForm objects (one or two, depending on the mix).
+    """
+    domestic, international = _split_domestic_international(shipment_ids)
+    scan_forms = []
+    if domestic:
+        logger.info("Creating domestic ScanForm for %d shipments", len(domestic))
+        scan_forms.append(create_scan_form(domestic))
+    if international:
+        logger.info("Creating international ScanForm for %d shipments", len(international))
+        scan_forms.append(create_scan_form(international))
+    return scan_forms
 
 
 def retrieve_scan_form(scan_form_id: str):
@@ -133,7 +185,8 @@ def manifestable_shipment_ids() -> list[dict]:
         cur.execute(
             """
             SELECT s.id, s.tracking_code, s.carrier, s.service,
-                   s.to_address, s.from_address, s.created_at
+                   s.to_address, s.from_address, s.to_country, s.from_country,
+                   s.created_at
             FROM shipments s
             WHERE s.mode = ?
               AND s.tracking_code IS NOT NULL

@@ -41,6 +41,8 @@ CREATE TABLE IF NOT EXISTS shipments (
     status TEXT,
     to_address TEXT,
     from_address TEXT,
+    to_country TEXT,
+    from_country TEXT,
     carrier TEXT,
     service TEXT,
     rate_amount TEXT,
@@ -266,6 +268,8 @@ _COLUMN_MIGRATIONS = [
     ("shipments", "scan_form_id", "TEXT"),
     ("scan_forms", "local_form_path", "TEXT"),
     ("shipments", "provider", "TEXT DEFAULT 'easypost'"),
+    ("shipments", "to_country", "TEXT"),
+    ("shipments", "from_country", "TEXT"),
 ]
 
 

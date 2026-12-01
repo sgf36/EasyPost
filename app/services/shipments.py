@@ -213,14 +213,19 @@ def save_shipment_locally(shipment, mode: Optional[str] = None) -> None:
     postage_label = getattr(shipment, "postage_label", None)
     insurance = getattr(shipment, "insurance", None)
 
+    to_addr = getattr(shipment, "to_address", None)
+    from_addr = getattr(shipment, "from_address", None)
+
     with db_cursor() as cur:
         cur.execute(
             """
             INSERT INTO shipments (
-                id, mode, status, to_address, from_address, carrier, service,
+                id, mode, status, to_address, from_address,
+                to_country, from_country,
+                carrier, service,
                 rate_amount, rate_currency, tracking_code, label_url,
                 insured_amount, refund_status
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(id) DO UPDATE SET
                 status=excluded.status, carrier=excluded.carrier,
                 service=excluded.service, rate_amount=excluded.rate_amount,
@@ -228,14 +233,18 @@ def save_shipment_locally(shipment, mode: Optional[str] = None) -> None:
                 tracking_code=excluded.tracking_code,
                 label_url=excluded.label_url,
                 insured_amount=excluded.insured_amount,
-                refund_status=excluded.refund_status
+                refund_status=excluded.refund_status,
+                to_country=excluded.to_country,
+                from_country=excluded.from_country
             """,
             (
                 shipment.id,
                 mode,
                 getattr(shipment, "status", None),
-                _address_summary(getattr(shipment, "to_address", None)),
-                _address_summary(getattr(shipment, "from_address", None)),
+                _address_summary(to_addr),
+                _address_summary(from_addr),
+                getattr(to_addr, "country", None) if to_addr else None,
+                getattr(from_addr, "country", None) if from_addr else None,
                 getattr(selected_rate, "carrier", None) if selected_rate else None,
                 getattr(selected_rate, "service", None) if selected_rate else None,
                 getattr(selected_rate, "rate", None) if selected_rate else None,
@@ -266,6 +275,8 @@ class ShipmentRecord:
     scan_form_id: Optional[str] = None
     created_at: Optional[str] = None
     provider: Optional[str] = None
+    to_country: Optional[str] = None
+    from_country: Optional[str] = None
 
 
 _SHIPMENT_FIELDS = [f for f in ShipmentRecord.__dataclass_fields__]

@@ -186,16 +186,22 @@ def list_manifestable_shipments() -> str:
 
 @mcp.tool()
 def create_manifest(shipment_ids: list[str]) -> str:
-    """Create a ScanForm (manifest) for purchased shipments. Free — costs nothing."""
+    """Create ScanForm(s) for purchased shipments. Domestic and international
+    shipments are automatically split into separate manifests. Free — costs nothing."""
     _guard()
-    scan_form = manifest_svc.create_scan_form(shipment_ids)
-    manifest_svc.save_scan_form_locally(scan_form)
-    mcp_approvals.audit("create_manifest", {"shipment_ids": shipment_ids}, f"sf {scan_form.id}")
-    return _ok({
-        "scan_form_id": scan_form.id,
-        "status": getattr(scan_form, "status", None),
-        "form_url": getattr(scan_form, "form_url", None),
-    })
+    scan_forms = manifest_svc.create_scan_forms_split(shipment_ids)
+    for sf in scan_forms:
+        manifest_svc.save_scan_form_locally(sf)
+    ids = [sf.id for sf in scan_forms]
+    mcp_approvals.audit("create_manifest", {"shipment_ids": shipment_ids}, f"sf {','.join(ids)}")
+    return _ok([
+        {
+            "scan_form_id": sf.id,
+            "status": getattr(sf, "status", None),
+            "form_url": getattr(sf, "form_url", None),
+        }
+        for sf in scan_forms
+    ])
 
 
 @mcp.tool()

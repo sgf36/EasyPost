@@ -32,7 +32,7 @@ from app.services.insurance import (
     is_pending,
     validate_amount,
 )
-from app.services.manifests import create_scan_form, save_scan_form_locally
+from app.services.manifests import create_scan_forms_split, save_scan_form_locally
 from app.services.shipments import (
     is_refund_pending,
     list_shipments,
@@ -304,8 +304,8 @@ class HistoryView(QWidget):
             return
 
         ids = [s.id for s in eligible]
-        self._pending_task = run_async(lambda: create_scan_form(ids), self)
-        self._pending_task.succeeded.connect(lambda sf: self._on_manifest_created(sf, ids))
+        self._pending_task = run_async(lambda: create_scan_forms_split(ids), self)
+        self._pending_task.succeeded.connect(lambda sfs: self._on_manifests_created(sfs, ids))
         self._pending_task.failed.connect(
             lambda exc: QMessageBox.critical(
                 self,
@@ -314,20 +314,25 @@ class HistoryView(QWidget):
             )
         )
 
-    def _on_manifest_created(self, scan_form, shipment_ids: list[str]) -> None:
-        save_scan_form_locally(scan_form)
+    def _on_manifests_created(self, scan_forms: list, shipment_ids: list[str]) -> None:
+        for sf in scan_forms:
+            save_scan_form_locally(sf)
         self.refresh_table()
-        form_url = getattr(scan_form, "form_url", None)
         count = len(shipment_ids)
-        if form_url:
+        form_urls = [getattr(sf, "form_url", None) for sf in scan_forms if getattr(sf, "form_url", None)]
+        if form_urls:
+            msg = tr("history.manifest_created_body", count=count)
+            if len(scan_forms) > 1:
+                msg += "\n" + tr("history.manifest_split_note", manifests=len(scan_forms))
             reply = QMessageBox.question(
                 self,
                 tr("history.manifest_created_title"),
-                tr("history.manifest_created_body", count=count),
+                msg,
                 QMessageBox.StandardButton.Open | QMessageBox.StandardButton.Close,
             )
             if reply == QMessageBox.StandardButton.Open:
-                open_label(form_url)
+                for url in form_urls:
+                    open_label(url)
         else:
             QMessageBox.information(
                 self,

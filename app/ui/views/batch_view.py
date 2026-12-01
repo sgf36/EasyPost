@@ -58,7 +58,7 @@ from app.services.batches import (
     write_xlsx_template,
 )
 from app.services.label_sheets import build_combined_labels
-from app.services.manifests import create_scan_form, save_scan_form_locally
+from app.services.manifests import create_scan_forms_split, save_scan_form_locally
 from app.services.packages import predefined_package_choices
 from app.ui.open_file import open_label
 from app.ui.widgets.async_worker import run_async
@@ -949,24 +949,29 @@ class BatchView(QWidget):
         if not ids:
             return
         self._manifest_btn.setEnabled(False)
-        self._pending_task = run_async(lambda: create_scan_form(ids), self)
-        self._pending_task.succeeded.connect(lambda sf: self._on_manifest_created(sf, ids))
+        self._pending_task = run_async(lambda: create_scan_forms_split(ids), self)
+        self._pending_task.succeeded.connect(lambda sfs: self._on_manifests_created(sfs, ids))
         self._pending_task.failed.connect(self._on_manifest_failed)
 
-    def _on_manifest_created(self, scan_form, shipment_ids: list[str]) -> None:
+    def _on_manifests_created(self, scan_forms: list, shipment_ids: list[str]) -> None:
         self._manifest_btn.setEnabled(True)
-        save_scan_form_locally(scan_form)
-        form_url = getattr(scan_form, "form_url", None)
+        for sf in scan_forms:
+            save_scan_form_locally(sf)
         count = len(shipment_ids)
-        if form_url:
+        form_urls = [getattr(sf, "form_url", None) for sf in scan_forms if getattr(sf, "form_url", None)]
+        if form_urls:
+            msg = tr("batch_shipments.manifest_created_body", count=count)
+            if len(scan_forms) > 1:
+                msg += "\n" + tr("batch_shipments.manifest_split_note", manifests=len(scan_forms))
             reply = QMessageBox.question(
                 self,
                 tr("batch_shipments.manifest_created_title"),
-                tr("batch_shipments.manifest_created_body", count=count),
+                msg,
                 QMessageBox.StandardButton.Open | QMessageBox.StandardButton.Close,
             )
             if reply == QMessageBox.StandardButton.Open:
-                open_label(form_url)
+                for url in form_urls:
+                    open_label(url)
         else:
             QMessageBox.information(
                 self,

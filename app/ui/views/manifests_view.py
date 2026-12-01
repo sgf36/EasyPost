@@ -24,7 +24,7 @@ from app.core.errors import format_api_error
 from app.i18n import tr
 from app.services.formatting import display_carrier, display_service, display_status
 from app.services.manifests import (
-    create_scan_form,
+    create_scan_forms_split,
     list_local_scan_forms,
     manifestable_shipment_ids,
     retrieve_scan_form,
@@ -148,22 +148,31 @@ class ManifestsView(QWidget):
 
         self._create_btn.setEnabled(False)
         self._pending_task = run_async(
-            lambda: create_scan_form(shipment_ids), self
+            lambda: create_scan_forms_split(shipment_ids), self
         )
         self._pending_task.succeeded.connect(self._on_created)
         self._pending_task.failed.connect(self._on_create_failed)
 
-    def _on_created(self, scan_form) -> None:
+    def _on_created(self, scan_forms: list) -> None:
         self._create_btn.setEnabled(True)
-        save_scan_form_locally(scan_form)
+        for sf in scan_forms:
+            save_scan_form_locally(sf)
         self._refresh_eligible()
         self._refresh_table()
-        status = getattr(scan_form, "status", "creating")
-        QMessageBox.information(
-            self,
-            tr("manifests.created_title"),
-            tr("manifests.created_body", status=status, id=scan_form.id),
-        )
+        if len(scan_forms) == 1:
+            status = getattr(scan_forms[0], "status", "creating")
+            QMessageBox.information(
+                self,
+                tr("manifests.created_title"),
+                tr("manifests.created_body", status=status, id=scan_forms[0].id),
+            )
+        else:
+            ids = ", ".join(sf.id for sf in scan_forms)
+            QMessageBox.information(
+                self,
+                tr("manifests.created_title"),
+                tr("manifests.created_split_body", count=len(scan_forms), ids=ids),
+            )
 
     def _on_create_failed(self, exc: Exception) -> None:
         self._create_btn.setEnabled(True)
