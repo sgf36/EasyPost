@@ -355,10 +355,18 @@ jobs:
           print(re.sub(r'^> ?', '', m.group(1), flags=re.MULTILINE).strip())
           ")"
 
+          TRANSLATIONS_FILE="store_assets/mas-whats-new-${APP_VERSION}.json"
+          TRANSLATIONS_FLAG=""
+          if [ -f "$TRANSLATIONS_FILE" ]; then
+            TRANSLATIONS_FLAG="--whats-new-translations $TRANSLATIONS_FILE"
+            echo "Found MAS translations: $TRANSLATIONS_FILE"
+          fi
+
           python3 packaging/mas/submit_for_review.py \
             --version "$APP_VERSION" \
             --build-number "$BUILD_NUMBER" \
-            --whats-new "$WHATS_NEW"
+            --whats-new "$WHATS_NEW" \
+            $TRANSLATIONS_FLAG
 
       # Packages dist/EasyPostDesktop/ (the PyInstaller output above) into
       # dist/EasyPostDesktop.msix for Microsoft Store submission via Partner
@@ -505,6 +513,49 @@ jobs:
         with:
           name: EasyPostDesktop-${{ matrix.os }}
           path: dist/*
+
+      # After the MSIX is built and signed, submit it to the Microsoft Store
+      # via the Partner Center Submission API. The script creates a draft
+      # submission, uploads the new package, sets per-locale release notes
+      # from the translations JSON, and commits for certification.
+      #
+      # No-op until the three PARTNER_CENTER secrets are configured. The
+      # Azure AD app registration needs the "Manage your applications in the
+      # Store" delegated permission via the Windows Store for Business API.
+      - name: Submit MSIX to Microsoft Store
+        if: matrix.os == 'windows-latest' && env.HAS_PARTNER_CENTER == 'true' && github.event_name != 'pull_request'
+        timeout-minutes: 60
+        env:
+          HAS_PARTNER_CENTER: ${{ secrets.PARTNER_CENTER_TENANT_ID != '' }}
+          PARTNER_CENTER_TENANT_ID: ${{ secrets.PARTNER_CENTER_TENANT_ID }}
+          PARTNER_CENTER_CLIENT_ID: ${{ secrets.PARTNER_CENTER_CLIENT_ID }}
+          PARTNER_CENTER_CLIENT_SECRET: ${{ secrets.PARTNER_CENTER_CLIENT_SECRET }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          APP_VERSION="$(python -c 'import re,pathlib; print(re.search(r"APP_VERSION\s*=\s*\"([^\"]+)\"", pathlib.Path("app/config.py").read_text()).group(1))')"
+
+          WHATS_NEW="$(python -c "
+          import pathlib, re
+          notes = pathlib.Path('store_assets/RELEASE-NOTES-' + '${APP_VERSION}' + '.md').read_text()
+          m = re.search(r'## Copy for the store listings.*?((?:^>.*\n?)+)', notes, re.DOTALL | re.MULTILINE)
+          if not m:
+              raise SystemExit('No store-listing copy found')
+          print(re.sub(r'^> ?', '', m.group(1), flags=re.MULTILINE).strip())
+          ")"
+
+          TRANSLATIONS_FILE="store_assets/release-notes-${APP_VERSION}-translations.json"
+          TRANSLATIONS_FLAG=""
+          if [ -f "$TRANSLATIONS_FILE" ]; then
+            TRANSLATIONS_FLAG="--release-notes-translations $TRANSLATIONS_FILE"
+            echo "Found MS Store translations: $TRANSLATIONS_FILE"
+          fi
+
+          python packaging/msix/submit_to_ms_store.py \
+            dist/EasyPostDesktop.msix \
+            --release-notes "$WHATS_NEW" \
+            $TRANSLATIONS_FLAG \
+            --no-poll
 
   # Store screenshots, rendered by CI rather than captured by hand on a rented
   # Mac. The macOS leg produces genuinely Mac-looking assets — real system

@@ -3,7 +3,7 @@
 Called by CI after ``altool --upload-app`` uploads the .pkg.  Apple takes
 a few minutes to process the binary before it appears in the API, so this
 script polls until the build is ready, attaches it to the app store version,
-sets the "What's New" text, and submits for review.
+sets the "What's New" text across all locales, and submits for review.
 
 Requires the same three ASC API-key env vars the upload step already has:
     ASC_KEY_ID, ASC_ISSUER_ID, ASC_API_KEY_P8_BASE64
@@ -11,7 +11,8 @@ Requires the same three ASC API-key env vars the upload step already has:
 Usage:
     python packaging/mas/submit_for_review.py \
         --version 1.6.0 --build-number 347 \
-        --whats-new "Ship with Royal Mail directly..."
+        --whats-new "Ship with Royal Mail directly..." \
+        --whats-new-translations store_assets/mas-whats-new-1.8.0.json
 """
 
 from __future__ import annotations
@@ -177,26 +178,34 @@ def set_build(client: ASCClient, version_id: str, build_id: str) -> None:
     print(f"  Build {build_id} attached to version {version_id}")
 
 
-def set_whats_new(client: ASCClient, version_id: str, whats_new: str) -> None:
-    """Set the 'What's New' text on the en-US localisation."""
-    data = client.get(f"/appStoreVersions/{version_id}/appStoreVersionLocalizations")
-    en_loc = None
-    for loc in data["data"]:
-        if loc["attributes"]["locale"] == "en-US":
-            en_loc = loc["id"]
-            break
+def set_whats_new(client: ASCClient, version_id: str, whats_new: str,
+                  translations: dict[str, str] | None = None) -> None:
+    """Set the 'What's New' text on every localisation.
 
-    if en_loc:
-        client.patch(f"/appStoreVersionLocalizations/{en_loc}", {
-            "data": {
-                "type": "appStoreVersionLocalizations",
-                "id": en_loc,
-                "attributes": {"whatsNew": whats_new},
-            }
-        })
-        print("  Updated 'What's New' on en-US")
-    else:
-        print("  WARNING: en-US localisation not found, skipping What's New")
+    *translations* maps ASC locale codes (e.g. "fr-FR") to translated text.
+    Any locale not in the map falls back to *whats_new* (the English text).
+    """
+    data = client.get(f"/appStoreVersions/{version_id}/appStoreVersionLocalizations")
+    updated, skipped = 0, 0
+    for loc in data["data"]:
+        locale = loc["attributes"]["locale"]
+        loc_id = loc["id"]
+        text = (translations or {}).get(locale, whats_new)
+        try:
+            client.patch(f"/appStoreVersionLocalizations/{loc_id}", {
+                "data": {
+                    "type": "appStoreVersionLocalizations",
+                    "id": loc_id,
+                    "attributes": {"whatsNew": text},
+                }
+            })
+            updated += 1
+        except Exception as exc:
+            print(f"  WARNING: failed to update {locale}: {exc}")
+            skipped += 1
+    source = "translated" if translations else "English"
+    print(f"  Updated 'What's New' on {updated} locales ({source})"
+          + (f", {skipped} failed" if skipped else ""))
 
 
 def submit_for_review(client: ASCClient, version_id: str) -> None:
@@ -226,6 +235,10 @@ def main() -> int:
     p.add_argument("--version", required=True, help="Marketing version (e.g. 1.6.0)")
     p.add_argument("--build-number", required=True, help="CFBundleVersion (github.run_number)")
     p.add_argument("--whats-new", required=True, help="'What's New' text for the listing")
+    p.add_argument("--whats-new-translations",
+                   help="JSON file mapping ASC locale codes to translated "
+                        "'What's New' text (locales not in the file fall back "
+                        "to --whats-new)")
     args = p.parse_args()
 
     key_id = os.environ.get("ASC_KEY_ID")
@@ -234,6 +247,12 @@ def main() -> int:
     if not all([key_id, issuer_id, key_b64]):
         sys.exit("ASC_KEY_ID, ASC_ISSUER_ID, and ASC_API_KEY_P8_BASE64 must be set")
 
+    translations = None
+    if args.whats_new_translations:
+        with open(args.whats_new_translations, encoding="utf-8") as f:
+            translations = json.load(f)
+        print(f"Loaded translations for {len(translations)} locales")
+
     key_pem = base64.b64decode(key_b64)
     client = ASCClient(key_id, issuer_id, key_pem)
 
@@ -241,7 +260,7 @@ def main() -> int:
     build_id = wait_for_build(client, app_id, args.version, args.build_number)
     version_id = find_or_create_version(client, app_id, args.version)
     set_build(client, version_id, build_id)
-    set_whats_new(client, version_id, args.whats_new)
+    set_whats_new(client, version_id, args.whats_new, translations)
     submit_for_review(client, version_id)
 
     print("\nMac App Store submission complete.")
