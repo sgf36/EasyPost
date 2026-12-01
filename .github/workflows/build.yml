@@ -14,7 +14,7 @@ on:
       - "store_assets/**"
       - "**/*.md"
       - "LICENSE"
-  # No paths-ignore here, deliberately. `build (macos-14)` and
+  # No paths-ignore here, deliberately. `build (macos-latest)` and
   # `build (windows-latest)` are required status checks on main, and a workflow
   # that never triggers reports nothing at all — so a pull request touching only
   # site/ or a .md file would sit BLOCKED for ever, waiting on checks that can
@@ -50,8 +50,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-14]
-    runs-on: ${{ matrix.os }}
+        os: [windows-latest, macos-latest]
+        include:
+          - os: macos-latest
+            runner: macos-14
+          - os: windows-latest
+            runner: windows-latest
+    runs-on: ${{ matrix.runner }}
     # Backstop for the whole job. GitHub's default is 6 hours, which is far
     # longer than anything here should legitimately take.
     timeout-minutes: 90
@@ -93,7 +98,7 @@ jobs:
       # bundling this flag file; the Windows leg omits it so the Microsoft Store
       # MSIX is not double-gated. See app/config.py:LICENSE_REQUIRED.
       - name: Enable license gate for direct-download build
-        if: matrix.os == 'macos-14'
+        if: matrix.os == 'macos-latest'
         run: touch app/resources/license_required.flag
 
       # The MCP bridge is direct-download only. The Windows leg builds the
@@ -101,7 +106,7 @@ jobs:
       # is packaged rather than here -- see "Enable MCP for the direct-download
       # Windows build" further down.
       - name: Enable MCP bridge for the macOS build
-        if: matrix.os == 'macos-14'
+        if: matrix.os == 'macos-latest'
         run: touch app/resources/mcp_supported.flag
 
       # The Windows leg's FIRST PyInstaller build feeds the Store MSIX, so the
@@ -122,10 +127,10 @@ jobs:
       # code signature — all of which a plain cross-platform zip (or an
       # artifact round-trip through Windows) destroys. arm64 macOS refuses to
       # launch an app whose signature is invalid, so this native archive is
-      # the file to distribute to end users. macos-14 runners are Apple
+      # the file to distribute to end users. macos-latest runners are Apple
       # Silicon, so this is an arm64 build.
       - name: Package macOS app (ditto)
-        if: matrix.os == 'macos-14'
+        if: matrix.os == 'macos-latest'
         run: ditto -c -k --keepParent dist/EasyPostDesktop.app "dist/EasyPostDesktop-macOS-arm64.zip"
 
       # Sign with a Developer ID cert + hardened runtime, notarize with Apple,
@@ -142,7 +147,7 @@ jobs:
       # Before notarization, not after: a bundle missing its flags must fail
       # here rather than after half an hour in Apple's queue.
       - name: Verify variant flags survived packaging (macOS)
-        if: matrix.os == 'macos-14'
+        if: matrix.os == 'macos-latest'
         run: bash packaging/verify_variant_flags.sh dist/EasyPostDesktop.app
 
       # Never on a pull request. Notarization is a paid round-trip to Apple that
@@ -150,7 +155,7 @@ jobs:
       # step below has excluded pull requests all along — this only makes the
       # two consistent.
       - name: Sign, notarize & package macOS (.dmg)
-        if: matrix.os == 'macos-14' && env.HAS_MACOS_SIGNING == 'true' && github.event_name != 'pull_request'
+        if: matrix.os == 'macos-latest' && env.HAS_MACOS_SIGNING == 'true' && github.event_name != 'pull_request'
         # Hard ceiling on the whole step. Run 29849490422 sat here for 1h58m:
         # the DMG uploaded fine, then `notarytool --wait` silently retried a
         # dead runner network until it gave up. Without this the job would
@@ -263,7 +268,7 @@ jobs:
       # uploads to App Store Connect, so an unguarded pull-request build mints a
       # real Mac App Store build off a branch nobody has merged.
       - name: Build & upload Mac App Store package (.pkg)
-        if: matrix.os == 'macos-14' && env.HAS_MAS_SIGNING == 'true' && github.event_name != 'pull_request'
+        if: matrix.os == 'macos-latest' && env.HAS_MAS_SIGNING == 'true' && github.event_name != 'pull_request'
         timeout-minutes: 30
         env:
           HAS_MAS_SIGNING: ${{ secrets.MAS_CERTIFICATE_P12_BASE64 != '' }}
@@ -332,7 +337,7 @@ jobs:
       # step polls until the build is VALID, sets the "What's New" text from
       # store_assets/RELEASE-NOTES-*.md, and submits for App Review.
       - name: Submit Mac App Store build for review
-        if: matrix.os == 'macos-14' && env.HAS_MAS_SIGNING == 'true' && github.event_name != 'pull_request'
+        if: matrix.os == 'macos-latest' && env.HAS_MAS_SIGNING == 'true' && github.event_name != 'pull_request'
         timeout-minutes: 20
         env:
           HAS_MAS_SIGNING: ${{ secrets.MAS_CERTIFICATE_P12_BASE64 != '' }}
@@ -590,7 +595,7 @@ jobs:
       fail-fast: false
       matrix:
         target:
-          - os: macos-14
+          - os: macos-latest
             platform: mac
           - os: windows-latest
             platform: windows
