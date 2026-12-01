@@ -51,7 +51,12 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+        include:
+          - os: macos-latest
+            runner: macos-15
+          - os: windows-latest
+            runner: windows-latest
+    runs-on: ${{ matrix.runner }}
     # Backstop for the whole job. GitHub's default is 6 hours, which is far
     # longer than anything here should legitimately take.
     timeout-minutes: 90
