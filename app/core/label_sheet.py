@@ -372,7 +372,7 @@ def compose_sheets(
     *,
     printer_type: str = DEFAULT_PRINTER_TYPE,
     skip_unsafe: bool = True,
-    dpi: int = 300,
+    dpi: int = 0,
     offset_x_mm: float = 0.0,
     offset_y_mm: float = 0.0,
     rotate_to_fit: bool = True,
@@ -390,21 +390,28 @@ def compose_sheets(
     left empty and the label goes to the next usable cell instead, so an inkjet
     never clips a label — it simply fits fewer per sheet.
 
+    ``dpi`` defaults to 0 (auto-detect): the canvas is composed at the highest
+    DPI declared by any input label (minimum 300), so a 600-DPI Royal Mail
+    label is never downscaled.
+
     Raises ``ValueError`` if no labels are given, or if the printer's printable
     area cannot fit a single label on this template.
     """
+    if dpi <= 0:
+        dpi = _probe_label_dpi(label_images)
     pages = _compose_pages(
         label_images, template,
         printer_type=printer_type, skip_unsafe=skip_unsafe, dpi=dpi,
         offset_x_mm=offset_x_mm, offset_y_mm=offset_y_mm, rotate_to_fit=rotate_to_fit,
     )
+    gray = [p.convert("L") for p in pages]
     buf = io.BytesIO()
-    pages[0].save(
+    gray[0].save(
         buf,
         format="PDF",
         resolution=float(dpi),
         save_all=True,
-        append_images=pages[1:],
+        append_images=gray[1:],
     )
     return buf.getvalue()
 
@@ -542,6 +549,26 @@ def _draw_crop_marks(draw, x0: int, y0: int, cell_w: int, cell_h: int, tick: int
 _ASSUMED_LABEL_DPI = 300
 
 
+def _probe_label_dpi(label_images: list[bytes]) -> int:
+    """The highest DPI declared by any label image, or 300 if none say."""
+    from PIL import Image
+
+    best = _ASSUMED_LABEL_DPI
+    for raw in label_images:
+        if not raw:
+            continue
+        try:
+            img = Image.open(io.BytesIO(raw))
+            dpi = img.info.get("dpi")
+            if dpi and dpi[0]:
+                x = float(dpi[0])
+                if 72 <= x <= 2400:
+                    best = max(best, int(round(x)))
+        except Exception:
+            pass
+    return best
+
+
 def compose_label_pages(label_images: list[bytes]) -> bytes:
     """One label per page, at the label's own physical size, as a PDF.
 
@@ -576,10 +603,9 @@ def compose_label_pages(label_images: list[bytes]) -> bytes:
         x_dpi = float(dpi[0]) if dpi and dpi[0] else _ASSUMED_LABEL_DPI
         if not 72 <= x_dpi <= 2400:
             x_dpi = _ASSUMED_LABEL_DPI
-        if label.mode != "RGB":
-            label = label.convert("RGB")
-        label.info["dpi"] = (x_dpi, x_dpi)
-        pages.append(label)
+        gray = label.convert("L")
+        gray.info["dpi"] = (x_dpi, x_dpi)
+        pages.append(gray)
 
     buf = io.BytesIO()
     pages[0].save(

@@ -57,14 +57,8 @@ from app.services.batches import (
     write_csv_template,
     write_xlsx_template,
 )
-from app.core.countries import to_alpha3
-from app.services.carriers import carrier_matches
-from app.services.click_drop import (
-    bulk_buy_click_drop,
-    save_click_drop_locally,
-)
 from app.services.label_sheets import build_combined_labels
-from app.services.manifests import create_manifest, save_manifest_locally
+from app.services.manifests import create_scan_forms_split, save_scan_form_locally
 from app.services.packages import predefined_package_choices
 from app.ui.open_file import open_label
 from app.ui.widgets.async_worker import run_async
@@ -112,11 +106,16 @@ class BatchView(QWidget):
         # optional and can fail — so this only shortens the wait.
         webhook_manager.batch_updated.connect(self._on_batch_event)
 
+        self._per_row_service_label = QLabel("")
+        self._per_row_service_label.setWordWrap(True)
+        self._per_row_service_label.setVisible(False)
+
         layout = QVBoxLayout(self)
         layout.addWidget(QLabel(f"<h2>{tr('batch_shipments.title')}</h2>"))
         layout.addWidget(self._build_import_group())
         layout.addWidget(self._build_preview_group(), stretch=1)
         layout.addWidget(self._build_customs_group())
+        layout.addWidget(self._per_row_service_label)
         layout.addWidget(self._service_picker)
         layout.addWidget(self._build_batch_group())
 
@@ -535,6 +534,46 @@ class BatchView(QWidget):
 
         self._valid_row_count = valid_count
         self._update_create_enabled()
+        self._update_service_picker_visibility()
+
+    def _update_service_picker_visibility(self) -> None:
+        valid_rows = [r for r in self._parsed_rows if r.is_valid]
+        if not valid_rows:
+            self._per_row_service_label.setVisible(False)
+            self._service_picker.setVisible(True)
+            return
+
+        rows_with = sum(
+            1 for r in valid_rows
+            if r.fields.get("carrier", "").strip() and r.fields.get("service", "").strip()
+        )
+        all_have = rows_with == len(valid_rows)
+        some_have = rows_with > 0
+
+        if all_have:
+            carriers = {r.fields["carrier"].strip() for r in valid_rows}
+            self._per_row_service_label.setText(
+                tr(
+                    "batch_shipments.per_row_carrier_service_all",
+                    count=rows_with,
+                    carriers=", ".join(sorted(carriers)),
+                )
+            )
+            self._per_row_service_label.setVisible(True)
+            self._service_picker.setVisible(False)
+        elif some_have:
+            self._per_row_service_label.setText(
+                tr(
+                    "batch_shipments.per_row_carrier_service_partial",
+                    with_count=rows_with,
+                    without_count=len(valid_rows) - rows_with,
+                )
+            )
+            self._per_row_service_label.setVisible(True)
+            self._service_picker.setVisible(True)
+        else:
+            self._per_row_service_label.setVisible(False)
+            self._service_picker.setVisible(True)
 
     def _all_rows_have_carrier_service(self) -> bool:
         """True when every valid row specifies its own carrier and service."""
@@ -586,10 +625,6 @@ class BatchView(QWidget):
 
         self._selection = selection
 
-        if selection and carrier_matches(selection.carrier, "ClickDrop"):
-            self._on_create_cd_batch(selection)
-            return
-
         self._create_batch_btn.setEnabled(False)
         self._label_prompt_shown = False
         self._label_urls = []
@@ -629,127 +664,6 @@ class BatchView(QWidget):
         )
         self._refresh_status_btn.setEnabled(True)
         self._update_status_label(batch)
-
-    # -- Click & Drop batch --------------------------------------------------
-
-    def _on_create_cd_batch(self, selection) -> None:
-        """Click & Drop bulk: create + buy in one call (no async polling)."""
-        valid_rows = [r for r in self._parsed_rows if r.is_valid]
-        if not valid_rows:
-            return
-
-        description = tr(
-            "batch_shipments.confirm_buy_body",
-        )
-        if not confirm_if_production(self, description):
-            return
-
-        self._create_batch_btn.setEnabled(False)
-        self._label_prompt_shown = False
-        self._label_urls = []
-        self._export_sheet_btn.setEnabled(False)
-
-        from_rec = self._address_by_id.get(self._from_combo.currentData())
-        from_addr = None
-        if from_rec:
-            from_addr = {
-                "fullName": (from_rec.name or from_rec.company or "").strip(),
-                "companyName": (from_rec.company or "").strip(),
-                "addressLine1": (from_rec.street1 or "").strip(),
-                "addressLine2": (from_rec.street2 or "").strip(),
-                "addressLine3": "",
-                "city": (from_rec.city or "").strip(),
-                "county": (from_rec.state or "").strip(),
-                "postcode": (from_rec.zip or "").strip(),
-                "countryCode": to_alpha3((from_rec.country or "GB").upper()),
-            }
-
-        service_code = selection.service
-        self._pending_task = run_async(
-            lambda: bulk_buy_click_drop(
-                rows=valid_rows,
-                service_code=service_code,
-                from_address=from_addr,
-            ),
-            self,
-        )
-        self._pending_task.succeeded.connect(self._on_cd_batch_complete)
-        self._pending_task.failed.connect(
-            lambda exc: (
-                self._update_create_enabled(),
-                mark_session_friction(),
-                QMessageBox.critical(
-                    self, tr("common.error"),
-                    tr("batch_shipments.create_failed_body", error=format_api_error(exc)),
-                ),
-            )
-        )
-
-    def _on_cd_batch_complete(self, result) -> None:
-        self._update_create_enabled()
-        from app.core.client import client_manager
-        mode = client_manager.active_mode
-
-        label_paths: list[str] = []
-        for order in result.created:
-            to_str = ""
-            save_click_drop_locally(order, mode, to_address=to_str)
-            if order.label_pdf_path:
-                label_paths.append(order.label_pdf_path)
-            if order.tracking_number:
-                self._track_cd_order(order.tracking_number, mode)
-
-        self._label_urls = label_paths
-        self._export_sheet_btn.setEnabled(bool(label_paths))
-        self._generate_labels_btn.setEnabled(bool(label_paths))
-
-        created = len(result.created)
-        failed = len(result.failed)
-        status = tr(
-            "batch_shipments.status_label",
-            batch_id=f"cd-bulk",
-            state="purchased",
-            num_shipments=created,
-        )
-        if failed:
-            errors = []
-            for fo in result.failed:
-                msgs = [e.get("message", str(e)) for e in fo.get("errors", [])]
-                errors.append("; ".join(msgs) if msgs else str(fo))
-            status += "\n" + "\n".join(errors[:10])
-            mark_session_friction()
-
-        self._status_label.setText(status)
-        self._buy_batch_btn.setEnabled(False)
-        self._refresh_status_btn.setEnabled(False)
-
-        if not failed:
-            QMessageBox.information(
-                self, tr("batch_shipments.purchased_title"),
-                tr("batch_shipments.purchased_body"),
-            )
-            note_successful_shipment()
-            schedule_review_prompt(self)
-        else:
-            QMessageBox.warning(
-                self, tr("batch_shipments.purchase_problems_title"),
-                tr("batch_shipments.purchase_problems_body",
-                   details=f"{created} created, {failed} failed"),
-            )
-
-    def _track_cd_order(self, tracking_code: str, mode: str | None) -> None:
-        from app.services.tracking import create_tracker, save_tracker_locally
-
-        def _do_track():
-            tracker = create_tracker(tracking_code, carrier="RoyalMail")
-            save_tracker_locally(tracker, mode)
-
-        task = run_async(_do_track, self)
-        task.failed.connect(
-            lambda exc: logger.warning(
-                "Could not create tracker for CD batch %s: %s", tracking_code, exc
-            )
-        )
 
     def _on_refresh_status(self) -> None:
         if not self._current_batch:
@@ -1035,24 +949,29 @@ class BatchView(QWidget):
         if not ids:
             return
         self._manifest_btn.setEnabled(False)
-        self._pending_task = run_async(lambda: create_manifest(ids), self)
-        self._pending_task.succeeded.connect(lambda result: self._on_manifest_created(result, ids))
+        self._pending_task = run_async(lambda: create_scan_forms_split(ids), self)
+        self._pending_task.succeeded.connect(lambda sfs: self._on_manifests_created(sfs, ids))
         self._pending_task.failed.connect(self._on_manifest_failed)
 
-    def _on_manifest_created(self, result, shipment_ids: list[str]) -> None:
+    def _on_manifests_created(self, scan_forms: list, shipment_ids: list[str]) -> None:
         self._manifest_btn.setEnabled(True)
-        save_manifest_locally(result.scan_form, shipment_ids, result.local_pdf_path)
-        path_to_open = result.local_pdf_path or getattr(result.scan_form, "form_url", None)
+        for sf in scan_forms:
+            save_scan_form_locally(sf)
         count = len(shipment_ids)
-        if path_to_open:
+        form_urls = [getattr(sf, "form_url", None) for sf in scan_forms if getattr(sf, "form_url", None)]
+        if form_urls:
+            msg = tr("batch_shipments.manifest_created_body", count=count)
+            if len(scan_forms) > 1:
+                msg += "\n" + tr("batch_shipments.manifest_split_note", manifests=len(scan_forms))
             reply = QMessageBox.question(
                 self,
                 tr("batch_shipments.manifest_created_title"),
-                tr("batch_shipments.manifest_created_body", count=count),
+                msg,
                 QMessageBox.StandardButton.Open | QMessageBox.StandardButton.Close,
             )
             if reply == QMessageBox.StandardButton.Open:
-                open_label(path_to_open)
+                for url in form_urls:
+                    open_label(url)
         else:
             QMessageBox.information(
                 self,

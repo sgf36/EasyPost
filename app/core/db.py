@@ -41,6 +41,8 @@ CREATE TABLE IF NOT EXISTS shipments (
     status TEXT,
     to_address TEXT,
     from_address TEXT,
+    to_country TEXT,
+    from_country TEXT,
     carrier TEXT,
     service TEXT,
     rate_amount TEXT,
@@ -194,34 +196,6 @@ CREATE TABLE IF NOT EXISTS service_levels_cache (
     cached_at TEXT DEFAULT (datetime('now'))
 );
 
--- Carrier manifests (EasyPost ScanForms). A manifest groups purchased
--- shipments for end-of-day closeout — Royal Mail requires one before
--- collection. tracking_codes is a JSON array of the tracking codes covered.
-CREATE TABLE IF NOT EXISTS scan_forms (
-    id TEXT PRIMARY KEY,
-    mode TEXT NOT NULL,
-    status TEXT,
-    form_url TEXT,
-    tracking_codes TEXT,
-    shipment_count INTEGER,
-    message TEXT,
-    created_at TEXT DEFAULT (datetime('now'))
-);
-
--- Click & Drop orders. Stores the Click & Drop-specific fields that do not
--- map onto the EasyPost-shaped shipments table. The matching shipments row
--- uses id = "cd_{order_identifier}" so the two are joinable.
-CREATE TABLE IF NOT EXISTS click_drop_orders (
-    order_identifier INTEGER PRIMARY KEY,
-    mode TEXT NOT NULL,
-    order_reference TEXT,
-    service_code TEXT,
-    tracking_number TEXT,
-    label_pdf_path TEXT,
-    status TEXT,
-    created_at TEXT DEFAULT (datetime('now'))
-);
-
 -- Spend requests raised by an AI agent over MCP, awaiting human approval in
 -- the desktop app. Nothing here is trusted: `summary_json` is re-fetched from
 -- EasyPost at approval time rather than taken from whatever the agent said,
@@ -239,6 +213,22 @@ CREATE TABLE IF NOT EXISTS mcp_approvals (
     error TEXT,
     requested_at TEXT DEFAULT (datetime('now')),
     decided_at TEXT
+);
+
+-- Royal Mail ScanForms (manifests). A ScanForm groups purchased shipments
+-- sharing the same origin address into a manifest document with a scannable
+-- barcode the pickup driver scans at collection. Immutable once created.
+CREATE TABLE IF NOT EXISTS scan_forms (
+    id TEXT PRIMARY KEY,
+    mode TEXT NOT NULL,
+    status TEXT,
+    message TEXT,
+    address TEXT,
+    tracking_codes TEXT,
+    form_url TEXT,
+    batch_id TEXT,
+    num_shipments INTEGER,
+    created_at TEXT DEFAULT (datetime('now'))
 );
 
 -- Append-only record of every MCP tool invocation. Deliberately separate from
@@ -278,6 +268,8 @@ _COLUMN_MIGRATIONS = [
     ("shipments", "scan_form_id", "TEXT"),
     ("scan_forms", "local_form_path", "TEXT"),
     ("shipments", "provider", "TEXT DEFAULT 'easypost'"),
+    ("shipments", "to_country", "TEXT"),
+    ("shipments", "from_country", "TEXT"),
 ]
 
 

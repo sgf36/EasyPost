@@ -1,12 +1,17 @@
-"""Dedicated Manifests tab: create carrier manifests and browse history."""
+"""Royal Mail manifesting: create ScanForms from purchased shipments."""
 
 from functools import partial
 
+from PySide6.QtCore import Qt, QUrl
+from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (
+    QAbstractItemView,
     QGroupBox,
     QHBoxLayout,
     QHeaderView,
     QLabel,
+    QListWidget,
+    QListWidgetItem,
     QMessageBox,
     QPushButton,
     QTableWidget,
@@ -17,209 +22,212 @@ from PySide6.QtWidgets import (
 
 from app.core.errors import format_api_error
 from app.i18n import tr
-from app.services.formatting import display_carrier, display_service
+from app.services.formatting import display_carrier, display_service, display_status
 from app.services.manifests import (
-    ManifestError,
-    ManifestResult,
-    create_manifest,
-    list_manifests,
-    save_manifest_locally,
-    unmanifested_shipments,
+    create_scan_forms_split,
+    list_local_scan_forms,
+    manifestable_shipment_ids,
+    retrieve_scan_form,
+    save_scan_form_locally,
 )
-from app.ui.open_file import open_label
 from app.ui.widgets.async_worker import run_async
 
-_UNMANIFESTED_COLS = [
-    "manifests.unmanifested_col_tracking",
-    "manifests.unmanifested_col_to",
-    "manifests.unmanifested_col_carrier",
-    "manifests.unmanifested_col_service",
-    "manifests.unmanifested_col_date",
-]
-
-_HISTORY_COLS = [
-    "manifests.col_created",
-    "manifests.col_shipments",
-    "manifests.col_tracking_codes",
-    "manifests.col_status",
-    None,
-]
+_TABLE_COLUMNS = 6
 
 
 class ManifestsView(QWidget):
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self._pending_task = None
-        self._unmanifested = []
-        self._manifests = []
 
         layout = QVBoxLayout(self)
         layout.addWidget(QLabel(f"<h2>{tr('manifests.title')}</h2>"))
-        layout.addWidget(self._build_create_group(), stretch=1)
-        layout.addWidget(self._build_history_group(), stretch=1)
-
-        self._refresh_all()
+        intro = QLabel(tr("manifests.intro"))
+        intro.setWordWrap(True)
+        layout.addWidget(intro)
+        layout.addWidget(self._build_create_group())
+        layout.addWidget(self._build_table_group(), stretch=1)
 
     def _build_create_group(self) -> QGroupBox:
         group = QGroupBox(tr("manifests.create_group_title"))
-        headers = [tr(k) for k in _UNMANIFESTED_COLS]
-        self._um_table = QTableWidget(0, len(headers))
-        self._um_table.setHorizontalHeaderLabels(headers)
-        header = self._um_table.horizontalHeader()
-        for i in range(len(headers)):
-            header.setSectionResizeMode(i, QHeaderView.ResizeMode.ResizeToContents)
-        header.setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
-        self._um_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
-        self._um_table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
-        self._um_table.setSelectionMode(QTableWidget.SelectionMode.ExtendedSelection)
 
-        select_all_btn = QPushButton(tr("manifests.select_all_button"))
-        select_all_btn.clicked.connect(self._um_table.selectAll)
+        self._shipments_list = QListWidget()
+        self._shipments_list.setSelectionMode(
+            QAbstractItemView.SelectionMode.MultiSelection
+        )
+        self._shipments_list.setMaximumHeight(180)
+
+        self._select_all_btn = QPushButton(tr("manifests.select_all_button"))
+        self._select_all_btn.clicked.connect(self._select_all)
+
+        self._refresh_eligible_btn = QPushButton(tr("manifests.refresh_eligible_button"))
+        self._refresh_eligible_btn.clicked.connect(self._refresh_eligible)
+
         self._create_btn = QPushButton(tr("manifests.create_button"))
-        self._create_btn.clicked.connect(self._on_create_clicked)
+        self._create_btn.clicked.connect(self._on_create)
 
         buttons = QHBoxLayout()
-        buttons.addWidget(select_all_btn)
-        buttons.addWidget(self._create_btn)
+        buttons.addWidget(self._select_all_btn)
+        buttons.addWidget(self._refresh_eligible_btn)
         buttons.addStretch(1)
+        buttons.addWidget(self._create_btn)
 
-        layout = QVBoxLayout()
-        layout.addWidget(self._um_table)
-        layout.addLayout(buttons)
-        group.setLayout(layout)
+        group_layout = QVBoxLayout()
+        eligible_lbl = QLabel(tr("manifests.eligible_label"))
+        eligible_lbl.setWordWrap(True)
+        group_layout.addWidget(eligible_lbl)
+        group_layout.addWidget(self._shipments_list)
+        group_layout.addLayout(buttons)
+        group.setLayout(group_layout)
         return group
 
-    def _build_history_group(self) -> QGroupBox:
-        group = QGroupBox(tr("manifests.history_group_title"))
-        headers = [tr(k) if k else "" for k in _HISTORY_COLS]
-        self._hist_table = QTableWidget(0, len(headers))
-        self._hist_table.setHorizontalHeaderLabels(headers)
-        header = self._hist_table.horizontalHeader()
-        for i in range(len(headers)):
-            header.setSectionResizeMode(i, QHeaderView.ResizeMode.ResizeToContents)
-        header.setSectionResizeMode(2, QHeaderView.ResizeMode.Stretch)
-        self._hist_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
-        self._hist_table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
-
-        reload_btn = QPushButton(tr("manifests.reload_button"))
-        reload_btn.clicked.connect(self._refresh_all)
-
-        buttons = QHBoxLayout()
-        buttons.addWidget(reload_btn)
-        buttons.addStretch(1)
-
+    def _build_table_group(self) -> QGroupBox:
+        group = QGroupBox(tr("manifests.table_group_title"))
+        self._table = QTableWidget(0, _TABLE_COLUMNS)
+        self._table.setHorizontalHeaderLabels([
+            tr("manifests.col_id"),
+            tr("manifests.col_status"),
+            tr("manifests.col_address"),
+            tr("manifests.col_shipments"),
+            tr("manifests.col_created"),
+            "",
+        ])
+        self._table.horizontalHeader().setSectionResizeMode(
+            QHeaderView.ResizeMode.Stretch
+        )
+        self._table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         layout = QVBoxLayout()
-        layout.addWidget(self._hist_table)
-        layout.addLayout(buttons)
+        layout.addWidget(self._table)
         group.setLayout(layout)
         return group
 
     def on_show(self) -> None:
-        self._refresh_all()
+        self._refresh_eligible()
+        self._refresh_table()
 
-    def _refresh_all(self) -> None:
-        self._refresh_unmanifested()
-        self._refresh_history()
+    def _select_all(self) -> None:
+        self._shipments_list.selectAll()
 
-    def _refresh_unmanifested(self) -> None:
-        records = unmanifested_shipments()
-        self._unmanifested = records
-        self._um_table.setRowCount(len(records))
+    def _refresh_eligible(self) -> None:
+        self._shipments_list.clear()
+        try:
+            rows = manifestable_shipment_ids()
+        except Exception:
+            return
+        for row in rows:
+            label = (
+                f"{row.get('tracking_code', '')} — "
+                f"{display_carrier(row.get('carrier', ''))} "
+                f"{display_service(row.get('service', ''))}".rstrip()
+            )
+            item = QListWidgetItem(label)
+            item.setData(Qt.ItemDataRole.UserRole, row["id"])
+            self._shipments_list.addItem(item)
+
+    def _on_create(self) -> None:
+        selected = self._shipments_list.selectedItems()
+        if not selected:
+            QMessageBox.warning(
+                self,
+                tr("manifests.no_selection_title"),
+                tr("manifests.no_selection_body"),
+            )
+            return
+
+        shipment_ids = [item.data(Qt.ItemDataRole.UserRole) for item in selected]
+
+        if (
+            QMessageBox.question(
+                self,
+                tr("manifests.confirm_title"),
+                tr("manifests.confirm_body", count=len(shipment_ids)),
+            )
+            != QMessageBox.StandardButton.Yes
+        ):
+            return
+
+        self._create_btn.setEnabled(False)
+        self._pending_task = run_async(
+            lambda: create_scan_forms_split(shipment_ids), self
+        )
+        self._pending_task.succeeded.connect(self._on_created)
+        self._pending_task.failed.connect(self._on_create_failed)
+
+    def _on_created(self, scan_forms: list) -> None:
+        self._create_btn.setEnabled(True)
+        for sf in scan_forms:
+            save_scan_form_locally(sf)
+        self._refresh_eligible()
+        self._refresh_table()
+        if len(scan_forms) == 1:
+            status = getattr(scan_forms[0], "status", "creating")
+            QMessageBox.information(
+                self,
+                tr("manifests.created_title"),
+                tr("manifests.created_body", status=status, id=scan_forms[0].id),
+            )
+        else:
+            ids = ", ".join(sf.id for sf in scan_forms)
+            QMessageBox.information(
+                self,
+                tr("manifests.created_title"),
+                tr("manifests.created_split_body", count=len(scan_forms), ids=ids),
+            )
+
+    def _on_create_failed(self, exc: Exception) -> None:
+        self._create_btn.setEnabled(True)
+        QMessageBox.critical(
+            self,
+            tr("common.error"),
+            tr("manifests.create_failed_body", error=format_api_error(exc)),
+        )
+
+    def _refresh_table(self) -> None:
+        records = list_local_scan_forms()
+        self._table.setRowCount(len(records))
         for row, rec in enumerate(records):
             values = [
-                rec.tracking_code or "",
-                rec.to_address or "",
-                display_carrier(rec.carrier or ""),
-                display_service(rec.service or ""),
-                (rec.created_at or "")[:10],
+                rec.id or "",
+                display_status(rec.status),
+                rec.address or "",
+                str(rec.num_shipments or 0),
+                rec.created_at or "",
             ]
-            for col, val in enumerate(values):
-                self._um_table.setItem(row, col, QTableWidgetItem(val))
-        if not records:
-            self._um_table.setRowCount(1)
-            item = QTableWidgetItem(tr("manifests.no_unmanifested"))
-            self._um_table.setItem(0, 0, item)
-            self._um_table.setSpan(0, 0, 1, len(_UNMANIFESTED_COLS))
-
-    def _refresh_history(self) -> None:
-        manifests = list_manifests()
-        self._manifests = manifests
-        self._hist_table.setRowCount(len(manifests))
-        for row, m in enumerate(manifests):
-            codes_display = ", ".join(m.tracking_codes[:5])
-            if len(m.tracking_codes) > 5:
-                codes_display += f" (+{len(m.tracking_codes) - 5})"
-            values = [
-                (m.created_at or "")[:19],
-                str(m.shipment_count),
-                codes_display,
-                m.status or "",
-            ]
-            for col, val in enumerate(values):
-                self._hist_table.setItem(row, col, QTableWidgetItem(val))
+            for col, value in enumerate(values):
+                self._table.setItem(row, col, QTableWidgetItem(value))
 
             actions = QWidget()
             actions_layout = QHBoxLayout(actions)
             actions_layout.setContentsMargins(0, 0, 0, 0)
-            manifest_path = m.local_form_path or m.form_url
-            if manifest_path:
-                dl_btn = QPushButton(tr("manifests.download_button"))
-                dl_btn.clicked.connect(partial(open_label, manifest_path))
-                actions_layout.addWidget(dl_btn)
-            self._hist_table.setCellWidget(row, len(_HISTORY_COLS) - 1, actions)
 
-    def _on_create_clicked(self) -> None:
-        rows = sorted({idx.row() for idx in self._um_table.selectionModel().selectedRows()})
-        selected = [self._unmanifested[r] for r in rows if r < len(self._unmanifested)]
-        if not selected:
-            QMessageBox.information(
-                self,
-                tr("manifests.created_title"),
-                tr("manifests.no_unmanifested"),
-            )
-            return
+            refresh_btn = QPushButton(tr("manifests.refresh_button"))
+            refresh_btn.clicked.connect(partial(self._on_refresh_status, rec.id))
+            actions_layout.addWidget(refresh_btn)
 
-        carriers = {s.carrier for s in selected if s.carrier}
-        if len(carriers) > 1:
-            QMessageBox.warning(
-                self,
-                tr("manifests.created_title"),
-                tr("manifests.mixed_carrier"),
-            )
-            return
+            if rec.form_url:
+                pdf_btn = QPushButton(tr("manifests.view_pdf_button"))
+                pdf_btn.clicked.connect(partial(self._open_pdf, rec.form_url))
+                actions_layout.addWidget(pdf_btn)
 
-        ids = [s.id for s in selected]
-        self._create_btn.setEnabled(False)
-        self._pending_task = run_async(lambda: create_manifest(ids), self)
-        self._pending_task.succeeded.connect(lambda result: self._on_manifest_created(result, ids))
-        self._pending_task.failed.connect(self._on_manifest_failed)
+            self._table.setCellWidget(row, _TABLE_COLUMNS - 1, actions)
 
-    def _on_manifest_created(self, result: ManifestResult, shipment_ids: list[str]) -> None:
-        self._create_btn.setEnabled(True)
-        save_manifest_locally(result.scan_form, shipment_ids, result.local_pdf_path)
-        self._refresh_all()
-
-        path_to_open = result.local_pdf_path or getattr(result.scan_form, "form_url", None)
-        if path_to_open:
-            reply = QMessageBox.question(
-                self,
-                tr("manifests.created_title"),
-                tr("manifests.created_body", count=len(shipment_ids)),
-                QMessageBox.StandardButton.Open | QMessageBox.StandardButton.Close,
-            )
-            if reply == QMessageBox.StandardButton.Open:
-                open_label(path_to_open)
-        else:
-            QMessageBox.information(
-                self,
-                tr("manifests.created_title"),
-                tr("manifests.created_body", count=len(shipment_ids)),
-            )
-
-    def _on_manifest_failed(self, exc: Exception) -> None:
-        self._create_btn.setEnabled(True)
-        QMessageBox.critical(
-            self,
-            tr("manifests.created_title"),
-            tr("manifests.create_failed_body", error=format_api_error(exc)),
+    def _on_refresh_status(self, scan_form_id: str) -> None:
+        self._pending_task = run_async(
+            lambda: retrieve_scan_form(scan_form_id), self
         )
+        self._pending_task.succeeded.connect(self._on_status_refreshed)
+        self._pending_task.failed.connect(
+            lambda exc: QMessageBox.critical(
+                self,
+                tr("common.error"),
+                tr("manifests.refresh_failed_body", error=format_api_error(exc)),
+            )
+        )
+
+    def _on_status_refreshed(self, scan_form) -> None:
+        save_scan_form_locally(scan_form)
+        self._refresh_table()
+
+    @staticmethod
+    def _open_pdf(url: str) -> None:
+        QDesktopServices.openUrl(QUrl(url))
