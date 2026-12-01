@@ -106,11 +106,16 @@ class BatchView(QWidget):
         # optional and can fail — so this only shortens the wait.
         webhook_manager.batch_updated.connect(self._on_batch_event)
 
+        self._per_row_service_label = QLabel("")
+        self._per_row_service_label.setWordWrap(True)
+        self._per_row_service_label.setVisible(False)
+
         layout = QVBoxLayout(self)
         layout.addWidget(QLabel(f"<h2>{tr('batch_shipments.title')}</h2>"))
         layout.addWidget(self._build_import_group())
         layout.addWidget(self._build_preview_group(), stretch=1)
         layout.addWidget(self._build_customs_group())
+        layout.addWidget(self._per_row_service_label)
         layout.addWidget(self._service_picker)
         layout.addWidget(self._build_batch_group())
 
@@ -529,6 +534,46 @@ class BatchView(QWidget):
 
         self._valid_row_count = valid_count
         self._update_create_enabled()
+        self._update_service_picker_visibility()
+
+    def _update_service_picker_visibility(self) -> None:
+        valid_rows = [r for r in self._parsed_rows if r.is_valid]
+        if not valid_rows:
+            self._per_row_service_label.setVisible(False)
+            self._service_picker.setVisible(True)
+            return
+
+        rows_with = sum(
+            1 for r in valid_rows
+            if r.fields.get("carrier", "").strip() and r.fields.get("service", "").strip()
+        )
+        all_have = rows_with == len(valid_rows)
+        some_have = rows_with > 0
+
+        if all_have:
+            carriers = {r.fields["carrier"].strip() for r in valid_rows}
+            self._per_row_service_label.setText(
+                tr(
+                    "batch_shipments.per_row_carrier_service_all",
+                    count=rows_with,
+                    carriers=", ".join(sorted(carriers)),
+                )
+            )
+            self._per_row_service_label.setVisible(True)
+            self._service_picker.setVisible(False)
+        elif some_have:
+            self._per_row_service_label.setText(
+                tr(
+                    "batch_shipments.per_row_carrier_service_partial",
+                    with_count=rows_with,
+                    without_count=len(valid_rows) - rows_with,
+                )
+            )
+            self._per_row_service_label.setVisible(True)
+            self._service_picker.setVisible(True)
+        else:
+            self._per_row_service_label.setVisible(False)
+            self._service_picker.setVisible(True)
 
     def _all_rows_have_carrier_service(self) -> bool:
         """True when every valid row specifies its own carrier and service."""

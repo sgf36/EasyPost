@@ -106,6 +106,8 @@
   "batch_shipments.missing_service_body": "Choose a carrier and service. A batch has no rates to pick from later, so the service has to be set before the batch is created.",
   "batch_shipments.missing_service_title": "Missing service",
   "batch_shipments.no_batch_label": "No batch created yet.",
+  "batch_shipments.per_row_carrier_service_all": "All {count} rows specify carrier/service in the import ({carriers}). No service selection needed.",
+  "batch_shipments.per_row_carrier_service_partial": "{with_count} rows specify their own carrier/service. The selector below provides defaults for the remaining {without_count} rows.",
   "batch_shipments.no_csv_loaded": "No CSV loaded.",
   "batch_shipments.preview_group_title": "2. Preview && validate",
   "batch_shipments.purchase_problems_body": "Some shipments in this batch were not bought:\n\n{details}",
