@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "ٹریکنگ نمبر",
   "update_banner.available": "ورژن {version} دستیاب ہے۔",
   "update_banner.dismiss": "برخاست کریں",
-  "update_banner.download": "ڈاؤن لوڈ کریں"
+  "update_banner.download": "ڈاؤن لوڈ کریں",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

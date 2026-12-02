@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "کد رهگیری",
   "update_banner.available": "نسخه {version} در دسترس است.",
   "update_banner.dismiss": "رد کردن",
-  "update_banner.download": "دانلود"
+  "update_banner.download": "دانلود",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

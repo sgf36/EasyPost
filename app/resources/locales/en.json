@@ -136,6 +136,7 @@
   "batch_shipments.manifest_button": "Manifest",
   "batch_shipments.manifest_created_body": "Manifest created for {count} shipment(s).",
   "batch_shipments.manifest_created_title": "Manifest created",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested.",
   "batch_shipments.manifest_failed_body": "Could not create manifest:\n{error}",
   "batch_shipments.manifest_split_note": "Domestic and international shipments were manifested separately ({manifests} manifests).",
   "batch_shipments.manifest_open_button": "Open manifest PDF",

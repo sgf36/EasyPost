@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "Номер отслеживания",
   "update_banner.available": "Доступна версия {version}.",
   "update_banner.dismiss": "Закрыть",
-  "update_banner.download": "Скачать"
+  "update_banner.download": "Скачать",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "เลขพัสดุ",
   "update_banner.available": "เวอร์ชัน {version} พร้อมใช้งานแล้ว",
   "update_banner.dismiss": "ปิด",
-  "update_banner.download": "ดาวน์โหลด"
+  "update_banner.download": "ดาวน์โหลด",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

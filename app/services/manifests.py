@@ -147,6 +147,13 @@ def save_scan_form_locally(scan_form) -> None:
                 getattr(scan_form, "created_at", None),
             ),
         )
+        if tracking_codes:
+            placeholders = ",".join("?" * len(tracking_codes))
+            cur.execute(
+                f"""UPDATE shipments SET scan_form_id = ?
+                    WHERE mode = ? AND tracking_code IN ({placeholders})""",
+                [scan_form.id, mode, *tracking_codes],
+            )
 
 
 @dataclass
@@ -175,6 +182,34 @@ def list_local_scan_forms() -> list[ScanFormRecord]:
         )
         rows = cur.fetchall()
     return [ScanFormRecord(**{k: row[k] for k in _SCAN_FORM_FIELDS}) for row in rows]
+
+
+def filter_manifestable(shipment_ids: list[str]) -> list[str]:
+    """Return only the IDs that are still eligible for manifesting.
+
+    Drops shipments that are already in a scan form, voided, or missing
+    from the local database (not yet recorded).
+    """
+    if not shipment_ids:
+        return []
+    mode = client_manager.active_mode
+    placeholders = ",".join("?" * len(shipment_ids))
+    with db_cursor() as cur:
+        cur.execute(
+            f"""SELECT s.id FROM shipments s
+                WHERE s.mode = ?
+                  AND s.id IN ({placeholders})
+                  AND s.tracking_code IS NOT NULL
+                  AND s.refund_status IS NULL
+                  AND NOT EXISTS (
+                      SELECT 1 FROM scan_forms sf
+                      WHERE sf.mode = ?
+                        AND (',' || sf.tracking_codes || ',')
+                            LIKE ('%,' || s.tracking_code || ',%')
+                  )""",
+            [mode, *shipment_ids, mode],
+        )
+        return [row["id"] for row in cur.fetchall()]
 
 
 def manifestable_shipment_ids() -> list[dict]:

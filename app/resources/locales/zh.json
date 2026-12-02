@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "追踪号",
   "update_banner.available": "版本 {version} 现已可用。",
   "update_banner.dismiss": "忽略",
-  "update_banner.download": "下载"
+  "update_banner.download": "下载",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

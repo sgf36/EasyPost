@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "Broj za praćenje",
   "update_banner.available": "Verzija {version} je dostupna.",
   "update_banner.dismiss": "Odbaci",
-  "update_banner.download": "Preuzmi"
+  "update_banner.download": "Preuzmi",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

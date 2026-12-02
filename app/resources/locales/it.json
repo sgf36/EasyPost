@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "Numero di tracciamento",
   "update_banner.available": "La versione {version} è disponibile.",
   "update_banner.dismiss": "Ignora",
-  "update_banner.download": "Scarica"
+  "update_banner.download": "Scarica",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

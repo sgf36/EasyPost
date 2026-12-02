@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "Sledovací číslo",
   "update_banner.available": "Verze {version} je k dispozici.",
   "update_banner.dismiss": "Zavřít",
-  "update_banner.download": "Stáhnout"
+  "update_banner.download": "Stáhnout",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

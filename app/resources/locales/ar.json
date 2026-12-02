@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "رقم التتبع",
   "update_banner.available": "الإصدار {version} متاح.",
   "update_banner.dismiss": "تجاهل",
-  "update_banner.download": "تنزيل"
+  "update_banner.download": "تنزيل",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

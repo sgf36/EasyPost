@@ -59,7 +59,7 @@ from app.services.batches import (
     write_xlsx_template,
 )
 from app.services.label_sheets import build_combined_labels
-from app.services.manifests import create_scan_forms_split, save_scan_form_locally
+from app.services.manifests import create_scan_forms_split, filter_manifestable, save_scan_form_locally
 from app.ui.open_file import open_label
 from app.ui.widgets.async_worker import run_async
 from app.ui.widgets.print_sheet_dialog import PrintSheetDialog
@@ -954,6 +954,14 @@ class BatchView(QWidget):
             return
         ids = bought_shipment_ids(self._current_batch)
         if not ids:
+            return
+        ids = filter_manifestable(ids)
+        if not ids:
+            QMessageBox.information(
+                self,
+                tr("batch_shipments.manifest_created_title"),
+                tr("batch_shipments.all_already_manifested"),
+            )
             return
         self._manifest_btn.setEnabled(False)
         self._pending_task = run_async(lambda: create_scan_forms_split(ids), self)

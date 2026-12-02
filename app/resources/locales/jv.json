@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "Nomer lacak",
   "update_banner.available": "Versi {version} kasedhiya.",
   "update_banner.dismiss": "Tutup",
-  "update_banner.download": "Unduh"
+  "update_banner.download": "Unduh",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

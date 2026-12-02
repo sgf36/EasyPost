@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "Lambarka Raadraaca",
   "update_banner.available": "Nooca {version} ayaa la heli karaa.",
   "update_banner.dismiss": "Iska daa",
-  "update_banner.download": "Soo deji"
+  "update_banner.download": "Soo deji",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

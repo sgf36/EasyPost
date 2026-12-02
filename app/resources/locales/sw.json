@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "Namba ya ufuatiliaji",
   "update_banner.available": "Toleo {version} linapatikana.",
   "update_banner.dismiss": "Ondoa",
-  "update_banner.download": "Pakua"
+  "update_banner.download": "Pakua",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

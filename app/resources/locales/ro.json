@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "Număr de urmărire",
   "update_banner.available": "Versiunea {version} este disponibilă.",
   "update_banner.dismiss": "Închide",
-  "update_banner.download": "Descarcă"
+  "update_banner.download": "Descarcă",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

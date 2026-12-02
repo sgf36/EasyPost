@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "ලුහුබැඳීමේ අංකය",
   "update_banner.available": "{version} අනුවාදය ලබා ගත හැකිය.",
   "update_banner.dismiss": "වසන්න",
-  "update_banner.download": "බාගන්න"
+  "update_banner.download": "බාගන්න",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

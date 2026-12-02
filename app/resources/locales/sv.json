@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "Spårningsnummer",
   "update_banner.available": "Version {version} är tillgänglig.",
   "update_banner.dismiss": "Avfärda",
-  "update_banner.download": "Ladda ner"
+  "update_banner.download": "Ladda ner",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

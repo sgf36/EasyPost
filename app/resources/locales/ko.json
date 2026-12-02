@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "운송장 번호",
   "update_banner.available": "버전 {version}을(를) 사용할 수 있습니다.",
   "update_banner.dismiss": "닫기",
-  "update_banner.download": "다운로드"
+  "update_banner.download": "다운로드",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

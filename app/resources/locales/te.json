@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "ట్రాకింగ్ నంబర్",
   "update_banner.available": "వెర్షన్ {version} అందుబాటులో ఉంది.",
   "update_banner.dismiss": "విస్మరించు",
-  "update_banner.download": "డౌన్‌లోడ్ చేయండి"
+  "update_banner.download": "డౌన్‌లోడ్ చేయండి",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

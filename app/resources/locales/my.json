@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "ခြေရာခံနံပါတ်",
   "update_banner.available": "ဗားရှင်း {version} ကို ရရှိနိုင်ပါပြီ။",
   "update_banner.dismiss": "ပိတ်ပါ",
-  "update_banner.download": "ဒေါင်းလုဒ်လုပ်ပါ"
+  "update_banner.download": "ဒေါင်းလုဒ်လုပ်ပါ",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

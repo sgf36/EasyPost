@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "የመከታተያ ቁጥር",
   "update_banner.available": "ስሪት {version} ይገኛል።",
   "update_banner.dismiss": "አሰናብት",
-  "update_banner.download": "አውርድ"
+  "update_banner.download": "አውርድ",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

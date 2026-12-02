@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "Nọmba nchọpụta",
   "update_banner.available": "Ụdị {version} dị.",
   "update_banner.dismiss": "Wepụ",
-  "update_banner.download": "Budata"
+  "update_banner.download": "Budata",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

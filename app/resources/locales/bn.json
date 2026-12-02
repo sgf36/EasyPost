@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "ট্র্যাকিং নম্বর",
   "update_banner.available": "সংস্করণ {version} উপলব্ধ।",
   "update_banner.dismiss": "খারিজ করুন",
-  "update_banner.download": "ডাউনলোড করুন"
+  "update_banner.download": "ডাউনলোড করুন",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

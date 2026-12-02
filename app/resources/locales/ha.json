@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "Lambar bibiya",
   "update_banner.available": "Sigar {version} tana samuwa.",
   "update_banner.dismiss": "Kore",
-  "update_banner.download": "Sauke"
+  "update_banner.download": "Sauke",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

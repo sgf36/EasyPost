@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "ଟ୍ରାକିଂ ନମ୍ବର",
   "update_banner.available": "ସଂସ୍କରଣ {version} ଉପଲବ୍ଧ।",
   "update_banner.dismiss": "ଖାରଜ କରନ୍ତୁ",
-  "update_banner.download": "ଡାଉନଲୋଡ୍ କରନ୍ତୁ"
+  "update_banner.download": "ଡାଉନଲୋଡ୍ କରନ୍ତୁ",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

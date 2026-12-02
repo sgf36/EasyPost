@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "டிராக்கிங் எண்",
   "update_banner.available": "பதிப்பு {version} கிடைக்கிறது.",
   "update_banner.dismiss": "விலக்கு",
-  "update_banner.download": "பதிவிறக்கு"
+  "update_banner.download": "பதிவிறக்கு",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

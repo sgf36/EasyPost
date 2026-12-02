@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "ಟ್ರ್ಯಾಕಿಂಗ್ ಸಂಖ್ಯೆ",
   "update_banner.available": "ಆವೃತ್ತಿ {version} ಲಭ್ಯವಿದೆ.",
   "update_banner.dismiss": "ವಜಾಗೊಳಿಸಿ",
-  "update_banner.download": "ಡೌನ್‌ಲೋಡ್"
+  "update_banner.download": "ಡೌನ್‌ಲೋಡ್",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "Nombor penjejakan",
   "update_banner.available": "Versi {version} tersedia.",
   "update_banner.dismiss": "Ketepikan",
-  "update_banner.download": "Muat turun"
+  "update_banner.download": "Muat turun",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

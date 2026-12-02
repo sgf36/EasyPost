@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "ट्रॅकिंग नंबर",
   "update_banner.available": "आवृत्ती {version} उपलब्ध आहे.",
   "update_banner.dismiss": "बंद करा",
-  "update_banner.download": "डाउनलोड करा"
+  "update_banner.download": "डाउनलोड करा",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

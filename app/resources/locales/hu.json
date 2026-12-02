@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "Nyomkövetési szám",
   "update_banner.available": "A(z) {version} verzió elérhető.",
   "update_banner.dismiss": "Elvetés",
-  "update_banner.download": "Letöltés"
+  "update_banner.download": "Letöltés",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

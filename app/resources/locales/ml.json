@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "ട്രാക്കിംഗ് നമ്പർ",
   "update_banner.available": "പതിപ്പ് {version} ലഭ്യമാണ്.",
   "update_banner.dismiss": "അടയ്ക്കുക",
-  "update_banner.download": "ഡൗൺലോഡ്"
+  "update_banner.download": "ഡൗൺലോഡ്",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

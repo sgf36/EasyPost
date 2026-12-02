@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "Takip numarası",
   "update_banner.available": "{version} sürümü kullanılabilir.",
   "update_banner.dismiss": "Kapat",
-  "update_banner.download": "İndir"
+  "update_banner.download": "İndir",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

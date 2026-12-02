@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "Mã vận đơn",
   "update_banner.available": "Đã có phiên bản {version}.",
   "update_banner.dismiss": "Bỏ qua",
-  "update_banner.download": "Tải xuống"
+  "update_banner.download": "Tải xuống",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

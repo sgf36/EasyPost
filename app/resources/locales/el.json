@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "Αριθμός παρακολούθησης",
   "update_banner.available": "Η έκδοση {version} είναι διαθέσιμη.",
   "update_banner.dismiss": "Παράβλεψη",
-  "update_banner.download": "Λήψη"
+  "update_banner.download": "Λήψη",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

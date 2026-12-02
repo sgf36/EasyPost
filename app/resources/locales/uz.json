@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "Kuzatuv raqami",
   "update_banner.available": "{version} versiyasi mavjud.",
   "update_banner.dismiss": "Yopish",
-  "update_banner.download": "Yuklab olish"
+  "update_banner.download": "Yuklab olish",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

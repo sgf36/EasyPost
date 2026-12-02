@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "Inombolo yokulandelela",
   "update_banner.available": "Inguqulo {version} iyatholakala.",
   "update_banner.dismiss": "Cashisa",
-  "update_banner.download": "Landa"
+  "update_banner.download": "Landa",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

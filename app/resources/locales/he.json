@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "מספר מעקב",
   "update_banner.available": "גרסה {version} זמינה.",
   "update_banner.dismiss": "סגירה",
-  "update_banner.download": "הורדה"
+  "update_banner.download": "הורדה",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

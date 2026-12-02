@@ -793,5 +793,6 @@
   "tracking.tracking_number_placeholder": "Nọ́mbà ìtọpinpin",
   "update_banner.available": "Ẹ̀yà {version} ti wà ní àyè.",
   "update_banner.dismiss": "Fi sílẹ̀",
-  "update_banner.download": "Gbà á sílẹ̀"
+  "update_banner.download": "Gbà á sílẹ̀",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }
