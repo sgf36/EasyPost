@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} ಅಸ್ಪಷ್ಟವಾಗಿದೆ: ಮೂರು ಅಂಕೆಗಳ ಮೊದಲಿನ ಅಲ್ಪವಿರಾಮವು ದಶಮಾಂಶ ಅಥವಾ ಸಾವಿರಗಳನ್ನು ಸೂಚಿಸಬಹುದು. ದಶಮಾಂಶಕ್ಕೆ ಚುಕ್ಕೆಯನ್ನು ಬಳಸಿ ಮತ್ತು ಸಾವಿರ ವಿಭಾಜಕ ಬಳಸಬೇಡಿ",
   "batch_errors.at_least_one": "{field} ಕನಿಷ್ಠ 1 ಆಗಿರಬೇಕು",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} ಮಾನ್ಯ ಮೌಲ್ಯ ಅಲ್ಲ",
   "batch_errors.must_be_positive": "{field} ಸೊನ್ನೆಗಿಂತ ಹೆಚ್ಚಾಗಿರಬೇಕು",
   "batch_errors.not_a_country_code": "{field} ಮಾನ್ಯ ದೇಶದ ಕೋಡ್ ಅಲ್ಲ",
   "batch_errors.not_a_number": "{field} ಸಂಖ್ಯೆಯಾಗಿರಬೇಕು",
   "batch_errors.not_a_whole_number": "{field} ಪೂರ್ಣ ಸಂಖ್ಯೆಯಾಗಿರಬೇಕು",
   "batch_errors.required": "{field} ಅಗತ್ಯವಿದೆ",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. ರಚಿಸಿ, ಖರೀದಿಸಿ ಮತ್ತು ಲೇಬಲ್ ಮಾಡಿ",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "ಈ ಕೋಡ್ ಹತ್ತು ನಿಮಿಷಗಳ ಕಾಲ ಮಾನ್ಯವಾಗಿರುತ್ತದೆ ಮತ್ತು ಒಮ್ಮೆ ಮಾತ್ರ ಬಳಸಬಹುದು.",
   "pair_mobile.generate_button": "ಜೋಡಣೆ ಕೋಡ್ ರಚಿಸಿ",
   "pair_mobile.generating_button": "ರಚಿಸಲಾಗುತ್ತಿದೆ…",
-  "pair_mobile.intro": "ಫೋನ್‌ನಿಂದ ಶಿಪ್‌ಮೆಂಟ್‌ಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಲು ಮತ್ತು ನಿರ್ವಹಿಸಲು Easy-Post Mobile Companion ಅನ್ನು ಸಂಪರ್ಕಿಸಿ. ಮೊಬೈಲ್ ಆ್ಯಪ್‌ಗಳು ಶೀಘ್ರದಲ್ಲೇ App Store ಮತ್ತು Google Play ನಲ್ಲಿ ಲಭ್ಯವಾಗಲಿವೆ; ಇಲ್ಲಿ ರಚಿಸಲಾದ ಕೋಡ್ ಅವು ಲಭ್ಯವಾಗುತ್ತಿದ್ದಂತೆ ಜೋಡಣೆಗೊಳ್ಳುತ್ತದೆ.",
+  "pair_mobile.intro": "ಫೋನ್‌ನಿಂದ ಶಿಪ್‌ಮೆಂಟ್‌ಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಲು ಮತ್ತು ನಿರ್ವಹಿಸಲು Easy-Post Mobile Companion ಅನ್ನು ಸಂಪರ್ಕಿಸಿ. iPhone ಗಾಗಿ App Store ನಲ್ಲಿ ಲಭ್ಯವಿದೆ, Android ಆವೃತ್ತಿ Google Play ನಲ್ಲಿ ಪರೀಕ್ಷೆಯಲ್ಲಿದೆ. ಸಂಪರ್ಕಿಸಲು ಕೆಳಗೆ ಪೇರಿಂಗ್ ಕೋಡ್ ರಚಿಸಿ.",
   "pair_mobile.needs_key": "ಮೊಬೈಲ್ ಕಂಪ್ಯಾನಿಯನ್ ಅನ್ನು ಜೋಡಿಸಲು ಸೆಟ್ಟಿಂಗ್‌ಗಳ ಅಡಿಯಲ್ಲಿ ಪ್ರೊಡಕ್ಷನ್ EasyPost API ಕೀ ಸೇರಿಸಿ.",
   "pair_mobile.needs_production": "ಜೋಡಣೆಗೆ ಪ್ರೊಡಕ್ಷನ್ ಆವೃತ್ತಿ ಅಗತ್ಯವಿದೆ. ಮೊಬೈಲ್ ಕಂಪ್ಯಾನಿಯನ್ ಬಳಸಲು ಪ್ರೊಡಕ್ಷನ್ ಲೈಸೆನ್ಸ್ ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ.",
   "pair_mobile.qr_group": "ಜೋಡಿಸಲು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "ಟ್ರ್ಯಾಕಿಂಗ್ ಸಂಖ್ಯೆ",
   "update_banner.available": "ಆವೃತ್ತಿ {version} ಲಭ್ಯವಿದೆ.",
   "update_banner.dismiss": "ವಜಾಗೊಳಿಸಿ",
-  "update_banner.download": "ಡೌನ್‌ಲೋಡ್"
+  "update_banner.download": "ಡೌನ್‌ಲೋಡ್",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

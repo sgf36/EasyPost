@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} ora cetha: koma sadurungé telung digit bisa nandhani desimal utawa éwon. Gunakna titik kanggo desimal lan aja nganggo pamisah éwon",
   "batch_errors.at_least_one": "{field} paling sethithik 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} dudu nilai sing bener",
   "batch_errors.must_be_positive": "{field} kudu luwih gedhé saka nol",
   "batch_errors.not_a_country_code": "{field} dudu kode negara sing bener",
   "batch_errors.not_a_number": "{field} kudu angka",
   "batch_errors.not_a_whole_number": "{field} kudu angka wutuh",
   "batch_errors.required": "{field} kudu diisi",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. Gawe, tuku, lan label",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "Kode iki sah sajrone sepuluh menit lan mung bisa digunakake sepisan.",
   "pair_mobile.generate_button": "Gawe kode pemasangan",
   "pair_mobile.generating_button": "Nggawe…",
-  "pair_mobile.intro": "Sambungake Easy-Post Mobile Companion kanggo nglacak lan ngatur pengiriman saka telpon. Aplikasi seluler bakal enggal rawuh ing App Store lan Google Play; kode sing digawe ing kene bakal dipasangake sanalika wis kasedhiya.",
+  "pair_mobile.intro": "Sambungake Easy-Post Mobile Companion kanggo nglacak lan ngatur kiriman saka telpon. Kasedhiya ing App Store kanggo iPhone, edisi Android lagi diuji ing Google Play. Gawe kode pasangan ing ngisor kanggo nyambung.",
   "pair_mobile.needs_key": "Tambahake kunci API EasyPost produksi ing Setelan kanggo masang companion seluler.",
   "pair_mobile.needs_production": "Pemasangan mbutuhake versi produksi. Aktifake lisensi produksi kanggo nggunakake companion seluler.",
   "pair_mobile.qr_group": "Pindai kanggo masang",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "Nomer lacak",
   "update_banner.available": "Versi {version} kasedhiya.",
   "update_banner.dismiss": "Tutup",
-  "update_banner.download": "Unduh"
+  "update_banner.download": "Unduh",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

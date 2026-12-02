@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} es ambiguo: una coma seguida de tres dígitos puede indicar decimales o miles. Usa un punto para los decimales y ningún separador de miles",
   "batch_errors.at_least_one": "{field} debe ser al menos 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} no es un valor válido",
   "batch_errors.must_be_positive": "{field} debe ser mayor que cero",
   "batch_errors.not_a_country_code": "{field} no es un código de país válido",
   "batch_errors.not_a_number": "{field} debe ser un número",
   "batch_errors.not_a_whole_number": "{field} debe ser un número entero",
   "batch_errors.required": "{field} es obligatorio",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. Crear, comprar y generar etiquetas",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "Este código es válido durante diez minutos y solo puede usarse una vez.",
   "pair_mobile.generate_button": "Generar código de emparejamiento",
   "pair_mobile.generating_button": "Generando…",
-  "pair_mobile.intro": "Conecte Easy-Post Mobile Companion para rastrear y gestionar envíos desde un teléfono. Las aplicaciones móviles estarán disponibles próximamente en App Store y Google Play; un código generado aquí se emparejará en cuanto estén disponibles.",
+  "pair_mobile.intro": "Conecte Easy-Post Mobile Companion para rastrear y gestionar envíos desde un teléfono. En el App Store para iPhone, con la edición Android en pruebas en Google Play. Genere un código de emparejamiento a continuación para conectar.",
   "pair_mobile.needs_key": "Añada una clave de API de producción de EasyPost en Configuración para emparejar el companion móvil.",
   "pair_mobile.needs_production": "El emparejamiento requiere la versión de producción. Active una licencia de producción para usar el companion móvil.",
   "pair_mobile.qr_group": "Escanear para emparejar",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "Número de seguimiento",
   "update_banner.available": "La versión {version} está disponible.",
   "update_banner.dismiss": "Descartar",
-  "update_banner.download": "Descargar"
+  "update_banner.download": "Descargar",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

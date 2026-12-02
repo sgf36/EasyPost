@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "Το {field} είναι αμφίσημο: ένα κόμμα πριν από τρία ψηφία μπορεί να δηλώνει δεκαδικά ή χιλιάδες. Χρησιμοποιήστε τελεία για τα δεκαδικά και κανένα διαχωριστικό χιλιάδων",
   "batch_errors.at_least_one": "Το {field} πρέπει να είναι τουλάχιστον 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "Το {field} δεν είναι έγκυρη τιμή",
   "batch_errors.must_be_positive": "Το {field} πρέπει να είναι μεγαλύτερο από το μηδέν",
   "batch_errors.not_a_country_code": "Το {field} δεν είναι έγκυρος κωδικός χώρας",
   "batch_errors.not_a_number": "Το {field} πρέπει να είναι αριθμός",
   "batch_errors.not_a_whole_number": "Το {field} πρέπει να είναι ακέραιος αριθμός",
   "batch_errors.required": "Το {field} είναι υποχρεωτικό",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. Δημιουργία, αγορά και επισήμανση",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "Αυτός ο κωδικός ισχύει για δέκα λεπτά και μπορεί να χρησιμοποιηθεί μία φορά.",
   "pair_mobile.generate_button": "Δημιουργία κωδικού σύζευξης",
   "pair_mobile.generating_button": "Δημιουργία…",
-  "pair_mobile.intro": "Συνδέστε το Easy-Post Mobile Companion για να παρακολουθείτε και να διαχειρίζεστε αποστολές από ένα κινητό τηλέφωνο. Οι εφαρμογές για κινητά θα είναι σύντομα διαθέσιμες στο App Store και στο Google Play· ένας κωδικός που δημιουργείται εδώ θα συζευχθεί μόλις γίνουν διαθέσιμες.",
+  "pair_mobile.intro": "Συνδέστε το Easy-Post Mobile Companion για παρακολούθηση και διαχείριση αποστολών από το τηλέφωνο. Διαθέσιμο στο App Store για iPhone, με την έκδοση Android σε δοκιμαστική φάση στο Google Play. Δημιουργήστε έναν κωδικό σύζευξης παρακάτω για σύνδεση.",
   "pair_mobile.needs_key": "Προσθέστε ένα κλειδί API παραγωγής της EasyPost στις Ρυθμίσεις για να συζεύξετε τον συνοδό για κινητά.",
   "pair_mobile.needs_production": "Η σύζευξη απαιτεί την έκδοση παραγωγής. Ενεργοποιήστε άδεια παραγωγής για να χρησιμοποιήσετε τον συνοδό για κινητά.",
   "pair_mobile.qr_group": "Σάρωση για σύζευξη",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "Αριθμός παρακολούθησης",
   "update_banner.available": "Η έκδοση {version} είναι διαθέσιμη.",
   "update_banner.dismiss": "Παράβλεψη",
-  "update_banner.download": "Λήψη"
+  "update_banner.download": "Λήψη",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

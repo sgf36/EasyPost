@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} અસ્પષ્ટ છે: ત્રણ અંક પહેલાંનો અલ્પવિરામ દશાંશ અથવા હજાર બંને દર્શાવી શકે છે. દશાંશ માટે બિંદુ વાપરો અને હજાર વિભાજક ન વાપરો",
   "batch_errors.at_least_one": "{field} ઓછામાં ઓછું 1 હોવું જોઈએ",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} માન્ય મૂલ્ય નથી",
   "batch_errors.must_be_positive": "{field} શૂન્ય કરતાં મોટું હોવું જોઈએ",
   "batch_errors.not_a_country_code": "{field} માન્ય દેશ કોડ નથી",
   "batch_errors.not_a_number": "{field} સંખ્યા હોવી જોઈએ",
   "batch_errors.not_a_whole_number": "{field} પૂર્ણાંક હોવો જોઈએ",
   "batch_errors.required": "{field} જરૂરી છે",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. બનાવો, ખરીદો અને લેબલ કરો",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "આ કોડ દસ મિનિટ માટે માન્ય છે અને એક વાર ઉપયોગમાં લઈ શકાય છે.",
   "pair_mobile.generate_button": "જોડાણ કોડ જનરેટ કરો",
   "pair_mobile.generating_button": "જનરેટ થઈ રહ્યું છે…",
-  "pair_mobile.intro": "ફોન પરથી શિપમેન્ટ ટ્રૅક અને મેનેજ કરવા માટે Easy-Post Mobile Companion ને કનેક્ટ કરો. મોબાઇલ એપ્સ ટૂંક સમયમાં App Store અને Google Play પર આવી રહી છે; અહીં જનરેટ કરેલો કોડ તે ઉપલબ્ધ થતાં જ જોડાઈ જશે.",
+  "pair_mobile.intro": "ફોન પરથી શિપમેન્ટ ટ્રેક અને મેનેજ કરવા Easy-Post Mobile Companion કનેક્ટ કરો. iPhone માટે App Store પર ઉપલબ્ધ, Android એડિશન Google Play પર ટેસ્ટિંગમાં છે. કનેક્ટ કરવા નીચે પેરિંગ કોડ જનરેટ કરો.",
   "pair_mobile.needs_key": "મોબાઇલ કમ્પેનિયનને જોડવા માટે સેટિંગ્સ હેઠળ પ્રોડક્શન EasyPost API કી ઉમેરો.",
   "pair_mobile.needs_production": "જોડાણ માટે પ્રોડક્શન વર્ઝન જરૂરી છે. મોબાઇલ કમ્પેનિયનનો ઉપયોગ કરવા માટે પ્રોડક્શન લાયસન્સ સક્રિય કરો.",
   "pair_mobile.qr_group": "જોડવા માટે સ્કેન કરો",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "ટ્રેકિંગ નંબર",
   "update_banner.available": "સંસ્કરણ {version} ઉપલબ્ધ છે.",
   "update_banner.dismiss": "કાઢી નાખો",
-  "update_banner.download": "ડાઉનલોડ કરો"
+  "update_banner.download": "ડાઉનલોડ કરો",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

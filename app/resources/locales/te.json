@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} అస్పష్టంగా ఉంది: మూడు అంకెల ముందు ఉన్న కామా దశాంశాలను లేదా వేలను సూచించవచ్చు. దశాంశాలకు చుక్కను ఉపయోగించండి, వేల విభాజకం వద్దు",
   "batch_errors.at_least_one": "{field} కనీసం 1 అయి ఉండాలి",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} చెల్లుబాటు అయ్యే విలువ కాదు",
   "batch_errors.must_be_positive": "{field} సున్నా కంటే ఎక్కువగా ఉండాలి",
   "batch_errors.not_a_country_code": "{field} చెల్లుబాటు అయ్యే దేశ కోడ్ కాదు",
   "batch_errors.not_a_number": "{field} సంఖ్య అయి ఉండాలి",
   "batch_errors.not_a_whole_number": "{field} పూర్ణ సంఖ్య అయి ఉండాలి",
   "batch_errors.required": "{field} అవసరం",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. సృష్టించండి, కొనండి, లేబుల్ చేయండి",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "ఈ కోడ్ పది నిమిషాల పాటు చెల్లుబాటు అవుతుంది మరియు ఒకసారి మాత్రమే ఉపయోగించవచ్చు.",
   "pair_mobile.generate_button": "జత చేసే కోడ్‌ను రూపొందించండి",
   "pair_mobile.generating_button": "రూపొందిస్తోంది…",
-  "pair_mobile.intro": "ఫోన్ నుండి షిప్‌మెంట్‌లను ట్రాక్ చేయడానికి మరియు నిర్వహించడానికి Easy-Post Mobile Companion‌ను కనెక్ట్ చేయండి. మొబైల్ యాప్‌లు త్వరలో App Store మరియు Google Play‌లో అందుబాటులోకి వస్తాయి; అవి అందుబాటులోకి వచ్చిన వెంటనే ఇక్కడ రూపొందించిన కోడ్ జత అవుతుంది.",
+  "pair_mobile.intro": "ఫోన్ నుండి షిప్‌మెంట్లను ట్రాక్ చేయడానికి మరియు నిర్వహించడానికి Easy-Post Mobile Companion ను కనెక్ట్ చేయండి. iPhone కోసం App Store లో అందుబాటులో ఉంది, Android ఎడిషన్ Google Play లో టెస్టింగ్‌లో ఉంది. కనెక్ట్ చేయడానికి క్రింద పెయిరింగ్ కోడ్ జనరేట్ చేయండి.",
   "pair_mobile.needs_key": "మొబైల్ కంపానియన్‌ను జత చేయడానికి సెట్టింగ్‌ల కింద ప్రొడక్షన్ EasyPost API కీని జోడించండి.",
   "pair_mobile.needs_production": "జత చేయడానికి ప్రొడక్షన్ వెర్షన్ అవసరం. మొబైల్ కంపానియన్‌ను ఉపయోగించడానికి ప్రొడక్షన్ లైసెన్స్‌ను యాక్టివేట్ చేయండి.",
   "pair_mobile.qr_group": "జత చేయడానికి స్కాన్ చేయండి",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "ట్రాకింగ్ నంబర్",
   "update_banner.available": "వెర్షన్ {version} అందుబాటులో ఉంది.",
   "update_banner.dismiss": "విస్మరించు",
-  "update_banner.download": "డౌన్‌లోడ్ చేయండి"
+  "update_banner.download": "డౌన్‌లోడ్ చేయండి",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} مبهم است: ویرگول پیش از سه رقم ممکن است اعشار یا هزارگان را نشان دهد. برای اعشار از نقطه استفاده کنید و جداکنندهٔ هزارگان نگذارید",
   "batch_errors.at_least_one": "{field} باید حداقل ۱ باشد",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} مقدار معتبری نیست",
   "batch_errors.must_be_positive": "{field} باید بزرگ‌تر از صفر باشد",
   "batch_errors.not_a_country_code": "{field} کد کشور معتبری نیست",
   "batch_errors.not_a_number": "{field} باید عدد باشد",
   "batch_errors.not_a_whole_number": "{field} باید عدد صحیح باشد",
   "batch_errors.required": "{field} الزامی است",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "۴. ایجاد، خرید و برچسب‌گذاری",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "این کد به مدت ده دقیقه معتبر است و فقط یک‌بار قابل استفاده است.",
   "pair_mobile.generate_button": "تولید کد جفت‌سازی",
   "pair_mobile.generating_button": "در حال تولید…",
-  "pair_mobile.intro": "برای ردیابی و مدیریت مرسولات از طریق تلفن، به Easy-Post Mobile Companion متصل شوید. برنامه‌های موبایل به‌زودی در App Store و Google Play در دسترس قرار می‌گیرند؛ کدی که اینجا تولید می‌شود به محض در دسترس بودن آن‌ها جفت خواهد شد.",
+  "pair_mobile.intro": "Easy-Post Mobile Companion را برای ردیابی و مدیریت محموله‌ها از طریق تلفن متصل کنید. در App Store برای iPhone موجود است، نسخه Android در حال آزمایش روی Google Play است. برای اتصال، یک کد جفت‌سازی در زیر ایجاد کنید.",
   "pair_mobile.needs_key": "برای جفت‌سازی همراه موبایل، یک کلید API تولید EasyPost در بخش تنظیمات اضافه کنید.",
   "pair_mobile.needs_production": "جفت‌سازی به نسخه تولید نیاز دارد. برای استفاده از همراه موبایل، یک مجوز تولید فعال کنید.",
   "pair_mobile.qr_group": "برای جفت‌سازی اسکن کنید",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "کد رهگیری",
   "update_banner.available": "نسخه {version} در دسترس است.",
   "update_banner.dismiss": "رد کردن",
-  "update_banner.download": "دانلود"
+  "update_banner.download": "دانلود",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

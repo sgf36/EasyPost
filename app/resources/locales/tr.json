@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} belirsiz: üç rakamdan önceki virgül ondalıkları ya da binlikleri gösterebilir. Ondalıklar için nokta kullanın, binlik ayırıcı kullanmayın",
   "batch_errors.at_least_one": "{field} en az 1 olmalıdır",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} geçerli bir değer değil",
   "batch_errors.must_be_positive": "{field} sıfırdan büyük olmalıdır",
   "batch_errors.not_a_country_code": "{field} geçerli bir ülke kodu değil",
   "batch_errors.not_a_number": "{field} sayı olmalıdır",
   "batch_errors.not_a_whole_number": "{field} tam sayı olmalıdır",
   "batch_errors.required": "{field} zorunludur",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. Oluştur, satın al ve etiketle",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "Bu kod on dakika geçerlidir ve yalnızca bir kez kullanılabilir.",
   "pair_mobile.generate_button": "Eşleştirme kodu oluştur",
   "pair_mobile.generating_button": "Oluşturuluyor…",
-  "pair_mobile.intro": "Gönderileri telefondan takip etmek ve yönetmek için Easy-Post Mobile Companion uygulamasını bağlayın. Mobil uygulamalar yakında App Store ve Google Play'de kullanıma sunulacak; burada oluşturulan bir kod, uygulamalar kullanılabilir olur olmaz eşleşecektir.",
+  "pair_mobile.intro": "Telefondan gönderi takibi ve yönetimi için Easy-Post Mobile Companion'ı bağlayın. iPhone için App Store'da mevcut, Android sürümü Google Play'de test aşamasındadır. Bağlanmak için aşağıda bir eşleştirme kodu oluşturun.",
   "pair_mobile.needs_key": "Mobil companion uygulamasını eşleştirmek için Ayarlar altında bir üretim EasyPost API anahtarı ekleyin.",
   "pair_mobile.needs_production": "Eşleştirme için üretim sürümü gereklidir. Mobil companion uygulamasını kullanmak için bir üretim lisansı etkinleştirin.",
   "pair_mobile.qr_group": "Eşleştirmek için tarayın",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "Takip numarası",
   "update_banner.available": "{version} sürümü kullanılabilir.",
   "update_banner.dismiss": "Kapat",
-  "update_banner.download": "İndir"
+  "update_banner.download": "İndir",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

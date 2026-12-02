@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} သည် အဓိပ္ပာယ်မရှင်းလင်းပါ- ဂဏန်းသုံးလုံးရှေ့ရှိ ကော်မာသည် ဒသမ သို့မဟုတ် ထောင်ဂဏန်းကို ဖော်ပြနိုင်သည်။ ဒသမအတွက် အစက်ကိုသုံးပြီး ထောင်ဂဏန်းခြားသင်္ကေတ မသုံးပါနှင့်",
   "batch_errors.at_least_one": "{field} သည် အနည်းဆုံး 1 ဖြစ်ရမည်",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} သည် မှန်ကန်သော တန်ဖိုး မဟုတ်ပါ",
   "batch_errors.must_be_positive": "{field} သည် သုညထက် ကြီးရမည်",
   "batch_errors.not_a_country_code": "{field} သည် မှန်ကန်သော နိုင်ငံကုဒ် မဟုတ်ပါ",
   "batch_errors.not_a_number": "{field} သည် ဂဏန်းဖြစ်ရမည်",
   "batch_errors.not_a_whole_number": "{field} သည် ကိန်းပြည့်ဖြစ်ရမည်",
   "batch_errors.required": "{field} လိုအပ်သည်",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. ဖန်တီးရန်၊ ဝယ်ယူရန်နှင့် အညွှန်းတပ်ရန်",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "ဤကုဒ်သည် မိနစ် ဆယ်မိနစ်အထိ တရားဝင်ပြီး တစ်ကြိမ်သာ အသုံးပြုနိုင်သည်။",
   "pair_mobile.generate_button": "ချိတ်ဆက်ကုဒ် ထုတ်ရန်",
   "pair_mobile.generating_button": "ထုတ်နေသည်…",
-  "pair_mobile.intro": "ဖုန်းမှ ပို့ဆောင်မှုများကို ခြေရာခံပြီး စီမံရန် Easy-Post Mobile Companion ကို ချိတ်ဆက်ပါ။ မိုဘိုင်းအက်ပ်များကို App Store နှင့် Google Play တွင် မကြာမီ ရရှိနိုင်တော့မည်ဖြစ်ပြီး ဤနေရာတွင် ထုတ်ပေးသော ကုဒ်သည် ၎င်းတို့ရရှိနိုင်သည်နှင့် ချိတ်ဆက်ပါလိမ့်မည်။",
+  "pair_mobile.intro": "ဖုန်းမှ ကုန်ပို့မှုများကို ခြေရာခံပြီး စီမံခန့်ခွဲရန် Easy-Post Mobile Companion ကို ချိတ်ဆက်ပါ။ iPhone အတွက် App Store တွင် ရရှိနိုင်ပြီး Android ဗားရှင်းကို Google Play တွင် စမ်းသပ်နေပါသည်။ ချိတ်ဆက်ရန် အောက်တွင် တွဲချိတ်ကုဒ် ထုတ်ပေးပါ။",
   "pair_mobile.needs_key": "မိုဘိုင်းလက်ထောက်အက်ပ်ကို ချိတ်ဆက်ရန် Settings အောက်တွင် ပရိုဒတ်ရှင်း EasyPost API key ကို ထည့်ပါ။",
   "pair_mobile.needs_production": "ချိတ်ဆက်ရန်အတွက် ပရိုဒတ်ရှင်းဗားရှင်း လိုအပ်ပါသည်။ မိုဘိုင်းလက်ထောက်အက်ပ်ကို အသုံးပြုရန် ပရိုဒတ်ရှင်းလိုင်စင်ကို အသက်သွင်းပါ။",
   "pair_mobile.qr_group": "ချိတ်ဆက်ရန် စကင်ဖတ်ပါ",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "ခြေရာခံနံပါတ်",
   "update_banner.available": "ဗားရှင်း {version} ကို ရရှိနိုင်ပါပြီ။",
   "update_banner.dismiss": "ပိတ်ပါ",
-  "update_banner.download": "ဒေါင်းလုဒ်လုပ်ပါ"
+  "update_banner.download": "ဒေါင်းလုဒ်လုပ်ပါ",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

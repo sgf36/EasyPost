@@ -2,10 +2,12 @@ from openpyxl import load_workbook
 
 from app.services.batches import (
     CSV_COLUMNS,
+    _validate_row,
     _row_to_shipment_params,
     carrier_code_from_choice,
     parse_csv,
     parse_import,
+    revalidate,
     write_csv_template,
     write_xlsx_template,
 )
@@ -190,45 +192,38 @@ def test_carrier_qualified_package_reduces_to_bare_code():
     assert params["parcel"]["predefined_package"] == "LETTER"
 
 
-def test_xlsx_template_has_package_dropdown(tmp_path):
+def test_xlsx_template_has_package_dependent_dropdown(tmp_path):
     path = tmp_path / "template.xlsx"
-    choices = ["FlatRateEnvelope", "Parcel", "SmallFlatRateBox"]
-    write_xlsx_template(str(path), choices)
+    pkg_ref = [("USPS", "FlatRateEnvelope"), ("USPS", "SmallFlatRateBox"), ("FedEx", "FedExEnvelope")]
+    write_xlsx_template(str(path), package_ref=pkg_ref)
 
-    # Round-trips through the importer as one valid row.
     rows = parse_import(str(path))
     assert len(rows) == 1
     assert rows[0].is_valid
     assert rows[0].fields["to_city"] == "Boston"
 
-    # A data validation exists on the predefined_package column, sourced from a
-    # hidden Packages sheet holding every choice.
     wb = load_workbook(str(path))
     ws = wb["Recipients"]
-    # Asserted by name, not by being the only dropdown: the destination and
-    # customs-origin columns are backed by country lists too.
-    package_dvs = [
-        dv for dv in ws.data_validations.dataValidation if "Packages" in dv.formula1
+    pkg_dvs = [
+        dv for dv in ws.data_validations.dataValidation if "pkg_" in dv.formula1
     ]
-    assert len(package_dvs) == 1
-    opts = wb["Packages"]
-    assert opts.sheet_state == "hidden"
-    listed = [row[0].value for row in opts.iter_rows(min_row=2)]
-    assert listed == choices
+    assert len(pkg_dvs) == 1
+    assert pkg_dvs[0].errorStyle == "warning"
+    assert "PackagesByCarrier" in wb.sheetnames
+    pkg_ws = wb["PackagesByCarrier"]
+    assert pkg_ws.sheet_state == "hidden"
 
 
-def test_xlsx_template_without_choices_has_no_package_dropdown(tmp_path):
+def test_xlsx_template_without_package_ref_has_no_package_dropdown(tmp_path):
     """No carrier catalogue (offline, empty cache) leaves the package column as
     free text. The country lists are built in and stay regardless."""
     path = tmp_path / "template.xlsx"
-    write_xlsx_template(str(path), [])
+    write_xlsx_template(str(path))
 
     wb = load_workbook(str(path))
     ws = wb["Recipients"]
-    assert not [dv for dv in ws.data_validations.dataValidation if "Packages" in dv.formula1]
-    assert "Packages" not in wb.sheetnames
+    assert "PackagesByCarrier" not in wb.sheetnames
     assert "Countries" in wb.sheetnames
-    # Still a usable template.
     rows = parse_import(str(path))
     assert len(rows) == 1 and rows[0].is_valid
 
@@ -335,6 +330,28 @@ def test_xlsx_template_has_carrier_dropdown(tmp_path):
     assert listed == carriers
 
 
+def test_xlsx_template_has_service_dependent_dropdown(tmp_path):
+    path = tmp_path / "template.xlsx"
+    ref = [
+        ("RoyalMailV3", "RoyalMail1stClass", "1st Class"),
+        ("RoyalMailV3", "RoyalMail2ndClass", "2nd Class"),
+        ("FedEx", "FedExGround", "Ground"),
+    ]
+    write_xlsx_template(str(path), service_ref=ref)
+
+    wb = load_workbook(str(path))
+    ws = wb["Recipients"]
+    svc_dvs = [
+        dv for dv in ws.data_validations.dataValidation if "svc_" in dv.formula1
+    ]
+    assert len(svc_dvs) == 1
+    assert svc_dvs[0].errorStyle == "warning"
+    assert "ServicesByCarrier" in wb.sheetnames
+    svc_ws = wb["ServicesByCarrier"]
+    assert svc_ws.sheet_state == "hidden"
+    assert "Service Reference" in wb.sheetnames
+
+
 def test_xlsx_template_has_service_reference_sheet(tmp_path):
     path = tmp_path / "template.xlsx"
     ref = [
@@ -349,3 +366,99 @@ def test_xlsx_template_has_service_reference_sheet(tmp_path):
     rows = list(ref_ws.iter_rows(min_row=2, values_only=True))
     assert rows[0] == ("RoyalMailV3", "RoyalMail1stClass", "1st Class")
     assert rows[1] == ("RoyalMailV3", "RoyalMail2ndClass", "2nd Class")
+
+
+# ---------------------------------------------------------------------------
+# INDIRECT formula sanitization for hyphenated carrier codes
+# ---------------------------------------------------------------------------
+
+
+def test_xlsx_indirect_resolves_hyphenated_carrier(tmp_path):
+    """A carrier code with a hyphen (e.g. spee-dee) must resolve through
+    INDIRECT the same way the named range sanitizes it (hyphen → underscore)."""
+    path = tmp_path / "template.xlsx"
+    pkg_ref = [("spee-dee", "SpeeDeeParcel"), ("spee-dee", "SpeeDeeEnvelope")]
+    write_xlsx_template(str(path), package_ref=pkg_ref)
+
+    wb = load_workbook(str(path))
+    # Named range should use underscore, not hyphen
+    defined = {dn.name for dn in wb.defined_names.values()}
+    assert "pkg_spee_dee" in defined
+    assert "pkg_spee-dee" not in defined
+    # INDIRECT formula should include SUBSTITUTE calls
+    ws = wb["Recipients"]
+    pkg_dvs = [
+        dv for dv in ws.data_validations.dataValidation if "pkg_" in dv.formula1
+    ]
+    assert len(pkg_dvs) == 1
+    assert "SUBSTITUTE" in pkg_dvs[0].formula1
+
+
+# ---------------------------------------------------------------------------
+# Royal Mail V3 reference length validation
+# ---------------------------------------------------------------------------
+
+
+def _valid_row_fields(**overrides):
+    fields = {
+        "to_street1": "10 Downing St", "to_city": "London", "to_state": "",
+        "to_zip": "SW1A 2AA", "to_country": "GB", "weight": "3.5",
+        "predefined_package": "LETTER",
+    }
+    fields.update(overrides)
+    return fields
+
+
+def test_royalmail_reference_over_30_chars_row_carrier():
+    """A per-row Royal Mail V3 carrier with a >30 char reference is flagged."""
+    fields = _valid_row_fields(
+        carrier="RoyalMailV3", service="RoyalMail1stClass",
+        reference="A" * 31,
+    )
+    row = _validate_row(2, fields)
+    assert not row.is_valid
+    assert any("reference" in e for e in row.errors)
+
+
+def test_royalmail_reference_at_30_chars_is_valid():
+    fields = _valid_row_fields(
+        carrier="RoyalMailV3", service="RoyalMail1stClass",
+        reference="A" * 30,
+    )
+    row = _validate_row(2, fields)
+    assert not any("reference" in e for e in row.errors)
+
+
+def test_royalmail_reference_check_batch_level_carrier():
+    """The batch-level carrier (not in the row) triggers the reference check."""
+    fields = _valid_row_fields(reference="A" * 31)
+    row = _validate_row(2, fields, carrier="RoyalMailV3")
+    assert any("reference" in e for e in row.errors)
+
+
+def test_non_royalmail_long_reference_is_allowed():
+    """Other carriers have no 30-character reference limit."""
+    fields = _valid_row_fields(
+        carrier="FedEx", service="FedExGround",
+        reference="A" * 50,
+    )
+    row = _validate_row(2, fields)
+    assert not any("reference" in e for e in row.errors)
+
+
+def test_royalmail_reference_case_insensitive():
+    """The carrier check is case-insensitive."""
+    fields = _valid_row_fields(
+        carrier="royalmailv3", service="RoyalMail1stClass",
+        reference="A" * 31,
+    )
+    row = _validate_row(2, fields)
+    assert any("reference" in e for e in row.errors)
+
+
+def test_revalidate_passes_carrier_for_reference_check():
+    """revalidate with a batch-level carrier catches long references."""
+    from app.services.batches import BatchRow
+    rows = [BatchRow(line_number=2, fields=_valid_row_fields(reference="A" * 31), errors=[])]
+    result = revalidate(rows, from_country="GB", carrier="RoyalMailV3")
+    assert any("reference" in e for e in result[0].errors)

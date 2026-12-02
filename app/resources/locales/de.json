@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} ist mehrdeutig: Ein Komma vor drei Ziffern kann Dezimalstellen oder Tausender markieren. Verwenden Sie einen Punkt für Dezimalstellen und kein Tausendertrennzeichen",
   "batch_errors.at_least_one": "{field} muss mindestens 1 sein",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} ist kein gültiger Wert",
   "batch_errors.must_be_positive": "{field} muss größer als null sein",
   "batch_errors.not_a_country_code": "{field} ist kein gültiger Ländercode",
   "batch_errors.not_a_number": "{field} muss eine Zahl sein",
   "batch_errors.not_a_whole_number": "{field} muss eine ganze Zahl sein",
   "batch_errors.required": "{field} ist erforderlich",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. Erstellen, kaufen und Etiketten drucken",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "Dieser Code ist zehn Minuten lang gültig und kann einmal verwendet werden.",
   "pair_mobile.generate_button": "Kopplungscode generieren",
   "pair_mobile.generating_button": "Wird generiert…",
-  "pair_mobile.intro": "Verbinden Sie den Easy-Post Mobile Companion, um Sendungen vom Telefon aus zu verfolgen und zu verwalten. Die mobilen Apps erscheinen in Kürze im App Store und bei Google Play; ein hier generierter Code wird gekoppelt, sobald sie verfügbar sind.",
+  "pair_mobile.intro": "Verbinden Sie den Easy-Post Mobile Companion, um Sendungen vom Telefon aus zu verfolgen und zu verwalten. Im App Store für iPhone erhältlich, die Android-Version befindet sich in der Testphase bei Google Play. Erstellen Sie unten einen Kopplungscode zum Verbinden.",
   "pair_mobile.needs_key": "Fügen Sie unter Einstellungen einen EasyPost-Produktions-API-Schlüssel hinzu, um den Mobile Companion zu koppeln.",
   "pair_mobile.needs_production": "Zum Koppeln ist die Produktionsversion erforderlich. Aktivieren Sie eine Produktionslizenz, um den Mobile Companion zu nutzen.",
   "pair_mobile.qr_group": "Zum Koppeln scannen",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "Sendungsnummer",
   "update_banner.available": "Version {version} ist verfügbar.",
   "update_banner.dismiss": "Schließen",
-  "update_banner.download": "Herunterladen"
+  "update_banner.download": "Herunterladen",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

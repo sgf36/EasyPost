@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} 有歧义：三位数字前的逗号既可能表示小数，也可能表示千位。小数请使用点号，且不要使用千位分隔符",
   "batch_errors.at_least_one": "{field} 不得小于 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} 不是有效值",
   "batch_errors.must_be_positive": "{field} 必须大于零",
   "batch_errors.not_a_country_code": "{field} 不是有效的国家/地区代码",
   "batch_errors.not_a_number": "{field} 必须为数字",
   "batch_errors.not_a_whole_number": "{field} 必须为整数",
   "batch_errors.required": "{field} 为必填项",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. 创建、购买并生成面单",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "此配对码有效期为十分钟，且仅可使用一次。",
   "pair_mobile.generate_button": "生成配对码",
   "pair_mobile.generating_button": "正在生成…",
-  "pair_mobile.intro": "连接 Easy-Post Mobile Companion，以便通过手机跟踪和管理货运。移动应用即将在 App Store 和 Google Play 上线；在此生成的配对码将在应用可用后立即生效。",
+  "pair_mobile.intro": "连接 Easy-Post Mobile Companion，以便通过手机跟踪和管理货运。已在 App Store 上架（iPhone），Android 版本正在 Google Play 上进行测试。在下方生成配对码以连接。",
   "pair_mobile.needs_key": "请在设置中添加生产环境 EasyPost API 密钥，以配对移动伴侣应用。",
   "pair_mobile.needs_production": "配对需要生产版本。请激活生产许可证以使用移动伴侣应用。",
   "pair_mobile.qr_group": "扫描以配对",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "追踪号",
   "update_banner.available": "版本 {version} 现已可用。",
   "update_banner.dismiss": "忽略",
-  "update_banner.download": "下载"
+  "update_banner.download": "下载",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

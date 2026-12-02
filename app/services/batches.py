@@ -78,7 +78,25 @@ CSV_COLUMNS = [
     # Royal Mail domestic rows with DHL eCS international ones.
     "carrier",
     "service",
+    # Per-row declaration overrides. When blank, the Batch page's answer
+    # applies. Certification is never read from a file: someone has to tick it.
+    "customs_contents_type",
+    "customs_non_delivery_option",
+    "customs_signer",
 ]
+
+CUSTOMS_CHOICES = {
+    "customs_contents_type": (
+        "merchandise", "documents", "gift", "sample", "returned_goods",
+    ),
+    "customs_non_delivery_option": ("return", "abandon"),
+}
+# Spreadsheet column -> build_customs_info argument.
+DECLARATION_COLUMNS = {
+    "customs_contents_type": "contents_type",
+    "customs_non_delivery_option": "non_delivery_option",
+    "customs_signer": "customs_signer",
+}
 
 # Needed on any row whose destination country differs from the sender's. Sending
 # an international shipment without them creates the batch and then fails every
@@ -154,6 +172,24 @@ def service_reference_rows() -> list[tuple[str, str, str]]:
     return rows
 
 
+def package_reference_rows() -> list[tuple[str, str]]:
+    """(carrier_code, package_code) for every predefined package, grouped by
+    carrier.  Used by :func:`write_xlsx_template` to build a dependent
+    package dropdown keyed on the carrier column."""
+    from app.services.packages import list_predefined_packages
+
+    seen: set[tuple[str, str]] = set()
+    rows: list[tuple[str, str]] = []
+    for p in list_predefined_packages():
+        if not p.carrier or not p.name:
+            continue
+        key = (p.carrier, p.name)
+        if key not in seen:
+            seen.add(key)
+            rows.append(key)
+    return sorted(rows, key=lambda r: (r[0].casefold(), r[1].casefold()))
+
+
 _SAMPLE_ROW = {
     "to_name": "Jane Doe", "to_company": "", "to_street1": "123 Main St",
     "to_street2": "", "to_city": "Boston", "to_state": "MA", "to_zip": "02110",
@@ -166,6 +202,8 @@ _SAMPLE_ROW = {
     "customs_value": "12.50", "customs_hs_tariff": "610910",
     "customs_origin_country": "GB",
     "carrier": "", "service": "",
+    "customs_contents_type": "merchandise",
+    "customs_non_delivery_option": "return", "customs_signer": "",
 }
 
 
@@ -178,21 +216,27 @@ def write_csv_template(path: str) -> None:
 
 def write_xlsx_template(
     path: str,
-    package_choices: Optional[list[str]] = None,
     carrier_dropdown: Optional[list[str]] = None,
+    package_ref: Optional[list[tuple[str, str]]] = None,
     service_ref: Optional[list[tuple[str, str, str]]] = None,
 ) -> None:
     """Write the batch template as an Excel workbook with dropdowns.
 
-    ``package_choices`` populates a data-validation list on the
-    ``predefined_package`` column. ``carrier_dropdown`` does the same for the
-    ``carrier`` column (labels like "RoyalMailV3 — Royal Mail V3").
-    ``service_ref`` writes a visible reference sheet mapping carrier → service
-    code → human-readable name, since a flat dropdown of thousands of services
-    is unusable.
+    ``carrier_dropdown`` populates a flat data-validation list on the
+    ``carrier`` column. ``package_ref`` and ``service_ref`` each build a
+    **dependent** dropdown (predefined_package and service, respectively)
+    that filters to the options offered by the carrier chosen in the same
+    row. The mechanism is INDIRECT + per-carrier named ranges: each carrier's
+    options live in a column on a hidden sheet, and an INDIRECT formula
+    resolves the carrier cell's value to the right named range at selection
+    time. ``errorStyle="warning"`` lets users type a value when no carrier
+    is selected yet.
     """
+    import re
+
     from openpyxl import Workbook
     from openpyxl.utils import get_column_letter
+    from openpyxl.workbook.defined_name import DefinedName
     from openpyxl.worksheet.datavalidation import DataValidation
 
     wb = Workbook()
@@ -202,11 +246,10 @@ def write_xlsx_template(
     ws.append([_SAMPLE_ROW[col] for col in CSV_COLUMNS])
     ws.freeze_panes = "A2"
 
+    carrier_col_letter = get_column_letter(CSV_COLUMNS.index("carrier") + 1)
+
     def add_dropdown(sheet_name: str, column: str, choices: list[str]) -> None:
-        """Back a column with a real dropdown, listing the choices on a hidden
-        sheet and referencing them by range. An inline list formula is capped
-        near 255 characters, which both the carrier set and 197 countries blow
-        straight past."""
+        """Back a column with a flat dropdown via a hidden sheet."""
         choices = [c for c in choices if c]
         if not choices:
             return
@@ -219,20 +262,86 @@ def write_xlsx_template(
         letter = get_column_letter(CSV_COLUMNS.index(column) + 1)
         ref = f"{sheet_name}!$A$2:$A${len(choices) + 1}"
         dv = DataValidation(type="list", formula1=f"={ref}", allow_blank=True)
-        # Apply to the data rows below the header, not the header itself.
         dv.add(f"{letter}2:{letter}1048576")
         ws.add_data_validation(dv)
 
-    add_dropdown("Packages", "predefined_package", package_choices or [])
-    # Country codes get the same treatment as packages, and for a better
-    # reason: "UK" is not a country code, and typing it produced a row that
-    # validated, then failed at the carrier — and looked international when it
-    # was not. A list nobody can mistype removes the whole class.
+    def _sanitize_for_named_range(raw: str) -> str:
+        """Apply the same sanitization to *raw* that named ranges use."""
+        return re.sub(r"[^A-Za-z0-9_.]", "_", raw)
+
+    def _indirect_sanitize(cell_expr: str) -> str:
+        """Wrap *cell_expr* in SUBSTITUTE calls that replicate the named-range
+        sanitization inside an Excel formula (no regex in Excel)."""
+        result = cell_expr
+        for ch in ("-", " ", "+", "/", "(", ")", "&", "'", "#", "!"):
+            result = f'SUBSTITUTE({result},"{ch}","_")'
+        return result
+
+    def add_dependent_dropdown(
+        sheet_name: str,
+        column: str,
+        prefix: str,
+        groups: dict[str, list[str]],
+    ) -> None:
+        """Back a column with a carrier-dependent dropdown using INDIRECT.
+
+        One column per carrier on a hidden sheet, a named range per carrier,
+        and an INDIRECT formula that resolves the carrier cell to the matching
+        named range."""
+        if not groups:
+            return
+        dep_ws = wb.create_sheet(sheet_name)
+        dep_ws.sheet_state = "hidden"
+        for col_idx, (carrier_code, labels) in enumerate(
+            sorted(groups.items(), key=lambda kv: kv[0].casefold()), 1
+        ):
+            col_letter = get_column_letter(col_idx)
+            dep_ws.cell(row=1, column=col_idx, value=carrier_code)
+            for row_idx, label in enumerate(labels, 2):
+                dep_ws.cell(row=row_idx, column=col_idx, value=label)
+            safe_name = prefix + _sanitize_for_named_range(carrier_code)
+            range_ref = (
+                f"'{sheet_name}'!${col_letter}$2:${col_letter}${len(labels) + 1}"
+            )
+            wb.defined_names.add(DefinedName(safe_name, attr_text=range_ref))
+
+        target_col = get_column_letter(CSV_COLUMNS.index(column) + 1)
+        raw_code = (
+            f"LEFT({carrier_col_letter}2,"
+            f'FIND(" —",{carrier_col_letter}2)-1)'
+        )
+        sanitized_code = _indirect_sanitize(raw_code)
+        formula = f'=INDIRECT("{prefix}"&{sanitized_code})'
+        dv = DataValidation(type="list", formula1=formula, allow_blank=True)
+        dv.errorStyle = "warning"
+        dv.add(f"{target_col}2:{target_col}1048576")
+        ws.add_data_validation(dv)
+
     add_dropdown("Countries", "to_country", COUNTRY_CHOICES)
     add_dropdown("OriginCountries", "customs_origin_country", COUNTRY_CHOICES)
+    add_dropdown("ContentsTypes", "customs_contents_type",
+                 list(CUSTOMS_CHOICES["customs_contents_type"]))
+    add_dropdown("NonDelivery", "customs_non_delivery_option",
+                 list(CUSTOMS_CHOICES["customs_non_delivery_option"]))
     add_dropdown("Carriers", "carrier", carrier_dropdown or [])
 
+    if package_ref:
+        pkg_groups: dict[str, list[str]] = {}
+        for carrier_code, pkg_code in package_ref:
+            pkg_groups.setdefault(carrier_code, []).append(pkg_code)
+        add_dependent_dropdown(
+            "PackagesByCarrier", "predefined_package", "pkg_", pkg_groups,
+        )
+
     if service_ref:
+        svc_groups: dict[str, list[str]] = {}
+        for carrier_code, svc_code, readable in service_ref:
+            label = f"{svc_code} — {readable}" if readable else svc_code
+            svc_groups.setdefault(carrier_code, []).append(label)
+        add_dependent_dropdown(
+            "ServicesByCarrier", "service", "svc_", svc_groups,
+        )
+
         ref_ws = wb.create_sheet("Service Reference")
         ref_ws.append(["carrier", "service", "description"])
         for carrier_code, svc_code, readable in service_ref:
@@ -290,7 +399,7 @@ def _number_error(column: str, value: str, *, positive: bool = False) -> Optiona
     return None
 
 
-def _validate_row(line_number: int, fields: dict, from_country: Optional[str] = None) -> BatchRow:
+def _validate_row(line_number: int, fields: dict, from_country: Optional[str] = None, carrier: Optional[str] = None) -> BatchRow:
     fields = {k: (str(v) if v is not None else "").strip() for k, v in fields.items()}
     # Country columns are reduced to a bare code up front, so the dropdown's
     # "GB — United Kingdom" and a hand-typed "gb" both become "GB" before
@@ -341,6 +450,13 @@ def _validate_row(line_number: int, fields: dict, from_country: Optional[str] = 
             if error:
                 errors.append(error)
 
+        for column, choices in CUSTOMS_CHOICES.items():
+            choice = fields.get(column, "")
+            if choice:
+                fields[column] = choice.casefold().replace(" ", "_")
+                if fields[column] not in choices:
+                    errors.append(_row_error("invalid_choice", column))
+
     # Per-row carrier and service: reduce dropdown labels to bare codes (like
     # countries), then validate that both or neither are present and that the
     # values name something the catalogue recognises.
@@ -362,6 +478,12 @@ def _validate_row(line_number: int, fields: dict, from_country: Optional[str] = 
                 errors.append(_row_error("unknown_service", "service"))
     except Exception:
         pass
+
+    effective_carrier = row_carrier or (carrier or "")
+    if effective_carrier.casefold() == "royalmailv3":
+        ref = fields.get("reference", "")
+        if len(ref) > 30:
+            errors.append(_row_error("reference_too_long", "reference"))
 
     # A predefined package brings its own dimensions, so length/width/height
     # are only required when no package is named. When they are supplied either
@@ -426,14 +548,15 @@ def parse_import(path: str, from_country: Optional[str] = None) -> list[BatchRow
     return _parse_csv(path, from_country)
 
 
-def revalidate(rows: list[BatchRow], from_country: Optional[str]) -> list[BatchRow]:
-    """Re-run validation against a (possibly changed) sender country.
+def revalidate(rows: list[BatchRow], from_country: Optional[str], carrier: Optional[str] = None) -> list[BatchRow]:
+    """Re-run validation against a (possibly changed) sender country or carrier.
 
     The sender can be switched after a file is loaded, and that alone can turn
     every row international. Re-checking beats leaving a stale "5 valid, 0 with
-    errors" on screen.
+    errors" on screen. The batch-level carrier is passed so carrier-specific
+    checks (e.g. Royal Mail V3 reference length) fire in the preview.
     """
-    return [_validate_row(r.line_number, dict(r.fields), from_country) for r in rows]
+    return [_validate_row(r.line_number, dict(r.fields), from_country, carrier) for r in rows]
 
 
 # Back-compat alias: the import entry point was CSV-only before .xlsx support.
@@ -445,13 +568,19 @@ def _row_customs_info(f: dict, from_country: Optional[str], declaration: Optiona
 
     One customs item, built from the row's own columns; the parcel weight is
     reused as the item weight (see CSV_COLUMNS). The declaration-level fields —
-    contents type, signer, non-delivery option — are the same for every row in
-    the batch and come from the Batch page, not the spreadsheet.
+    contents type, signer, non-delivery option — come from the row where it
+    fills them in, and otherwise from the Batch page.
     """
     if not is_international(from_country, f.get("to_country")):
         return None
 
-    declaration = declaration or {}
+    declaration = dict(declaration or {})
+    for column, argument in DECLARATION_COLUMNS.items():
+        if f.get(column):
+            declaration[argument] = f[column]
+    # build_customs_info takes this as a required argument and reports a blank
+    # one itself; without the key the caller would see a TypeError instead.
+    declaration.setdefault("customs_signer", "")
     quantity = f.get("customs_quantity") or "1"
     item = customs_item(
         description=f.get("customs_description", ""),

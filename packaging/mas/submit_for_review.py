@@ -135,6 +135,25 @@ def wait_for_build(client: ASCClient, app_id: str, version: str, build_number: s
     sys.exit(f"Build did not finish processing within {BUILD_POLL_TIMEOUT}s")
 
 
+# Apple allows one unreleased version at a time. A version in one of these states
+# is no longer in review, so it can be renamed to the version being submitted.
+REUSABLE_STATES = (
+    "PREPARE_FOR_SUBMISSION",
+    "DEVELOPER_REJECTED",
+    "REJECTED",
+    "METADATA_REJECTED",
+    "INVALID_BINARY",
+)
+# These block a new version until Apple finishes or someone withdraws them.
+BLOCKING_STATES = (
+    "WAITING_FOR_REVIEW",
+    "IN_REVIEW",
+    "PENDING_APPLE_RELEASE",
+    "PENDING_DEVELOPER_RELEASE",
+    "PROCESSING_FOR_APP_STORE",
+)
+
+
 def find_or_create_version(client: ASCClient, app_id: str, version: str) -> str:
     """Find an editable appStoreVersion for this version string, or create one."""
     data = client.get(
@@ -213,13 +232,24 @@ def find_or_create_version(client: ASCClient, app_id: str, version: str) -> str:
             # Version exists (409) but isn't returned — it may be stuck
             # in REPLACED or another terminal state. Delete and recreate.
             print(f"  Version {version} not found in any state.")
-            print(f"  Checking for a stale PREPARE_FOR_SUBMISSION version blocking creation...")
+            blocking = [
+                v for v in all_versions
+                if v["attributes"]["platform"] == PLATFORM
+                and v["attributes"]["appStoreState"] in BLOCKING_STATES
+            ]
+            if blocking:
+                a = blocking[0]["attributes"]
+                raise RuntimeError(
+                    f"Version {a['versionString']} is {a['appStoreState']}. Release or "
+                    f"withdraw it in App Store Connect before submitting {version}."
+                ) from e
+            print("  Checking for an unreleased version that can be reused...")
             for v in all_versions:
                 vs = v["attributes"]["versionString"]
                 pl = v["attributes"]["platform"]
                 st = v["attributes"]["appStoreState"]
-                if pl == PLATFORM and st == "PREPARE_FOR_SUBMISSION" and vs != version:
-                    print(f"  Found {vs} in PREPARE_FOR_SUBMISSION — repurposing for {version}...")
+                if pl == PLATFORM and st in REUSABLE_STATES and vs != version:
+                    print(f"  Found {vs} in {st} — repurposing for {version}...")
                     # Patch the stale version's versionString to our target
                     # instead of delete+create (ASC often refuses DELETE).
                     try:
@@ -235,6 +265,8 @@ def find_or_create_version(client: ASCClient, app_id: str, version: str) -> str:
                         return version_id
                     except requests.exceptions.HTTPError as patch_err:
                         print(f"  PATCH failed: {patch_err}")
+                        if st != "PREPARE_FOR_SUBMISSION":
+                            raise
                     # Fallback: try delete + create
                     print(f"  Trying DELETE {vs} ({v['id']})...")
                     r = client._session.delete(

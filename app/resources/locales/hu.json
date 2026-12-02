@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "A(z) {field} nem egyértelmű: a három számjegy előtti vessző jelölhet tizedeseket vagy ezreseket. Tizedesekhez pontot használjon, ezreselválasztót ne",
   "batch_errors.at_least_one": "A(z) {field} legalább 1 legyen",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "A(z) {field} nem érvényes érték",
   "batch_errors.must_be_positive": "A(z) {field} nullánál nagyobb legyen",
   "batch_errors.not_a_country_code": "A(z) {field} nem érvényes országkód",
   "batch_errors.not_a_number": "A(z) {field} csak szám lehet",
   "batch_errors.not_a_whole_number": "A(z) {field} csak egész szám lehet",
   "batch_errors.required": "A(z) {field} kötelező",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. Létrehozás, vásárlás és címkézés",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "Ez a kód tíz percig érvényes, és egyszer használható fel.",
   "pair_mobile.generate_button": "Párosítási kód létrehozása",
   "pair_mobile.generating_button": "Létrehozás…",
-  "pair_mobile.intro": "Csatlakoztassa az Easy-Post Mobile Companion alkalmazást a szállítmányok telefonról történő nyomon követéséhez és kezeléséhez. A mobilalkalmazások hamarosan elérhetők lesznek az App Store-ban és a Google Play-en; az itt létrehozott kód azonnal párosítható lesz, amint elérhetővé válnak.",
+  "pair_mobile.intro": "Csatlakoztassa az Easy-Post Mobile Companion-t a küldemények nyomon követéséhez és kezeléséhez telefonról. iPhone-ra az App Store-ban érhető el, az Android kiadás tesztelés alatt áll a Google Playen. Hozzon létre egy párosítási kódot az alábbiakban a csatlakozáshoz.",
   "pair_mobile.needs_key": "Adjon hozzá egy éles EasyPost API-kulcsot a Beállítások alatt a mobil kísérő párosításához.",
   "pair_mobile.needs_production": "A párosításhoz éles verzió szükséges. Aktiváljon éles licencet a mobil kísérő használatához.",
   "pair_mobile.qr_group": "Beolvasás a párosításhoz",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "Nyomkövetési szám",
   "update_banner.available": "A(z) {version} verzió elérhető.",
   "update_banner.dismiss": "Elvetés",
-  "update_banner.download": "Letöltés"
+  "update_banner.download": "Letöltés",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

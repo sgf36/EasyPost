@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} ina utata: koma kabla ya tarakimu tatu inaweza kuonyesha desimali au maelfu. Tumia nukta kwa desimali na usitumie kitenganishi cha maelfu",
   "batch_errors.at_least_one": "{field} lazima iwe angalau 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} si thamani halali",
   "batch_errors.must_be_positive": "{field} lazima iwe kubwa kuliko sifuri",
   "batch_errors.not_a_country_code": "{field} si msimbo halali wa nchi",
   "batch_errors.not_a_number": "{field} lazima iwe namba",
   "batch_errors.not_a_whole_number": "{field} lazima iwe namba kamili",
   "batch_errors.required": "{field} inahitajika",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. Unda, nunua na tengeneza lebo",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "Msimbo huu ni halali kwa dakika kumi na unaweza kutumika mara moja tu.",
   "pair_mobile.generate_button": "Zalisha msimbo wa kuoanisha",
   "pair_mobile.generating_button": "Inazalisha…",
-  "pair_mobile.intro": "Unganisha Easy-Post Mobile Companion ili kufuatilia na kudhibiti shehena kutoka kwa simu. Programu za simu zitapatikana hivi karibuni kwenye App Store na Google Play; msimbo utakaozalishwa hapa utaoanishwa mara tu zitakapopatikana.",
+  "pair_mobile.intro": "Unganisha Easy-Post Mobile Companion ili kufuatilia na kusimamia usafirishaji kutoka kwenye simu. Inapatikana kwenye App Store kwa iPhone, toleo la Android linajaribiwa kwenye Google Play. Tengeneza msimbo wa kuunganisha hapa chini ili kuunganisha.",
   "pair_mobile.needs_key": "Ongeza ufunguo wa API wa EasyPost wa uzalishaji chini ya Mipangilio ili kuoanisha programu shirikishi ya simu.",
   "pair_mobile.needs_production": "Kuoanisha kunahitaji toleo la uzalishaji. Amilisha leseni ya uzalishaji ili kutumia programu shirikishi ya simu.",
   "pair_mobile.qr_group": "Changanua ili kuoanisha",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "Namba ya ufuatiliaji",
   "update_banner.available": "Toleo {version} linapatikana.",
   "update_banner.dismiss": "Ondoa",
-  "update_banner.download": "Pakua"
+  "update_banner.download": "Pakua",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

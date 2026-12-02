@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} தெளிவற்றது: மூன்று இலக்கங்களுக்கு முன் உள்ள காற்புள்ளி தசமத்தையோ ஆயிரங்களையோ குறிக்கலாம். தசமத்திற்குப் புள்ளியைப் பயன்படுத்தவும், ஆயிரப் பிரிப்பான் வேண்டாம்",
   "batch_errors.at_least_one": "{field} குறைந்தது 1 ஆக இருக்க வேண்டும்",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} செல்லுபடியாகும் மதிப்பு அல்ல",
   "batch_errors.must_be_positive": "{field} பூஜ்ஜியத்தை விட அதிகமாக இருக்க வேண்டும்",
   "batch_errors.not_a_country_code": "{field} செல்லுபடியாகும் நாட்டுக் குறியீடு அல்ல",
   "batch_errors.not_a_number": "{field} ஒரு எண்ணாக இருக்க வேண்டும்",
   "batch_errors.not_a_whole_number": "{field} முழு எண்ணாக இருக்க வேண்டும்",
   "batch_errors.required": "{field} தேவை",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. உருவாக்கு, வாங்கு, லேபிள் இடு",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "இந்தக் குறியீடு பத்து நிமிடங்களுக்கு செல்லுபடியாகும், மேலும் ஒரு முறை மட்டுமே பயன்படுத்தப்படலாம்.",
   "pair_mobile.generate_button": "இணைப்புக் குறியீட்டை உருவாக்கவும்",
   "pair_mobile.generating_button": "உருவாக்குகிறது…",
-  "pair_mobile.intro": "ஒரு தொலைபேசியிலிருந்து அனுப்புகைகளைக் கண்காணிக்கவும் நிர்வகிக்கவும் Easy-Post Mobile Companion ஐ இணைக்கவும். மொபைல் ஆப்ஸ் விரைவில் App Store மற்றும் Google Play-இல் கிடைக்கும்; அவை கிடைத்தவுடன் இங்கு உருவாக்கப்படும் குறியீடு இணைக்கப்படும்.",
+  "pair_mobile.intro": "தொலைபேசியிலிருந்து ஷிப்மென்ட்களைக் கண்காணிக்கவும் நிர்வகிக்கவும் Easy-Post Mobile Companion ஐ இணைக்கவும். iPhone க்கான App Store இல் கிடைக்கிறது, Android பதிப்பு Google Play இல் சோதனையில் உள்ளது. இணைக்க கீழே ஒரு இணைப்புக் குறியீட்டை உருவாக்கவும்.",
   "pair_mobile.needs_key": "மொபைல் துணை ஆப்பை இணைக்க அமைப்புகள் கீழ் ஒரு தயாரிப்பு EasyPost API விசையைச் சேர்க்கவும்.",
   "pair_mobile.needs_production": "இணைப்புக்கு தயாரிப்பு பதிப்பு தேவை. மொபைல் துணை ஆப்பைப் பயன்படுத்த ஒரு தயாரிப்பு உரிமத்தை செயல்படுத்தவும்.",
   "pair_mobile.qr_group": "இணைக்க ஸ்கேன் செய்யவும்",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "டிராக்கிங் எண்",
   "update_banner.available": "பதிப்பு {version} கிடைக்கிறது.",
   "update_banner.dismiss": "விலக்கு",
-  "update_banner.download": "பதிவிறக்கு"
+  "update_banner.download": "பதிவிறக்கு",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

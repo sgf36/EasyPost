@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} è ambiguo: una virgola seguita da tre cifre può indicare decimali o migliaia. Usa il punto per i decimali e nessun separatore delle migliaia",
   "batch_errors.at_least_one": "{field} deve essere almeno 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} non è un valore valido",
   "batch_errors.must_be_positive": "{field} deve essere maggiore di zero",
   "batch_errors.not_a_country_code": "{field} non è un codice paese valido",
   "batch_errors.not_a_number": "{field} deve essere un numero",
   "batch_errors.not_a_whole_number": "{field} deve essere un numero intero",
   "batch_errors.required": "{field} è obbligatorio",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. Crea, acquista ed etichetta",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "Questo codice è valido per dieci minuti e può essere utilizzato una sola volta.",
   "pair_mobile.generate_button": "Genera codice di associazione",
   "pair_mobile.generating_button": "Generazione…",
-  "pair_mobile.intro": "Collega Easy-Post Mobile Companion per monitorare e gestire le spedizioni da telefono. Le app mobili saranno presto disponibili su App Store e Google Play; un codice generato qui si assocerà non appena saranno disponibili.",
+  "pair_mobile.intro": "Collega Easy-Post Mobile Companion per tracciare e gestire le spedizioni dal telefono. Sull'App Store per iPhone, con l'edizione Android in fase di test su Google Play. Genera un codice di abbinamento qui sotto per connetterti.",
   "pair_mobile.needs_key": "Aggiungi una chiave API EasyPost di produzione in Impostazioni per associare il companion mobile.",
   "pair_mobile.needs_production": "L'associazione richiede la versione di produzione. Attiva una licenza di produzione per utilizzare il companion mobile.",
   "pair_mobile.qr_group": "Scansiona per associare",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "Numero di tracciamento",
   "update_banner.available": "La versione {version} è disponibile.",
   "update_banner.dismiss": "Ignora",
-  "update_banner.download": "Scarica"
+  "update_banner.download": "Scarica",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

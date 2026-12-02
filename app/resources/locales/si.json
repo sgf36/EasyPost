@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} අපැහැදිලියි: ඉලක්කම් තුනකට පෙර ඇති කොමාව දශම හෝ දහස් යන දෙකම දැක්විය හැක. දශම සඳහා තිත භාවිත කර දහස් බෙදුම් ලකුණ භාවිත නොකරන්න",
   "batch_errors.at_least_one": "{field} අවම වශයෙන් 1 විය යුතුය",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} වලංගු අගයක් නොවේ",
   "batch_errors.must_be_positive": "{field} බිංදුවට වඩා වැඩි විය යුතුය",
   "batch_errors.not_a_country_code": "{field} වලංගු රටේ කේතයක් නොවේ",
   "batch_errors.not_a_number": "{field} අංකයක් විය යුතුය",
   "batch_errors.not_a_whole_number": "{field} පූර්ණ සංඛ්‍යාවක් විය යුතුය",
   "batch_errors.required": "{field} අවශ්‍යයි",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. සාදන්න, මිලදී ගන්න සහ ලේබල් කරන්න",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "මෙම කේතය මිනිත්තු දහයක් සඳහා වලංගු වන අතර එය එක් වරක් පමණක් භාවිත කළ හැක.",
   "pair_mobile.generate_button": "යුගල කේතය ජනනය කරන්න",
   "pair_mobile.generating_button": "ජනනය කරමින්…",
-  "pair_mobile.intro": "දුරකථනයකින් තැපැල් භාණ්ඩ නිරීක්ෂණය කර කළමනාකරණය කිරීමට Easy-Post Mobile Companion සම්බන්ධ කරන්න. ජංගම යෙදුම් ඉක්මනින් App Store සහ Google Play හි ලැබෙනු ඇත; මෙහි ජනනය කරන කේතය ඒවා ලබා ගත හැකි වූ වහාම යුගල වනු ඇත.",
+  "pair_mobile.intro": "දුරකථනයෙන් නැව්ගත කිරීම් නිරීක්ෂණය සහ කළමනාකරණය කිරීමට Easy-Post Mobile Companion සම්බන්ධ කරන්න. iPhone සඳහා App Store හි ලබා ගත හැක, Android සංස්කරණය Google Play හි පරීක්ෂා කෙරෙමින් පවතී. සම්බන්ධ වීමට පහතින් යුගල කේතයක් ජනනය කරන්න.",
   "pair_mobile.needs_key": "ජංගම සහායක යෙදුම යුගල කිරීමට සැකසීම් යටතේ නිෂ්පාදන EasyPost API යතුරක් එක් කරන්න.",
   "pair_mobile.needs_production": "යුගල කිරීම සඳහා නිෂ්පාදන අනුවාදය අවශ්‍ය වේ. ජංගම සහායක යෙදුම භාවිත කිරීමට නිෂ්පාදන බලපත්‍රයක් සක්‍රිය කරන්න.",
   "pair_mobile.qr_group": "යුගල කිරීමට ස්කෑන් කරන්න",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "ලුහුබැඳීමේ අංකය",
   "update_banner.available": "{version} අනුවාදය ලබා ගත හැකිය.",
   "update_banner.dismiss": "වසන්න",
-  "update_banner.download": "බාගන්න"
+  "update_banner.download": "බාගන්න",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

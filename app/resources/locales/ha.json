@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} yana da shakku: waƙafi kafin lambobi uku na iya nuna goma-goma ko dubbai. Yi amfani da digo don goma-goma kuma kada ka yi amfani da mai raba dubbai",
   "batch_errors.at_least_one": "{field} dole ya kasance aƙalla 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} ba ƙima mai inganci ba ce",
   "batch_errors.must_be_positive": "{field} dole ya fi sifili",
   "batch_errors.not_a_country_code": "{field} ba lambar ƙasa mai inganci ba",
   "batch_errors.not_a_number": "{field} dole ya zama lamba",
   "batch_errors.not_a_whole_number": "{field} dole ya zama cikakkiyar lamba",
   "batch_errors.required": "Ana buƙatar {field}",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. Kirkiro, saya, kuma yi lakabi",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "Wannan lambar tana aiki har na minti goma kuma ana iya amfani da ita sau ɗaya kawai.",
   "pair_mobile.generate_button": "Ƙirƙiri lambar haɗawa",
   "pair_mobile.generating_button": "Ana ƙirƙirawa…",
-  "pair_mobile.intro": "Haɗa Easy-Post Mobile Companion don bin diddigi da sarrafa kayan da ake turawa daga waya. Manhajojin wayar hannu za su fito ba da jimawa ba a App Store da Google Play; lambar da aka ƙirƙira a nan za ta haɗu da zarar sun samu.",
+  "pair_mobile.intro": "Haɗa Easy-Post Mobile Companion don bin diddigin aika-aika da sarrafa su daga wayar tarho. Akwai shi a App Store don iPhone, sigar Android tana gwajin a Google Play. Ƙirƙiri lambar haɗawa a ƙasa don haɗawa.",
   "pair_mobile.needs_key": "A ƙara maɓallin API na EasyPost na production a ƙarƙashin Saitunan don haɗa abokin waya.",
   "pair_mobile.needs_production": "Haɗawa yana buƙatar sigar production. A kunna lasisin production don amfani da abokin waya.",
   "pair_mobile.qr_group": "Yi scan don haɗawa",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "Lambar bibiya",
   "update_banner.available": "Sigar {version} tana samuwa.",
   "update_banner.dismiss": "Kore",
-  "update_banner.download": "Sauke"
+  "update_banner.download": "Sauke",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

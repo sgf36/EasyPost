@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} अस्पष्ट छ: तीन अङ्कअघिको अल्पविरामले दशमलव वा हजार दुवै जनाउन सक्छ। दशमलवका लागि थोप्लो प्रयोग गर्नुहोस् र हजार विभाजक नराख्नुहोस्",
   "batch_errors.at_least_one": "{field} कम्तीमा 1 हुनुपर्छ",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} मान्य मान होइन",
   "batch_errors.must_be_positive": "{field} शून्यभन्दा ठूलो हुनुपर्छ",
   "batch_errors.not_a_country_code": "{field} मान्य देश कोड होइन",
   "batch_errors.not_a_number": "{field} संख्या हुनुपर्छ",
   "batch_errors.not_a_whole_number": "{field} पूर्णाङ्क हुनुपर्छ",
   "batch_errors.required": "{field} आवश्यक छ",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "४. सिर्जना, खरिद, र लेबल गर्नुहोस्",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "यो कोड दस मिनेटसम्म मान्य छ र एक पटक मात्र प्रयोग गर्न सकिन्छ।",
   "pair_mobile.generate_button": "जोडाइ कोड उत्पन्न गर्नुहोस्",
   "pair_mobile.generating_button": "उत्पन्न गर्दै…",
-  "pair_mobile.intro": "फोनबाट ढुवानीहरू ट्र्याक र व्यवस्थापन गर्न Easy-Post Mobile Companion जडान गर्नुहोस्। मोबाइल एपहरू चाँडै App Store र Google Play मा उपलब्ध हुनेछन्; यहाँ उत्पन्न गरिएको कोड तिनीहरू उपलब्ध हुनासाथ जोडिनेछ।",
+  "pair_mobile.intro": "फोनबाट शिपमेन्ट ट्र्याक र व्यवस्थापन गर्न Easy-Post Mobile Companion जडान गर्नुहोस्। iPhone को लागि App Store मा उपलब्ध छ, Android संस्करण Google Play मा परीक्षणमा छ। जडान गर्न तल पेयरिङ कोड उत्पन्न गर्नुहोस्।",
   "pair_mobile.needs_key": "मोबाइल साथी जोड्न सेटिङहरू अन्तर्गत प्रोडक्सन EasyPost API कुञ्जी थप्नुहोस्।",
   "pair_mobile.needs_production": "जोड्नका लागि प्रोडक्सन संस्करण आवश्यक छ। मोबाइल साथी प्रयोग गर्न प्रोडक्सन लाइसेन्स सक्रिय गर्नुहोस्।",
   "pair_mobile.qr_group": "जोड्न स्क्यान गर्नुहोस्",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "ट्र्याकिङ नम्बर",
   "update_banner.available": "संस्करण {version} उपलब्ध छ।",
   "update_banner.dismiss": "खारेज गर्नुहोस्",
-  "update_banner.download": "डाउनलोड गर्नुहोस्"
+  "update_banner.download": "डाउनलोड गर्नुहोस्",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

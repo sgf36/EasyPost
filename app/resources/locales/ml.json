@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} അവ്യക്തമാണ്: മൂന്ന് അക്കങ്ങൾക്ക് മുമ്പുള്ള കോമ ദശാംശത്തെയോ ആയിരങ്ങളെയോ സൂചിപ്പിക്കാം. ദശാംശത്തിന് പുള്ളി ഉപയോഗിക്കുക, ആയിരം വിഭജകം വേണ്ട",
   "batch_errors.at_least_one": "{field} കുറഞ്ഞത് 1 ആയിരിക്കണം",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} സാധുവായ മൂല്യം അല്ല",
   "batch_errors.must_be_positive": "{field} പൂജ്യത്തേക്കാൾ വലുതായിരിക്കണം",
   "batch_errors.not_a_country_code": "{field} സാധുവായ രാജ്യ കോഡ് അല്ല",
   "batch_errors.not_a_number": "{field} ഒരു സംഖ്യയായിരിക്കണം",
   "batch_errors.not_a_whole_number": "{field} ഒരു പൂർണ്ണസംഖ്യയായിരിക്കണം",
   "batch_errors.required": "{field} ആവശ്യമാണ്",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. സൃഷ്ടിച്ച്, വാങ്ങി, ലേബൽ ചെയ്യുക",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "ഈ കോഡ് പത്ത് മിനിറ്റ് സാധുതയുള്ളതാണ്, ഒരു തവണ മാത്രം ഉപയോഗിക്കാം.",
   "pair_mobile.generate_button": "ജോടിയാക്കൽ കോഡ് സൃഷ്ടിക്കുക",
   "pair_mobile.generating_button": "സൃഷ്ടിക്കുന്നു…",
-  "pair_mobile.intro": "ഫോണിൽ നിന്ന് ഷിപ്പ്‌മെന്റുകൾ ട്രാക്ക് ചെയ്യാനും കൈകാര്യം ചെയ്യാനും Easy-Post Mobile Companion ബന്ധിപ്പിക്കുക. മൊബൈൽ ആപ്പുകൾ ഉടൻ App Store, Google Play എന്നിവിടങ്ങളിൽ എത്തുന്നു; ഇവിടെ സൃഷ്ടിക്കുന്ന കോഡ് അവ ലഭ്യമാകുന്ന ഉടൻ ജോടിയാകും.",
+  "pair_mobile.intro": "ഫോണിൽ നിന്ന് ഷിപ്‌മെന്റുകൾ ട്രാക്ക് ചെയ്യാനും നിയന്ത്രിക്കാനും Easy-Post Mobile Companion ബന്ധിപ്പിക്കുക. iPhone-നായി App Store-ൽ ലഭ്യമാണ്, Android പതിപ്പ് Google Play-ൽ പരിശോധനയിലാണ്. ബന്ധിപ്പിക്കാൻ താഴെ ഒരു പെയറിങ് കോഡ് ജനറേറ്റ് ചെയ്യുക.",
   "pair_mobile.needs_key": "മൊബൈൽ കമ്പാനിയൻ ജോടിയാക്കാൻ ക്രമീകരണങ്ങൾക്ക് കീഴിൽ ഒരു പ്രൊഡക്ഷൻ EasyPost API കീ ചേർക്കുക.",
   "pair_mobile.needs_production": "ജോടിയാക്കുന്നതിന് പ്രൊഡക്ഷൻ പതിപ്പ് ആവശ്യമാണ്. മൊബൈൽ കമ്പാനിയൻ ഉപയോഗിക്കാൻ പ്രൊഡക്ഷൻ ലൈസൻസ് സജീവമാക്കുക.",
   "pair_mobile.qr_group": "ജോടിയാക്കാൻ സ്കാൻ ചെയ്യുക",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "ട്രാക്കിംഗ് നമ്പർ",
   "update_banner.available": "പതിപ്പ് {version} ലഭ്യമാണ്.",
   "update_banner.dismiss": "അടയ്ക്കുക",
-  "update_banner.download": "ഡൗൺലോഡ്"
+  "update_banner.download": "ഡൗൺലോഡ്",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

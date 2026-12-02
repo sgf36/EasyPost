@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} kuyadida: ukhefana ngaphambi kwamadijithi amathathu lungabonisa amadesimali noma izinkulungwane. Sebenzisa ichashazi kumadesimali futhi ungasebenzisi uphawu lokuhlukanisa izinkulungwane",
   "batch_errors.at_least_one": "{field} kumele okungenani kube ngu-1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} akulona inani elivumelekile",
   "batch_errors.must_be_positive": "{field} kumele kube ngaphezu kukaziro",
   "batch_errors.not_a_country_code": "{field} akulona ikhodi yezwe evumelekile",
   "batch_errors.not_a_number": "{field} kumele kube yinombolo",
   "batch_errors.not_a_whole_number": "{field} kumele kube yinombolo ephelele",
   "batch_errors.required": "{field} kuyadingeka",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. Dala, thenga, futhi ufake ilebula",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "Le khodi isebenza imizuzu eyishumi futhi ingasetshenziswa kanye kuphela.",
   "pair_mobile.generate_button": "Khiqiza ikhodi yokubhangqa",
   "pair_mobile.generating_button": "Iyakhiqizwa…",
-  "pair_mobile.intro": "Xhuma i-Easy-Post Mobile Companion ukuze ulandelele futhi uphathe izithuthwa usebenzisa ifoni. Izinhlelo zokusebenza zeselula zizofika maduze ku-App Store nakuGoogle Play; ikhodi ekhiqizwe lapha izobhangqana ngokushesha lapho sezitholakala.",
+  "pair_mobile.intro": "Xhuma i-Easy-Post Mobile Companion ukuze ulandele futhi uphathe ukuthunyelwa kwezinto ngefoni. Itholakala ku-App Store ye-iPhone, uhlelo lwe-Android lusesigabeni sokuhlolwa ku-Google Play. Khiqiza ikhodi yokuxhuma ngezansi ukuze uxhume.",
   "pair_mobile.needs_key": "Engeza ukhiye we-EasyPost API wokusebenza ngempela ngaphansi kwezinga elithi Izilungiselelo ukuze ubhangqe i-mobile companion.",
   "pair_mobile.needs_production": "Ukubhangqa kudinga inguqulo yokusebenza ngempela. Yenza umvumo wokusebenza ngempela ube sebenza ukuze usebenzise i-mobile companion.",
   "pair_mobile.qr_group": "Skena ukuze ubhangqe",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "Inombolo yokulandelela",
   "update_banner.available": "Inguqulo {version} iyatholakala.",
   "update_banner.dismiss": "Cashisa",
-  "update_banner.download": "Landa"
+  "update_banner.download": "Landa",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

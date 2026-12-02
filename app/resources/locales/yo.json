@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} kò ṣe kedere: kọ́mà tí ó ṣáájú díjíìtì mẹ́ta lè túmọ̀ sí ẹ̀sún-ìdá tàbí ẹgbẹ̀rún. Lo àmì ìdúró fún ẹ̀sún-ìdá, má sì lo àmì ìpínyà ẹgbẹ̀rún",
   "batch_errors.at_least_one": "{field} gbọ́dọ̀ kéré tán 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} kìí ṣe iye tó tọ́",
   "batch_errors.must_be_positive": "{field} gbọ́dọ̀ tóbi ju òdo lọ",
   "batch_errors.not_a_country_code": "{field} kìí ṣe kóòdù orílẹ̀-èdè tó tọ́",
   "batch_errors.not_a_number": "{field} gbọ́dọ̀ jẹ́ nọ́mbà",
   "batch_errors.not_a_whole_number": "{field} gbọ́dọ̀ jẹ́ nọ́mbà odidi",
   "batch_errors.required": "{field} jẹ́ dandan",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. Ṣẹ̀dá, ra, kí o sì fi àmì sí",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "Koodu yìí wúlò fún ìṣẹ́jú mẹ́wàá, a sì lè lò ó ẹ̀ẹ̀kan ṣoṣo.",
   "pair_mobile.generate_button": "Dá koodu ìjápọ̀ sílẹ̀",
   "pair_mobile.generating_button": "Ń dá sílẹ̀…",
-  "pair_mobile.intro": "So Easy-Post Mobile Companion pọ̀ láti tọpasẹ̀ àti láti ṣàkóso àwọn ẹrù tí a fi ránṣẹ́ láti orí fóònù. Àwọn app alágbèéká yóò dé láìpẹ́ lórí App Store àti Google Play; koodu tí a bá dá sílẹ̀ níhìn-ín yóò so pọ̀ ní kété tí wọ́n bá ti wà.",
+  "pair_mobile.intro": "So Easy-Post Mobile Companion lati tọpa ati ṣakoso awọn ifijiṣẹ lati ori foonu. O wa lori App Store fun iPhone, ẹya Android wa ninu idanwo lori Google Play. Ṣẹda koodu isopọ ni isalẹ lati sopọ.",
   "pair_mobile.needs_key": "Fi kọ́kọ́rọ́ API EasyPost ìṣàmúlò gidi kún abẹ́ Ètò láti so companion alágbèéká pọ̀.",
   "pair_mobile.needs_production": "Ìso-pọ̀ nílò ẹ̀yà ìṣàmúlò gidi. Mú ìwé àṣẹ ìṣàmúlò gidi ṣiṣẹ́ láti lo companion alágbèéká.",
   "pair_mobile.qr_group": "Ṣàyẹ̀wò láti so pọ̀",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "Nọ́mbà ìtọpinpin",
   "update_banner.available": "Ẹ̀yà {version} ti wà ní àyè.",
   "update_banner.dismiss": "Fi sílẹ̀",
-  "update_banner.download": "Gbà á sílẹ̀"
+  "update_banner.download": "Gbà á sílẹ̀",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

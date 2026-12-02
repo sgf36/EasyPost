@@ -17,9 +17,9 @@
  *   anything else  nothing, because nothing is published for it
  *
  * That last case is the one worth stating plainly. The Android companion is in
- * closed testing and has no public listing, so an Android visitor is shown no
- * banner rather than a link that would take them to a page they cannot install
- * from.
+ * testing on Google Play but has no public listing yet, so an Android visitor
+ * is shown no banner rather than a link that would take them to a page they
+ * cannot install from.
  *
  * Both variants ship in the HTML rather than being written here, so their text
  * goes through the translation pipeline like everything else. This file only
@@ -45,9 +45,9 @@
     ua = ua || "";
     platform = platform || "";
 
-    // Nothing is published for either, and the Android companion is in closed
-    // testing with no public listing. A link would reach a page they cannot
-    // install from, which is worse than no banner.
+    // Nothing is published for either, and the Android companion is in testing
+    // on Google Play with no public listing yet. A link would reach a page they
+    // cannot install from, which is worse than no banner.
     if (/Android|CrOS/.test(ua)) return null;
 
     // iPadOS reports itself as MacIntel and is distinguished only by the touch

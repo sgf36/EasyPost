@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field}이(가) 모호합니다. 세 자리 숫자 앞의 쉼표는 소수점일 수도 천 단위 구분일 수도 있습니다. 소수점에는 마침표를 쓰고 천 단위 구분 기호는 쓰지 마세요",
   "batch_errors.at_least_one": "{field}은(는) 1 이상이어야 합니다",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field}은(는) 유효한 값이 아닙니다",
   "batch_errors.must_be_positive": "{field}은(는) 0보다 커야 합니다",
   "batch_errors.not_a_country_code": "{field}은(는) 유효한 국가 코드가 아닙니다",
   "batch_errors.not_a_number": "{field}은(는) 숫자여야 합니다",
   "batch_errors.not_a_whole_number": "{field}은(는) 정수여야 합니다",
   "batch_errors.required": "{field}은(는) 필수입니다",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. 생성, 구매 및 라벨 발급",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "이 코드는 10분 동안 유효하며 한 번만 사용할 수 있습니다.",
   "pair_mobile.generate_button": "페어링 코드 생성",
   "pair_mobile.generating_button": "생성 중…",
-  "pair_mobile.intro": "Easy-Post Mobile Companion을 연결하면 휴대폰에서 배송을 추적하고 관리할 수 있습니다. 모바일 앱은 곧 App Store와 Google Play에 출시될 예정이며, 여기서 생성한 코드는 앱이 제공되는 즉시 페어링됩니다.",
+  "pair_mobile.intro": "Easy-Post Mobile Companion을 연결하여 전화기에서 배송을 추적하고 관리하세요. iPhone용 App Store에서 이용 가능하며, Android 버전은 Google Play에서 테스트 중입니다. 아래에서 페어링 코드를 생성하여 연결하세요.",
   "pair_mobile.needs_key": "모바일 컴패니언을 페어링하려면 설정에서 프로덕션 EasyPost API 키를 추가하세요.",
   "pair_mobile.needs_production": "페어링하려면 프로덕션 버전이 필요합니다. 모바일 컴패니언을 사용하려면 프로덕션 라이선스를 활성화하세요.",
   "pair_mobile.qr_group": "스캔하여 페어링",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "운송장 번호",
   "update_banner.available": "버전 {version}을(를) 사용할 수 있습니다.",
   "update_banner.dismiss": "닫기",
-  "update_banner.download": "다운로드"
+  "update_banner.download": "다운로드",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} không rõ nghĩa: dấu phẩy trước ba chữ số có thể chỉ phần thập phân hoặc hàng nghìn. Hãy dùng dấu chấm cho phần thập phân và không dùng dấu phân cách hàng nghìn",
   "batch_errors.at_least_one": "{field} phải ít nhất là 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} không phải là giá trị hợp lệ",
   "batch_errors.must_be_positive": "{field} phải lớn hơn 0",
   "batch_errors.not_a_country_code": "{field} không phải là mã quốc gia hợp lệ",
   "batch_errors.not_a_number": "{field} phải là một số",
   "batch_errors.not_a_whole_number": "{field} phải là số nguyên",
   "batch_errors.required": "{field} là bắt buộc",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. Tạo, mua và in nhãn",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "Mã này có hiệu lực trong mười phút và chỉ có thể sử dụng một lần.",
   "pair_mobile.generate_button": "Tạo mã ghép nối",
   "pair_mobile.generating_button": "Đang tạo…",
-  "pair_mobile.intro": "Kết nối Easy-Post Mobile Companion để theo dõi và quản lý các lô hàng từ điện thoại. Các ứng dụng di động sắp ra mắt trên App Store và Google Play; mã được tạo tại đây sẽ ghép nối ngay khi ứng dụng khả dụng.",
+  "pair_mobile.intro": "Kết nối Easy-Post Mobile Companion để theo dõi và quản lý lô hàng từ điện thoại. Có trên App Store cho iPhone, phiên bản Android đang được thử nghiệm trên Google Play. Tạo mã ghép nối bên dưới để kết nối.",
   "pair_mobile.needs_key": "Thêm khóa API EasyPost bản chính thức trong mục Cài đặt để ghép nối ứng dụng đồng hành trên di động.",
   "pair_mobile.needs_production": "Việc ghép nối yêu cầu phiên bản chính thức. Kích hoạt giấy phép bản chính thức để sử dụng ứng dụng đồng hành trên di động.",
   "pair_mobile.qr_group": "Quét để ghép nối",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "Mã vận đơn",
   "update_banner.available": "Đã có phiên bản {version}.",
   "update_banner.dismiss": "Bỏ qua",
-  "update_banner.download": "Tải xuống"
+  "update_banner.download": "Tải xuống",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

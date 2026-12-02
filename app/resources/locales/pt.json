@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} é ambíguo: uma vírgula seguida de três algarismos pode indicar casas decimais ou milhares. Use um ponto para as casas decimais e nenhum separador de milhares",
   "batch_errors.at_least_one": "{field} deve ser no mínimo 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} não é um valor válido",
   "batch_errors.must_be_positive": "{field} deve ser maior que zero",
   "batch_errors.not_a_country_code": "{field} não é um código de país válido",
   "batch_errors.not_a_number": "{field} deve ser um número",
   "batch_errors.not_a_whole_number": "{field} deve ser um número inteiro",
   "batch_errors.required": "{field} é obrigatório",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. Criar, comprar e gerar etiquetas",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "Este código é válido por dez minutos e pode ser usado uma vez.",
   "pair_mobile.generate_button": "Gerar código de pareamento",
   "pair_mobile.generating_button": "Gerando…",
-  "pair_mobile.intro": "Conecte o Easy-Post Mobile Companion para acompanhar e gerenciar remessas a partir de um telefone. Os aplicativos móveis chegarão em breve à App Store e ao Google Play; um código gerado aqui será pareado assim que estiverem disponíveis.",
+  "pair_mobile.intro": "Conecte o Easy-Post Mobile Companion para acompanhar e gerenciar remessas a partir de um telefone. Na App Store para iPhone, com a edição Android em teste no Google Play. Gere um código de pareamento abaixo para conectar.",
   "pair_mobile.needs_key": "Adicione uma chave de API de produção da EasyPost em Configurações para parear o aplicativo complementar móvel.",
   "pair_mobile.needs_production": "O pareamento requer a versão de produção. Ative uma licença de produção para usar o aplicativo complementar móvel.",
   "pair_mobile.qr_group": "Digitalizar para parear",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "Número de rastreamento",
   "update_banner.available": "A versão {version} está disponível.",
   "update_banner.dismiss": "Dispensar",
-  "update_banner.download": "Baixar"
+  "update_banner.download": "Baixar",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

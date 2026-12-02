@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} ملتبس: قد تدل الفاصلة قبل ثلاثة أرقام على الكسور العشرية أو على الآلاف. استخدم النقطة للكسور العشرية ولا تستخدم فاصل الآلاف",
   "batch_errors.at_least_one": "يجب ألا يقل {field} عن 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} ليس قيمة صالحة",
   "batch_errors.must_be_positive": "يجب أن يكون {field} أكبر من صفر",
   "batch_errors.not_a_country_code": "{field} ليس رمز دولة صالحًا",
   "batch_errors.not_a_number": "يجب أن يكون {field} رقمًا",
   "batch_errors.not_a_whole_number": "يجب أن يكون {field} عددًا صحيحًا",
   "batch_errors.required": "{field} مطلوب",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. الإنشاء والشراء والتصنيف",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "هذا الرمز صالح لمدة عشر دقائق ويمكن استخدامه مرة واحدة.",
   "pair_mobile.generate_button": "إنشاء رمز الإقران",
   "pair_mobile.generating_button": "جارٍ الإنشاء…",
-  "pair_mobile.intro": "قم بتوصيل Easy-Post Mobile Companion لتتبع الشحنات وإدارتها من هاتفك. ستتوفر التطبيقات المحمولة قريبًا على App Store وGoogle Play؛ وسيتم إقران أي رمز يُنشأ هنا بمجرد توفرها.",
+  "pair_mobile.intro": "قم بتوصيل Easy-Post Mobile Companion لتتبع الشحنات وإدارتها من هاتفك. متوفر على App Store لأجهزة iPhone، مع إصدار Android قيد الاختبار على Google Play. قم بإنشاء رمز إقران أدناه للاتصال.",
   "pair_mobile.needs_key": "أضف مفتاح واجهة برمجة تطبيقات إنتاج من EasyPost ضمن الإعدادات لإقران التطبيق المرافق للجوال.",
   "pair_mobile.needs_production": "يتطلب الإقران إصدار الإنتاج. فعّل ترخيص إنتاج لاستخدام التطبيق المرافق للجوال.",
   "pair_mobile.qr_group": "امسح ضوئيًا للإقران",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "رقم التتبع",
   "update_banner.available": "الإصدار {version} متاح.",
   "update_banner.dismiss": "تجاهل",
-  "update_banner.download": "تنزيل"
+  "update_banner.download": "تنزيل",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

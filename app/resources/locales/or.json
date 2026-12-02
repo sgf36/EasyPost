@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} ଅସ୍ପଷ୍ଟ: ତିନି ଅଙ୍କ ପୂର୍ବରୁ ଥିବା କମା ଦଶମିକ କିମ୍ବା ହଜାର ଉଭୟକୁ ଦର୍ଶାଇପାରେ। ଦଶମିକ ପାଇଁ ବିନ୍ଦୁ ବ୍ୟବହାର କରନ୍ତୁ ଏବଂ ହଜାର ବିଭାଜକ ବ୍ୟବହାର କରନ୍ତୁ ନାହିଁ",
   "batch_errors.at_least_one": "{field} ଅତି କମରେ 1 ହେବା ଆବଶ୍ୟକ",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} ଏକ ବୈଧ ମୂଲ୍ୟ ନୁହେଁ",
   "batch_errors.must_be_positive": "{field} ଶୂନ୍ୟଠାରୁ ଅଧିକ ହେବା ଆବଶ୍ୟକ",
   "batch_errors.not_a_country_code": "{field} ଏକ ବୈଧ ଦେଶ କୋଡ୍ ନୁହେଁ",
   "batch_errors.not_a_number": "{field} ଏକ ସଂଖ୍ୟା ହେବା ଆବଶ୍ୟକ",
   "batch_errors.not_a_whole_number": "{field} ଏକ ପୂର୍ଣ୍ଣ ସଂଖ୍ୟା ହେବା ଆବଶ୍ୟକ",
   "batch_errors.required": "{field} ଆବଶ୍ୟକ",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. ତିଆରି, କିଣନ୍ତୁ, ଏବଂ ଲେବଲ୍ କରନ୍ତୁ",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "ଏହି କୋଡ୍ ଦଶ ମିନିଟ୍ ପାଇଁ ବୈଧ ଏବଂ ଥରେ ବ୍ୟବହାର କରାଯାଇପାରିବ।",
   "pair_mobile.generate_button": "ପେୟାରିଂ କୋଡ୍ ସୃଷ୍ଟି କରନ୍ତୁ",
   "pair_mobile.generating_button": "ସୃଷ୍ଟି କରାଯାଉଛି…",
-  "pair_mobile.intro": "ଫୋନ୍‌ରୁ ଚାଲାଣଗୁଡ଼ିକୁ ଟ୍ରାକ୍ ଏବଂ ପରିଚାଳନା କରିବା ପାଇଁ Easy-Post Mobile Companion ସହିତ ସଂଯୋଗ କରନ୍ତୁ। ମୋବାଇଲ୍ ଆପଗୁଡ଼ିକ ଶୀଘ୍ର App Store ଏବଂ Google Play ରେ ଉପଲବ୍ଧ ହେବ; ଏଠାରେ ସୃଷ୍ଟି ହୋଇଥିବା କୋଡ୍ ସେଗୁଡ଼ିକ ଉପଲବ୍ଧ ହେବାମାତ୍ରେ ପେୟାର୍ ହୋଇଯିବ।",
+  "pair_mobile.intro": "ଫୋନରୁ ସିପମେଣ୍ଟ ଟ୍ରାକ ଏବଂ ପରିଚାଳନା କରିବା ପାଇଁ Easy-Post Mobile Companion ସଂଯୋଗ କରନ୍ତୁ। iPhone ପାଇଁ App Store ରେ ଉପଲବ୍ଧ, Android ସଂସ୍କରଣ Google Play ରେ ପରୀକ୍ଷାରେ ଅଛି। ସଂଯୋଗ କରିବା ପାଇଁ ତଳେ ଏକ ପେୟାରିଂ କୋଡ୍ ସୃଷ୍ଟି କରନ୍ତୁ।",
   "pair_mobile.needs_key": "ମୋବାଇଲ୍ କମ୍ପାନିଅନ୍‌କୁ ପେୟାର୍ କରିବାକୁ Settings ଅଧୀନରେ ଏକ ପ୍ରୋଡକ୍ସନ୍ EasyPost API କି ଯୋଡ଼ନ୍ତୁ।",
   "pair_mobile.needs_production": "ପେୟାରିଂ ପାଇଁ ପ୍ରୋଡକ୍ସନ୍ ସଂସ୍କରଣ ଆବଶ୍ୟକ। ମୋବାଇଲ୍ କମ୍ପାନିଅନ୍ ବ୍ୟବହାର କରିବାକୁ ଏକ ପ୍ରୋଡକ୍ସନ୍ ଲାଇସେନ୍ସ ସକ୍ରିୟ କରନ୍ତୁ।",
   "pair_mobile.qr_group": "ପେୟାର୍ କରିବାକୁ ସ୍କାନ୍ କରନ୍ତୁ",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "ଟ୍ରାକିଂ ନମ୍ବର",
   "update_banner.available": "ସଂସ୍କରଣ {version} ଉପଲବ୍ଧ।",
   "update_banner.dismiss": "ଖାରଜ କରନ୍ତୁ",
-  "update_banner.download": "ଡାଉନଲୋଡ୍ କରନ୍ତୁ"
+  "update_banner.download": "ଡାଉନଲୋଡ୍ କରନ୍ତୁ",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

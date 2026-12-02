@@ -1,5 +1,6 @@
 """Royal Mail manifesting: create ScanForms from purchased shipments."""
 
+import logging
 from functools import partial
 
 from PySide6.QtCore import Qt, QUrl
@@ -20,17 +21,22 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from app.core.client import client_manager
 from app.core.errors import format_api_error
 from app.i18n import tr
 from app.services.formatting import display_carrier, display_service, display_status
 from app.services.manifests import (
     create_scan_forms_split,
+    fetch_all_scan_forms,
     list_local_scan_forms,
     manifestable_shipment_ids,
     retrieve_scan_form,
     save_scan_form_locally,
+    save_scan_forms_locally,
 )
 from app.ui.widgets.async_worker import run_async
+
+logger = logging.getLogger(__name__)
 
 _TABLE_COLUMNS = 6
 
@@ -39,6 +45,8 @@ class ManifestsView(QWidget):
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self._pending_task = None
+        self._sync_task = None
+        self._synced_modes: set[str] = set()
 
         layout = QVBoxLayout(self)
         layout.addWidget(QLabel(f"<h2>{tr('manifests.title')}</h2>"))
@@ -61,7 +69,7 @@ class ManifestsView(QWidget):
         self._select_all_btn.clicked.connect(self._select_all)
 
         self._refresh_eligible_btn = QPushButton(tr("manifests.refresh_eligible_button"))
-        self._refresh_eligible_btn.clicked.connect(self._refresh_eligible)
+        self._refresh_eligible_btn.clicked.connect(self._on_refresh_clicked)
 
         self._create_btn = QPushButton(tr("manifests.create_button"))
         self._create_btn.clicked.connect(self._on_create)
@@ -104,6 +112,45 @@ class ManifestsView(QWidget):
     def on_show(self) -> None:
         self._refresh_eligible()
         self._refresh_table()
+        if client_manager.active_mode not in self._synced_modes:
+            self._sync_from_easypost()
+
+    def _on_refresh_clicked(self) -> None:
+        self._refresh_eligible()
+        self._refresh_table()
+        self._sync_from_easypost(report_errors=True)
+
+    def _sync_from_easypost(self, report_errors: bool = False) -> None:
+        """Recover manifests this computer never recorded, and tick their
+        shipments in History. Runs once per mode, then only on Refresh."""
+        if self._sync_task is not None:
+            return
+        mode = client_manager.active_mode
+        task = run_async(fetch_all_scan_forms, self)
+        self._sync_task = task
+        task.succeeded.connect(lambda forms: self._on_synced(mode, forms))
+        task.failed.connect(lambda exc: self._on_sync_failed(exc, report_errors))
+
+    def _on_synced(self, mode: str, forms: list) -> None:
+        self._sync_task = None
+        # Records are filed under the active mode, so a reply that arrives after
+        # a switch must not be saved into the other mode.
+        if client_manager.active_mode != mode:
+            return
+        save_scan_forms_locally(forms)
+        self._synced_modes.add(mode)
+        self._refresh_eligible()
+        self._refresh_table()
+
+    def _on_sync_failed(self, exc: Exception, report: bool) -> None:
+        self._sync_task = None
+        logger.warning("Could not fetch manifests from EasyPost: %s", exc)
+        if report:
+            QMessageBox.critical(
+                self,
+                tr("common.error"),
+                tr("manifests.refresh_failed_body", error=format_api_error(exc)),
+            )
 
     def _select_all(self) -> None:
         self._shipments_list.selectAll()
@@ -226,6 +273,8 @@ class ManifestsView(QWidget):
 
     def _on_status_refreshed(self, scan_form) -> None:
         save_scan_form_locally(scan_form)
+        # A failed form releases its shipments, so the list above may grow.
+        self._refresh_eligible()
         self._refresh_table()
 
     @staticmethod

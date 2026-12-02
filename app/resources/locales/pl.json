@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "Pole {field} jest niejednoznaczne: przecinek przed trzema cyframi może oznaczać część dziesiętną lub tysiące. Użyj kropki dla części dziesiętnej i nie stosuj separatora tysięcy",
   "batch_errors.at_least_one": "Pole {field} musi wynosić co najmniej 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} nie jest prawidłową wartością",
   "batch_errors.must_be_positive": "Pole {field} musi być większe od zera",
   "batch_errors.not_a_country_code": "{field} nie jest prawidłowym kodem kraju",
   "batch_errors.not_a_number": "Pole {field} musi być liczbą",
   "batch_errors.not_a_whole_number": "Pole {field} musi być liczbą całkowitą",
   "batch_errors.required": "Pole {field} jest wymagane",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. Utwórz, kup i wygeneruj etykiety",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "Ten kod jest ważny przez dziesięć minut i można go użyć jednorazowo.",
   "pair_mobile.generate_button": "Wygeneruj kod parowania",
   "pair_mobile.generating_button": "Generowanie…",
-  "pair_mobile.intro": "Połącz aplikację Easy-Post Mobile Companion, aby śledzić przesyłki i zarządzać nimi z telefonu. Aplikacje mobilne pojawią się wkrótce w App Store i Google Play; kod wygenerowany tutaj sparuje się, gdy tylko staną się dostępne.",
+  "pair_mobile.intro": "Połącz Easy-Post Mobile Companion, aby śledzić przesyłki i zarządzać nimi z telefonu. Dostępne w App Store dla iPhone'a, z wydaniem na Androida w fazie testów w Google Play. Wygeneruj poniżej kod parowania, aby się połączyć.",
   "pair_mobile.needs_key": "Dodaj produkcyjny klucz API EasyPost w Ustawieniach, aby sparować aplikację mobilną.",
   "pair_mobile.needs_production": "Parowanie wymaga wersji produkcyjnej. Aktywuj licencję produkcyjną, aby korzystać z aplikacji towarzyszącej na telefonie.",
   "pair_mobile.qr_group": "Zeskanuj, aby sparować",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "Numer śledzenia",
   "update_banner.available": "Dostępna jest wersja {version}.",
   "update_banner.dismiss": "Zamknij",
-  "update_banner.download": "Pobierz"
+  "update_banner.download": "Pobierz",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

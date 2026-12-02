@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} waa mad-madow: hakad ka horreeya saddex god wuxuu tilmaami karaa jajab tobanle ama kumanyaal. Jajabka tobanlaha u isticmaal dhibic, hana isticmaalin kala-sooca kumanyaalka",
   "batch_errors.at_least_one": "{field} waa inuu ugu yaraan 1 noqdaa",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} maaha qiime sax ah",
   "batch_errors.must_be_positive": "{field} waa inuu ka weynaadaa eber",
   "batch_errors.not_a_country_code": "{field} maaha koodhka dalka oo sax ah",
   "batch_errors.not_a_number": "{field} waa inuu noqdaa tiro",
   "batch_errors.not_a_whole_number": "{field} waa inuu noqdaa tiro dhan",
   "batch_errors.required": "{field} waa loo baahan yahay",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. Samee, iibso, oo summadee",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "Koodhkani wuxuu shaqeeyaa toban daqiiqo oo waxaa lagu isticmaali karaa hal mar.",
   "pair_mobile.generate_button": "Samee koodhka isku xirka",
   "pair_mobile.generating_button": "Waa la samaynayaa…",
-  "pair_mobile.intro": "Ku xidh Easy-Post Mobile Companion si aad uga soconto oo uga maamusho shixnadaha taleefanka. Aaladaha mobilka ayaa dhawaan ka heli doona App Store iyo Google Play; koodhka halkan laga sameeyo ayaa isku xidhi doona isla marka ay diyaar noqdaan.",
+  "pair_mobile.intro": "Ku xidh Easy-Post Mobile Companion si aad telefoonkaaga uga raadraacdo oo aad uga maamusho shixnadaha. Wuxuu ku heli karaa App Store ee iPhone, qaybta Android waa lagu tijaabinayaa Google Play. Si aad u xidho, samee summad isku-xidh ah hoos.",
   "pair_mobile.needs_key": "Ku dar furaha API-ga EasyPost ee wax-soo-saarka Dejinta si aad u isku xidho appka mobilka la socda.",
   "pair_mobile.needs_production": "Isku xirku wuxuu u baahan yahay nooca wax-soo-saarka. Kici shatiga wax-soo-saarka si aad u isticmaasho appka mobilka la socda.",
   "pair_mobile.qr_group": "Iskaan si aad u isku xirto",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "Lambarka Raadraaca",
   "update_banner.available": "Nooca {version} ayaa la heli karaa.",
   "update_banner.dismiss": "Iska daa",
-  "update_banner.download": "Soo deji"
+  "update_banner.download": "Soo deji",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

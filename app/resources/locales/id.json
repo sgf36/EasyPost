@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} ambigu: koma sebelum tiga digit dapat menandai desimal atau ribuan. Gunakan titik untuk desimal dan jangan gunakan pemisah ribuan",
   "batch_errors.at_least_one": "{field} minimal 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} bukan nilai yang valid",
   "batch_errors.must_be_positive": "{field} harus lebih besar dari nol",
   "batch_errors.not_a_country_code": "{field} bukan kode negara yang valid",
   "batch_errors.not_a_number": "{field} harus berupa angka",
   "batch_errors.not_a_whole_number": "{field} harus berupa bilangan bulat",
   "batch_errors.required": "{field} wajib diisi",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. Buat, beli, dan cetak label",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "Kode ini berlaku selama sepuluh menit dan hanya dapat digunakan satu kali.",
   "pair_mobile.generate_button": "Buat kode pemasangan",
   "pair_mobile.generating_button": "Membuat…",
-  "pair_mobile.intro": "Hubungkan Easy-Post Mobile Companion untuk melacak dan mengelola pengiriman dari ponsel. Aplikasi seluler akan segera hadir di App Store dan Google Play; kode yang dibuat di sini akan langsung dapat dipasangkan begitu aplikasi tersedia.",
+  "pair_mobile.intro": "Hubungkan Easy-Post Mobile Companion untuk melacak dan mengelola pengiriman dari ponsel. Tersedia di App Store untuk iPhone, dengan edisi Android dalam pengujian di Google Play. Buat kode pemasangan di bawah untuk menghubungkan.",
   "pair_mobile.needs_key": "Tambahkan kunci API EasyPost produksi di Pengaturan untuk memasangkan pendamping seluler.",
   "pair_mobile.needs_production": "Pemasangan memerlukan versi produksi. Aktifkan lisensi produksi untuk menggunakan pendamping seluler.",
   "pair_mobile.qr_group": "Pindai untuk memasangkan",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "Nomor resi",
   "update_banner.available": "Versi {version} tersedia.",
   "update_banner.dismiss": "Tutup",
-  "update_banner.download": "Unduh"
+  "update_banner.download": "Unduh",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

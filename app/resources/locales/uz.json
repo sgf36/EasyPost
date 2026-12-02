@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} noaniq: uch raqam oldidagi vergul o‘nli qismni ham, minglikni ham bildirishi mumkin. O‘nli qism uchun nuqtadan foydalaning va minglik ajratgichini qo‘ymang",
   "batch_errors.at_least_one": "{field} kamida 1 boʻlishi kerak",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} yaroqli qiymat emas",
   "batch_errors.must_be_positive": "{field} noldan katta boʻlishi kerak",
   "batch_errors.not_a_country_code": "{field} yaroqli mamlakat kodi emas",
   "batch_errors.not_a_number": "{field} raqam boʻlishi kerak",
   "batch_errors.not_a_whole_number": "{field} butun son boʻlishi kerak",
   "batch_errors.required": "{field} talab qilinadi",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. Yaratish, sotib olish va yorliqlash",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "Bu kod o'n daqiqa amal qiladi va faqat bir marta ishlatilishi mumkin.",
   "pair_mobile.generate_button": "Ulash kodini yaratish",
   "pair_mobile.generating_button": "Yaratilmoqda…",
-  "pair_mobile.intro": "Jo'natmalarni telefondan kuzatish va boshqarish uchun Easy-Post Mobile Companion ilovasini ulang. Mobil ilovalar tez orada App Store va Google Play'da paydo bo'ladi; bu yerda yaratilgan kod ular mavjud bo'lishi bilanoq ulanadi.",
+  "pair_mobile.intro": "Telefondan jo'natmalarni kuzatish va boshqarish uchun Easy-Post Mobile Companion-ni ulang. iPhone uchun App Store-da mavjud, Android versiyasi Google Play-da sinov bosqichida. Ulanish uchun quyida juftlash kodini yarating.",
   "pair_mobile.needs_key": "Mobil hamrohni ulash uchun Sozlamalar bo'limida ishlab chiqarish EasyPost API kalitini qo'shing.",
   "pair_mobile.needs_production": "Ulash uchun ishlab chiqarish versiyasi talab qilinadi. Mobil hamrohni ishlatish uchun ishlab chiqarish litsenziyasini faollashtiring.",
   "pair_mobile.qr_group": "Ulash uchun skanerlang",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "Kuzatuv raqami",
   "update_banner.available": "{version} versiyasi mavjud.",
   "update_banner.dismiss": "Yopish",
-  "update_banner.download": "Yuklab olish"
+  "update_banner.download": "Yuklab olish",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

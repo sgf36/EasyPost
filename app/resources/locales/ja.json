@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} はあいまいです。3 桁の数字の前のカンマは小数点と桁区切りのどちらにも解釈できます。小数点にはピリオドを使い、桁区切りは付けないでください",
   "batch_errors.at_least_one": "{field} は 1 以上で入力してください",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} は有効な値ではありません",
   "batch_errors.must_be_positive": "{field} は 0 より大きい値で入力してください",
   "batch_errors.not_a_country_code": "{field} は有効な国コードではありません",
   "batch_errors.not_a_number": "{field} は数値で入力してください",
   "batch_errors.not_a_whole_number": "{field} は整数で入力してください",
   "batch_errors.required": "{field} は必須です",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. 作成・購入・ラベル発行",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "このコードの有効期限は10分で、1回のみ使用できます。",
   "pair_mobile.generate_button": "ペアリングコードを生成",
   "pair_mobile.generating_button": "生成中…",
-  "pair_mobile.intro": "Easy-Post Mobile Companionを接続すると、電話から配送状況を追跡・管理できます。モバイルアプリはまもなくApp StoreとGoogle Playに登場します。ここで生成したコードは、提供され次第ペアリングに使用できます。",
+  "pair_mobile.intro": "Easy-Post Mobile Companionを接続して、電話から配送状況を追跡・管理できます。iPhoneはApp Storeで提供中、Android版はGoogle Playでテスト中です。接続するには、下のペアリングコードを生成してください。",
   "pair_mobile.needs_key": "モバイルコンパニオンとペアリングするには、設定で本番用EasyPost APIキーを追加してください。",
   "pair_mobile.needs_production": "ペアリングには本番バージョンが必要です。モバイルコンパニオンを使用するには、本番ライセンスを有効化してください。",
   "pair_mobile.qr_group": "スキャンしてペアリング",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "追跡番号",
   "update_banner.available": "バージョン {version} が利用可能です。",
   "update_banner.dismiss": "閉じる",
-  "update_banner.download": "ダウンロード"
+  "update_banner.download": "ダウンロード",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

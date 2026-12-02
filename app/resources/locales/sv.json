@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} är tvetydigt: ett kommatecken före tre siffror kan markera decimaler eller tusental. Använd punkt för decimaler och ingen tusentalsavgränsare",
   "batch_errors.at_least_one": "{field} måste vara minst 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} är inte ett giltigt värde",
   "batch_errors.must_be_positive": "{field} måste vara större än noll",
   "batch_errors.not_a_country_code": "{field} är inte en giltig landskod",
   "batch_errors.not_a_number": "{field} måste vara ett tal",
   "batch_errors.not_a_whole_number": "{field} måste vara ett heltal",
   "batch_errors.required": "{field} krävs",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. Skapa, köp och etikettera",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "Koden är giltig i tio minuter och kan endast användas en gång.",
   "pair_mobile.generate_button": "Skapa parkopplingskod",
   "pair_mobile.generating_button": "Skapar…",
-  "pair_mobile.intro": "Anslut Easy-Post Mobile Companion för att spåra och hantera sändningar från en telefon. Mobilapparna lanseras snart i App Store och Google Play; en kod som skapas här parkopplas så snart de blir tillgängliga.",
+  "pair_mobile.intro": "Anslut Easy-Post Mobile Companion för att spåra och hantera försändelser från telefonen. På App Store för iPhone, med Android-utgåvan under testning på Google Play. Generera en parkopplingskod nedan för att ansluta.",
   "pair_mobile.needs_key": "Lägg till en produktions-API-nyckel för EasyPost under Inställningar för att parkoppla mobilappen.",
   "pair_mobile.needs_production": "Parkoppling kräver produktionsversionen. Aktivera en produktionslicens för att använda mobilappen.",
   "pair_mobile.qr_group": "Skanna för att parkoppla",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "Spårningsnummer",
   "update_banner.available": "Version {version} är tillgänglig.",
   "update_banner.dismiss": "Avfärda",
-  "update_banner.download": "Ladda ner"
+  "update_banner.download": "Ladda ner",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

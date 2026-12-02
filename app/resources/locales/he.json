@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} אינו חד־משמעי: פסיק לפני שלוש ספרות יכול לסמן ספרות עשרוניות או אלפים. השתמשו בנקודה לספרות עשרוניות וללא מפריד אלפים",
   "batch_errors.at_least_one": "{field} חייב להיות לפחות 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} אינו ערך תקין",
   "batch_errors.must_be_positive": "{field} חייב להיות גדול מאפס",
   "batch_errors.not_a_country_code": "{field} אינו קוד מדינה תקין",
   "batch_errors.not_a_number": "{field} חייב להיות מספר",
   "batch_errors.not_a_whole_number": "{field} חייב להיות מספר שלם",
   "batch_errors.required": "נדרש {field}",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. יצירה, רכישה והדפסת תווית",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "קוד זה תקף לעשר דקות וניתן להשתמש בו פעם אחת בלבד.",
   "pair_mobile.generate_button": "צור קוד צימוד",
   "pair_mobile.generating_button": "יוצר…",
-  "pair_mobile.intro": "התחבר אל Easy-Post Mobile Companion כדי לעקוב אחר משלוחים ולנהל אותם מהטלפון. אפליקציות הנייד יגיעו בקרוב אל App Store ואל Google Play; קוד שנוצר כאן יבוצע צימוד עמו ברגע שיהיו זמינות.",
+  "pair_mobile.intro": "חברו את Easy-Post Mobile Companion למעקב אחר משלוחים ולניהולם מהטלפון. זמין ב-App Store לאייפון, עם מהדורת אנדרואיד בשלב בדיקות ב-Google Play. צרו קוד שיוך למטה כדי להתחבר.",
   "pair_mobile.needs_key": "הוסף מפתח API של EasyPost לייצור תחת ההגדרות כדי לצמד את בן הלוויה לנייד.",
   "pair_mobile.needs_production": "הצימוד מחייב את גרסת הייצור. הפעל רישיון ייצור כדי להשתמש בבן הלוויה לנייד.",
   "pair_mobile.qr_group": "סרוק לצימוד",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "מספר מעקב",
   "update_banner.available": "גרסה {version} זמינה.",
   "update_banner.dismiss": "סגירה",
-  "update_banner.download": "הורדה"
+  "update_banner.download": "הורדה",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

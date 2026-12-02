@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} je nejednoznačné: čárka před třemi číslicemi může označovat desetinná místa nebo tisíce. Pro desetinná místa použijte tečku a žádný oddělovač tisíců",
   "batch_errors.at_least_one": "{field} musí být alespoň 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} není platná hodnota",
   "batch_errors.must_be_positive": "{field} musí být větší než nula",
   "batch_errors.not_a_country_code": "{field} není platný kód země",
   "batch_errors.not_a_number": "{field} musí být číslo",
   "batch_errors.not_a_whole_number": "{field} musí být celé číslo",
   "batch_errors.required": "{field} je povinné",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. Vytvořit, zakoupit a vytisknout štítky",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "Tento kód je platný deset minut a lze jej použít jednou.",
   "pair_mobile.generate_button": "Vygenerovat párovací kód",
   "pair_mobile.generating_button": "Generuje se…",
-  "pair_mobile.intro": "Připojte Easy-Post Mobile Companion a sledujte a spravujte zásilky z telefonu. Mobilní aplikace budou brzy k dispozici v App Store a Google Play; kód vygenerovaný zde se spáruje, jakmile budou dostupné.",
+  "pair_mobile.intro": "Připojte Easy-Post Mobile Companion pro sledování a správu zásilek z telefonu. K dispozici v App Store pro iPhone, s Android edicí v testování na Google Play. Vygenerujte párovací kód níže pro připojení.",
   "pair_mobile.needs_key": "Přidejte produkční API klíč EasyPost v Nastavení, abyste mohli spárovat mobilního companiona.",
   "pair_mobile.needs_production": "Párování vyžaduje produkční verzi. Aktivujte produkční licenci pro použití mobilního companiona.",
   "pair_mobile.qr_group": "Naskenováním spárujete",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "Sledovací číslo",
   "update_banner.available": "Verze {version} je k dispozici.",
   "update_banner.dismiss": "Zavřít",
-  "update_banner.download": "Stáhnout"
+  "update_banner.download": "Stáhnout",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

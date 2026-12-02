@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} je dvosmisleno: zarez ispred tri znamenke može označavati decimale ili tisuće. Za decimale upotrijebite točku i bez razdjelnika tisuća",
   "batch_errors.at_least_one": "{field} mora biti najmanje 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} nije važeća vrijednost",
   "batch_errors.must_be_positive": "{field} mora biti veće od nule",
   "batch_errors.not_a_country_code": "{field} nije važeća oznaka države",
   "batch_errors.not_a_number": "{field} mora biti broj",
   "batch_errors.not_a_whole_number": "{field} mora biti cijeli broj",
   "batch_errors.required": "{field} je obavezno",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. Izradi, kupi i označi naljepnicom",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "Ovaj kôd vrijedi deset minuta i može se upotrijebiti jednom.",
   "pair_mobile.generate_button": "Generiraj kôd za uparivanje",
   "pair_mobile.generating_button": "Generiranje…",
-  "pair_mobile.intro": "Povežite Easy-Post Mobile Companion za praćenje i upravljanje pošiljkama s telefona. Mobilne aplikacije uskoro stižu na App Store i Google Play; kôd generiran ovdje uparit će se čim postanu dostupne.",
+  "pair_mobile.intro": "Povežite Easy-Post Mobile Companion za praćenje i upravljanje pošiljkama s telefona. Na App Storeu za iPhone, s Android izdanjem u testiranju na Google Playu. Generirajte kod za uparivanje u nastavku za povezivanje.",
   "pair_mobile.needs_key": "Dodajte proizvodni EasyPost API ključ u Postavkama kako biste uparili mobilnog pratitelja.",
   "pair_mobile.needs_production": "Uparivanje zahtijeva proizvodnu verziju. Aktivirajte proizvodnu licencu za korištenje mobilnog pratitelja.",
   "pair_mobile.qr_group": "Skeniraj za uparivanje",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "Broj za praćenje",
   "update_banner.available": "Verzija {version} je dostupna.",
   "update_banner.dismiss": "Odbaci",
-  "update_banner.download": "Preuzmi"
+  "update_banner.download": "Preuzmi",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

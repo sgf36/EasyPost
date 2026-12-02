@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} مبہم ہے: تین ہندسوں سے پہلے کا کاما اعشاریہ یا ہزار دونوں کو ظاہر کر سکتا ہے۔ اعشاریہ کے لیے نقطہ استعمال کریں اور ہزار کا فاصل نہ لگائیں",
   "batch_errors.at_least_one": "{field} کم از کم 1 ہونا چاہیے",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} درست قدر نہیں ہے",
   "batch_errors.must_be_positive": "{field} صفر سے زیادہ ہونا چاہیے",
   "batch_errors.not_a_country_code": "{field} درست ملکی کوڈ نہیں ہے",
   "batch_errors.not_a_number": "{field} ایک عدد ہونا چاہیے",
   "batch_errors.not_a_whole_number": "{field} مکمل عدد ہونا چاہیے",
   "batch_errors.required": "{field} درکار ہے",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. تخلیق کریں، خریدیں اور لیبل بنائیں",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "یہ کوڈ دس منٹ کے لیے کارآمد ہے اور صرف ایک بار استعمال کیا جا سکتا ہے۔",
   "pair_mobile.generate_button": "جوڑنے کا کوڈ تیار کریں",
   "pair_mobile.generating_button": "تیار کیا جا رہا ہے…",
-  "pair_mobile.intro": "فون سے ترسیلات کو ٹریک اور منظم کرنے کے لیے Easy-Post Mobile Companion کو مربوط کریں۔ موبائل ایپس جلد ہی App Store اور Google Play پر دستیاب ہوں گی؛ یہاں تیار کردہ کوڈ ان کے دستیاب ہوتے ہی جوڑا جا سکے گا۔",
+  "pair_mobile.intro": "فون سے شپمنٹ ٹریک اور منظم کرنے کے لیے Easy-Post Mobile Companion کو جوڑیں۔ iPhone کے لیے App Store پر دستیاب ہے، Android ایڈیشن Google Play پر ٹیسٹنگ میں ہے۔ جوڑنے کے لیے نیچے پیئرنگ کوڈ بنائیں۔",
   "pair_mobile.needs_key": "موبائل کمپینین کو جوڑنے کے لیے سیٹنگز میں پروڈکشن EasyPost API کلید شامل کریں۔",
   "pair_mobile.needs_production": "جوڑنے کے لیے پروڈکشن ورژن درکار ہے۔ موبائل کمپینین استعمال کرنے کے لیے پروڈکشن لائسنس فعال کریں۔",
   "pair_mobile.qr_group": "جوڑنے کے لیے اسکین کریں",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "ٹریکنگ نمبر",
   "update_banner.available": "ورژن {version} دستیاب ہے۔",
   "update_banner.dismiss": "برخاست کریں",
-  "update_banner.download": "ڈاؤن لوڈ کریں"
+  "update_banner.download": "ڈاؤن لوڈ کریں",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

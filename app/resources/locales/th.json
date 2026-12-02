@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} กำกวม: เครื่องหมายจุลภาคหน้าตัวเลขสามหลักอาจหมายถึงทศนิยมหรือหลักพัน ใช้จุดสำหรับทศนิยมและไม่ต้องใส่ตัวคั่นหลักพัน",
   "batch_errors.at_least_one": "{field} ต้องไม่น้อยกว่า 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} ไม่ใช่ค่าที่ถูกต้อง",
   "batch_errors.must_be_positive": "{field} ต้องมากกว่าศูนย์",
   "batch_errors.not_a_country_code": "{field} ไม่ใช่รหัสประเทศที่ถูกต้อง",
   "batch_errors.not_a_number": "{field} ต้องเป็นตัวเลข",
   "batch_errors.not_a_whole_number": "{field} ต้องเป็นจำนวนเต็ม",
   "batch_errors.required": "ต้องระบุ {field}",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. สร้าง ซื้อ และพิมพ์ใบปะหน้า",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "รหัสนี้ใช้ได้นานสิบนาทีและใช้ได้เพียงครั้งเดียว",
   "pair_mobile.generate_button": "สร้างรหัสจับคู่",
   "pair_mobile.generating_button": "กำลังสร้าง…",
-  "pair_mobile.intro": "เชื่อมต่อ Easy-Post Mobile Companion เพื่อติดตามและจัดการการจัดส่งจากโทรศัพท์ แอปมือถือกำลังจะเปิดตัวเร็ว ๆ นี้บน App Store และ Google Play รหัสที่สร้างขึ้นที่นี่จะสามารถจับคู่ได้ทันทีที่แอปพร้อมใช้งาน",
+  "pair_mobile.intro": "เชื่อมต่อ Easy-Post Mobile Companion เพื่อติดตามและจัดการการจัดส่งจากโทรศัพท์ มีให้บริการบน App Store สำหรับ iPhone โดยเวอร์ชัน Android อยู่ระหว่างการทดสอบบน Google Play สร้างรหัสจับคู่ด้านล่างเพื่อเชื่อมต่อ",
   "pair_mobile.needs_key": "เพิ่มคีย์ API ของ EasyPost สำหรับใช้งานจริงในการตั้งค่าเพื่อจับคู่แอปคู่หูมือถือ",
   "pair_mobile.needs_production": "การจับคู่ต้องใช้เวอร์ชันใช้งานจริง เปิดใช้งานใบอนุญาตแบบใช้งานจริงเพื่อใช้แอปคู่หูมือถือ",
   "pair_mobile.qr_group": "สแกนเพื่อจับคู่",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "เลขพัสดุ",
   "update_banner.available": "เวอร์ชัน {version} พร้อมใช้งานแล้ว",
   "update_banner.dismiss": "ปิด",
-  "update_banner.download": "ดาวน์โหลด"
+  "update_banner.download": "ดาวน์โหลด",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

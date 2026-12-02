@@ -60,12 +60,14 @@
   "batch_errors.ambiguous_number": "{field} ਅਸਪਸ਼ਟ ਹੈ: ਤਿੰਨ ਅੰਕਾਂ ਤੋਂ ਪਹਿਲਾਂ ਵਾਲਾ ਕੌਮਾ ਦਸ਼ਮਲਵ ਜਾਂ ਹਜ਼ਾਰ ਦੋਵੇਂ ਦਰਸਾ ਸਕਦਾ ਹੈ। ਦਸ਼ਮਲਵ ਲਈ ਬਿੰਦੂ ਵਰਤੋ ਅਤੇ ਹਜ਼ਾਰ ਵੰਡਕ ਨਾ ਵਰਤੋ",
   "batch_errors.at_least_one": "{field} ਘੱਟੋ-ਘੱਟ 1 ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} ਇੱਕ ਵੈਧ ਮੁੱਲ ਨਹੀਂ ਹੈ",
   "batch_errors.must_be_positive": "{field} ਸਿਫ਼ਰ ਤੋਂ ਵੱਡਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ",
   "batch_errors.not_a_country_code": "{field} ਇੱਕ ਵੈਧ ਦੇਸ਼ ਕੋਡ ਨਹੀਂ ਹੈ",
   "batch_errors.not_a_number": "{field} ਇੱਕ ਸੰਖਿਆ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ",
   "batch_errors.not_a_whole_number": "{field} ਪੂਰਨ ਅੰਕ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ",
   "batch_errors.required": "{field} ਲੋੜੀਂਦਾ ਹੈ",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. ਬਣਾਓ, ਖਰੀਦੋ, ਅਤੇ ਲੇਬਲ ਕਰੋ",
@@ -570,7 +572,7 @@
   "pair_mobile.expiry_note": "ਇਹ ਕੋਡ ਦਸ ਮਿੰਟ ਲਈ ਵੈਧ ਹੈ ਅਤੇ ਇੱਕ ਵਾਰ ਵਰਤਿਆ ਜਾ ਸਕਦਾ ਹੈ।",
   "pair_mobile.generate_button": "ਪੇਅਰਿੰਗ ਕੋਡ ਤਿਆਰ ਕਰੋ",
   "pair_mobile.generating_button": "ਤਿਆਰ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…",
-  "pair_mobile.intro": "ਫ਼ੋਨ ਤੋਂ ਸ਼ਿਪਮੈਂਟਾਂ ਨੂੰ ਟਰੈਕ ਅਤੇ ਪ੍ਰਬੰਧਿਤ ਕਰਨ ਲਈ Easy-Post Mobile Companion ਨਾਲ ਜੁੜੋ। ਮੋਬਾਈਲ ਐਪਸ ਜਲਦੀ ਹੀ App Store ਅਤੇ Google Play ਉੱਤੇ ਆ ਰਹੀਆਂ ਹਨ; ਇੱਥੇ ਤਿਆਰ ਕੀਤਾ ਗਿਆ ਕੋਡ ਉਹਨਾਂ ਦੇ ਉਪਲਬਧ ਹੁੰਦੇ ਹੀ ਪੇਅਰ ਹੋ ਜਾਵੇਗਾ।",
+  "pair_mobile.intro": "ਫ਼ੋਨ ਤੋਂ ਸ਼ਿਪਮੈਂਟ ਟ੍ਰੈਕ ਅਤੇ ਪ੍ਰਬੰਧਿਤ ਕਰਨ ਲਈ Easy-Post Mobile Companion ਕਨੈਕਟ ਕਰੋ। iPhone ਲਈ App Store 'ਤੇ ਉਪਲਬਧ, Android ਐਡੀਸ਼ਨ Google Play 'ਤੇ ਟੈਸਟਿੰਗ ਵਿੱਚ ਹੈ। ਕਨੈਕਟ ਕਰਨ ਲਈ ਹੇਠਾਂ ਪੇਅਰਿੰਗ ਕੋਡ ਜਨਰੇਟ ਕਰੋ।",
   "pair_mobile.needs_key": "ਮੋਬਾਈਲ ਕੰਪੈਨੀਅਨ ਨੂੰ ਪੇਅਰ ਕਰਨ ਲਈ Settings ਹੇਠ ਇੱਕ ਪ੍ਰੋਡਕਸ਼ਨ EasyPost API ਕੁੰਜੀ ਸ਼ਾਮਲ ਕਰੋ।",
   "pair_mobile.needs_production": "ਪੇਅਰਿੰਗ ਲਈ ਪ੍ਰੋਡਕਸ਼ਨ ਵਰਜ਼ਨ ਲੋੜੀਂਦਾ ਹੈ। ਮੋਬਾਈਲ ਕੰਪੈਨੀਅਨ ਵਰਤਣ ਲਈ ਇੱਕ ਪ੍ਰੋਡਕਸ਼ਨ ਲਾਇਸੰਸ ਸਰਗਰਮ ਕਰੋ।",
   "pair_mobile.qr_group": "ਪੇਅਰ ਕਰਨ ਲਈ ਸਕੈਨ ਕਰੋ",
@@ -792,5 +794,6 @@
   "tracking.tracking_number_placeholder": "ਟਰੈਕਿੰਗ ਨੰਬਰ",
   "update_banner.available": "ਵਰਜਨ {version} ਉਪਲਬਧ ਹੈ।",
   "update_banner.dismiss": "ਖਾਰਜ ਕਰੋ",
-  "update_banner.download": "ਡਾਊਨਲੋਡ ਕਰੋ"
+  "update_banner.download": "ਡਾਊਨਲੋਡ ਕਰੋ",
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
 }

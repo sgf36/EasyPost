@@ -1,0 +1,42 @@
+name: Retry macOS runner
+
+# GitHub's macOS arm64 pool sometimes assigns no runner within 15 minutes and
+# cancels the job before any step runs. This is a separate workflow because
+# GitHub refuses to re-run a run that is still in progress, so a job inside
+# Build could never retry its own run. workflow_run always uses the copy on the
+# default branch, and nothing from the triggering branch is checked out.
+on:
+  workflow_run:
+    workflows: [Build]
+    types: [completed]
+
+permissions:
+  actions: write
+
+jobs:
+  retry:
+    if: >-
+      github.event.workflow_run.conclusion != 'success' &&
+      github.event.workflow_run.run_attempt < 3
+    runs-on: ubuntu-latest
+    steps:
+      - name: Re-run when no macOS runner was ever assigned
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: repos/${{ github.repository }}/actions/runs/${{ github.event.workflow_run.id }}
+        run: |
+          unassigned=$(gh api "$RUN/jobs" --jq '[.jobs[] | select(
+            .name == "build (macos-latest)" and .conclusion == "cancelled"
+            and (.runner_id // 0) == 0 and (.steps | length) == 0)] | length')
+          if [ "$unassigned" = "0" ]; then
+            echo "Not a runner-capacity cancellation, so no retry"
+            exit 0
+          fi
+          # A run the user cancelled looks the same from its job list, so ask
+          # GitHub why this one stopped before starting it again.
+          job=$(gh api "$RUN/jobs" --jq '[.jobs[] | select(.name == "build (macos-latest)")][0].id')
+          reason=$(gh api "repos/${{ github.repository }}/check-runs/$job/annotations" --jq '[.[].message] | join(" ")')
+          case "$reason" in
+            *"not acquired by Runner"*) gh api -X POST "$RUN/rerun-failed-jobs" ;;
+            *) echo "Cancelled for another reason, so no retry: $reason" ;;
+          esac
