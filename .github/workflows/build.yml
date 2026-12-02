@@ -562,6 +562,39 @@ jobs:
             $TRANSLATIONS_FLAG \
             --no-poll
 
+  # ── Auto-retry: macOS arm64 runner capacity ──────────────────────────
+  # GitHub's shared macOS arm64 pool intermittently fails to assign a
+  # runner within ~15 min, cancelling the job with runner_id 0 before any
+  # step runs (community/discussions/211885). This job detects that
+  # specific failure and re-runs the cancelled jobs, up to 3 attempts.
+  retry-macos:
+    needs: build
+    if: >-
+      always() &&
+      needs.build.result != 'success' &&
+      needs.build.result != 'skipped' &&
+      github.run_attempt < 3
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Rerun if macOS was cancelled by runner capacity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          macos=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/jobs" \
+            --jq '[.jobs[] | select(.name == "build (macos-latest)")][0].conclusion')
+
+          echo "macOS job conclusion: $macos (attempt ${{ github.run_attempt }} of 3)"
+
+          if [ "$macos" = "cancelled" ]; then
+            echo "::notice::Runner capacity issue — retrying macOS build"
+            gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/rerun-failed-jobs" \
+              -X POST
+          else
+            echo "Not a runner-capacity cancellation — no retry"
+          fi
+
   # Store screenshots, rendered by CI rather than captured by hand on a rented
   # Mac. The macOS leg produces genuinely Mac-looking assets — real system
   # fonts, real control metrics, real window chrome — because it runs on a
