@@ -245,6 +245,18 @@ def write_xlsx_template(
         dv.add(f"{letter}2:{letter}1048576")
         ws.add_data_validation(dv)
 
+    def _sanitize_for_named_range(raw: str) -> str:
+        """Apply the same sanitization to *raw* that named ranges use."""
+        return re.sub(r"[^A-Za-z0-9_.]", "_", raw)
+
+    def _indirect_sanitize(cell_expr: str) -> str:
+        """Wrap *cell_expr* in SUBSTITUTE calls that replicate the named-range
+        sanitization inside an Excel formula (no regex in Excel)."""
+        result = cell_expr
+        for ch in ("-", " ", "+", "/", "(", ")", "&", "'", "#", "!"):
+            result = f'SUBSTITUTE({result},"{ch}","_")'
+        return result
+
     def add_dependent_dropdown(
         sheet_name: str,
         column: str,
@@ -267,18 +279,19 @@ def write_xlsx_template(
             dep_ws.cell(row=1, column=col_idx, value=carrier_code)
             for row_idx, label in enumerate(labels, 2):
                 dep_ws.cell(row=row_idx, column=col_idx, value=label)
-            safe_name = prefix + re.sub(r"[^A-Za-z0-9_.]", "_", carrier_code)
+            safe_name = prefix + _sanitize_for_named_range(carrier_code)
             range_ref = (
                 f"'{sheet_name}'!${col_letter}$2:${col_letter}${len(labels) + 1}"
             )
             wb.defined_names.add(DefinedName(safe_name, attr_text=range_ref))
 
         target_col = get_column_letter(CSV_COLUMNS.index(column) + 1)
-        formula = (
-            f'=INDIRECT("{prefix}"'
-            f"&LEFT({carrier_col_letter}2,"
-            f'FIND(" —",{carrier_col_letter}2)-1))'
+        raw_code = (
+            f"LEFT({carrier_col_letter}2,"
+            f'FIND(" —",{carrier_col_letter}2)-1)'
         )
+        sanitized_code = _indirect_sanitize(raw_code)
+        formula = f'=INDIRECT("{prefix}"&{sanitized_code})'
         dv = DataValidation(type="list", formula1=formula, allow_blank=True)
         dv.errorStyle = "warning"
         dv.add(f"{target_col}2:{target_col}1048576")
@@ -362,7 +375,7 @@ def _number_error(column: str, value: str, *, positive: bool = False) -> Optiona
     return None
 
 
-def _validate_row(line_number: int, fields: dict, from_country: Optional[str] = None) -> BatchRow:
+def _validate_row(line_number: int, fields: dict, from_country: Optional[str] = None, carrier: Optional[str] = None) -> BatchRow:
     fields = {k: (str(v) if v is not None else "").strip() for k, v in fields.items()}
     # Country columns are reduced to a bare code up front, so the dropdown's
     # "GB — United Kingdom" and a hand-typed "gb" both become "GB" before
@@ -435,6 +448,12 @@ def _validate_row(line_number: int, fields: dict, from_country: Optional[str] = 
     except Exception:
         pass
 
+    effective_carrier = row_carrier or (carrier or "")
+    if effective_carrier.casefold() == "royalmailv3":
+        ref = fields.get("reference", "")
+        if len(ref) > 30:
+            errors.append(_row_error("reference_too_long", "reference"))
+
     # A predefined package brings its own dimensions, so length/width/height
     # are only required when no package is named. When they are supplied either
     # way, they must still be numeric.
@@ -498,14 +517,15 @@ def parse_import(path: str, from_country: Optional[str] = None) -> list[BatchRow
     return _parse_csv(path, from_country)
 
 
-def revalidate(rows: list[BatchRow], from_country: Optional[str]) -> list[BatchRow]:
-    """Re-run validation against a (possibly changed) sender country.
+def revalidate(rows: list[BatchRow], from_country: Optional[str], carrier: Optional[str] = None) -> list[BatchRow]:
+    """Re-run validation against a (possibly changed) sender country or carrier.
 
     The sender can be switched after a file is loaded, and that alone can turn
     every row international. Re-checking beats leaving a stale "5 valid, 0 with
-    errors" on screen.
+    errors" on screen. The batch-level carrier is passed so carrier-specific
+    checks (e.g. Royal Mail V3 reference length) fire in the preview.
     """
-    return [_validate_row(r.line_number, dict(r.fields), from_country) for r in rows]
+    return [_validate_row(r.line_number, dict(r.fields), from_country, carrier) for r in rows]
 
 
 # Back-compat alias: the import entry point was CSV-only before .xlsx support.

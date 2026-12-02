@@ -66,6 +66,7 @@
   "batch_errors.not_a_whole_number": "{field} musí být celé číslo",
   "batch_errors.required": "{field} je povinné",
   "batch_errors.service_required_with_carrier": "{field} is required when carrier is set",
+  "batch_errors.reference_too_long": "{field} must be 30 characters or fewer for Royal Mail",
   "batch_errors.unknown_carrier": "{field} is not a recognised carrier code",
   "batch_errors.unknown_service": "{field} is not a recognised service for this carrier",
   "batch_shipments.batch_group_title": "4. Vytvořit, zakoupit a vytisknout štítky",

@@ -96,6 +96,7 @@ class BatchView(QWidget):
 
         self._service_picker = ServicePicker(self)
         self._service_picker.changed.connect(self._update_create_enabled)
+        self._service_picker.changed.connect(self._on_service_changed)
 
         self._poll_timer = QTimer(self)
         self._poll_timer.setInterval(POLL_INTERVAL_MS)
@@ -427,10 +428,26 @@ class BatchView(QWidget):
         undeclarable batch reached a live account.
         """
         if self._parsed_rows:
-            self._parsed_rows = revalidate(self._parsed_rows, self._from_country())
+            self._parsed_rows = revalidate(
+                self._parsed_rows, self._from_country(),
+                carrier=self._service_picker.current_carrier() or None,
+            )
             self._render_preview()
         self._customs_group.setVisible(self._has_international_rows())
         self._update_create_enabled()
+
+    def _on_service_changed(self) -> None:
+        """Re-check rows when the carrier selection changes.
+
+        Carrier-specific validations (e.g. Royal Mail V3 reference length)
+        depend on the batch-level carrier and must update in the preview.
+        """
+        if self._parsed_rows:
+            self._parsed_rows = revalidate(
+                self._parsed_rows, self._from_country(),
+                carrier=self._service_picker.current_carrier() or None,
+            )
+            self._render_preview()
 
     def _on_download_template(self) -> None:
         # Excel default: only a workbook can carry the package dropdown. CSV
