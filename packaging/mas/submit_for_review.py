@@ -219,17 +219,35 @@ def find_or_create_version(client: ASCClient, app_id: str, version: str) -> str:
                 pl = v["attributes"]["platform"]
                 st = v["attributes"]["appStoreState"]
                 if pl == PLATFORM and st == "PREPARE_FOR_SUBMISSION" and vs != version:
-                    print(f"  Found {vs} in PREPARE_FOR_SUBMISSION — deleting to unblock {version}...")
+                    print(f"  Found {vs} in PREPARE_FOR_SUBMISSION — repurposing for {version}...")
+                    # Patch the stale version's versionString to our target
+                    # instead of delete+create (ASC often refuses DELETE).
+                    try:
+                        patched = client.patch(f"/appStoreVersions/{v['id']}", {
+                            "data": {
+                                "type": "appStoreVersions",
+                                "id": v["id"],
+                                "attributes": {"versionString": version},
+                            }
+                        })
+                        version_id = patched["data"]["id"]
+                        print(f"  Patched {vs} → {version} ({version_id})")
+                        return version_id
+                    except requests.exceptions.HTTPError as patch_err:
+                        print(f"  PATCH failed: {patch_err}")
+                    # Fallback: try delete + create
+                    print(f"  Trying DELETE {vs} ({v['id']})...")
                     r = client._session.delete(
                         f"{API}/appStoreVersions/{v['id']}", timeout=30,
                     )
-                    r.raise_for_status()
-                    print(f"  Deleted {vs} ({v['id']}), retrying version creation...")
-                    time.sleep(2)
-                    result = client.post("/appStoreVersions", body)
-                    version_id = result["data"]["id"]
-                    print(f"  Created version {version_id}")
-                    return version_id
+                    if r.status_code < 300:
+                        print(f"  Deleted {vs} ({v['id']}), retrying version creation...")
+                        time.sleep(2)
+                        result = client.post("/appStoreVersions", body)
+                        version_id = result["data"]["id"]
+                        print(f"  Created version {version_id}")
+                        return version_id
+                    print(f"  DELETE also failed ({r.status_code}): {r.text[:300]}")
             raise RuntimeError(
                 f"409 Conflict but no version {version} found across "
                 f"{len(all_versions)} versions"
