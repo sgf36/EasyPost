@@ -190,45 +190,38 @@ def test_carrier_qualified_package_reduces_to_bare_code():
     assert params["parcel"]["predefined_package"] == "LETTER"
 
 
-def test_xlsx_template_has_package_dropdown(tmp_path):
+def test_xlsx_template_has_package_dependent_dropdown(tmp_path):
     path = tmp_path / "template.xlsx"
-    choices = ["FlatRateEnvelope", "Parcel", "SmallFlatRateBox"]
-    write_xlsx_template(str(path), choices)
+    pkg_ref = [("USPS", "FlatRateEnvelope"), ("USPS", "SmallFlatRateBox"), ("FedEx", "FedExEnvelope")]
+    write_xlsx_template(str(path), package_ref=pkg_ref)
 
-    # Round-trips through the importer as one valid row.
     rows = parse_import(str(path))
     assert len(rows) == 1
     assert rows[0].is_valid
     assert rows[0].fields["to_city"] == "Boston"
 
-    # A data validation exists on the predefined_package column, sourced from a
-    # hidden Packages sheet holding every choice.
     wb = load_workbook(str(path))
     ws = wb["Recipients"]
-    # Asserted by name, not by being the only dropdown: the destination and
-    # customs-origin columns are backed by country lists too.
-    package_dvs = [
-        dv for dv in ws.data_validations.dataValidation if "Packages" in dv.formula1
+    pkg_dvs = [
+        dv for dv in ws.data_validations.dataValidation if "pkg_" in dv.formula1
     ]
-    assert len(package_dvs) == 1
-    opts = wb["Packages"]
-    assert opts.sheet_state == "hidden"
-    listed = [row[0].value for row in opts.iter_rows(min_row=2)]
-    assert listed == choices
+    assert len(pkg_dvs) == 1
+    assert pkg_dvs[0].errorStyle == "warning"
+    assert "PackagesByCarrier" in wb.sheetnames
+    pkg_ws = wb["PackagesByCarrier"]
+    assert pkg_ws.sheet_state == "hidden"
 
 
-def test_xlsx_template_without_choices_has_no_package_dropdown(tmp_path):
+def test_xlsx_template_without_package_ref_has_no_package_dropdown(tmp_path):
     """No carrier catalogue (offline, empty cache) leaves the package column as
     free text. The country lists are built in and stay regardless."""
     path = tmp_path / "template.xlsx"
-    write_xlsx_template(str(path), [])
+    write_xlsx_template(str(path))
 
     wb = load_workbook(str(path))
     ws = wb["Recipients"]
-    assert not [dv for dv in ws.data_validations.dataValidation if "Packages" in dv.formula1]
-    assert "Packages" not in wb.sheetnames
+    assert "PackagesByCarrier" not in wb.sheetnames
     assert "Countries" in wb.sheetnames
-    # Still a usable template.
     rows = parse_import(str(path))
     assert len(rows) == 1 and rows[0].is_valid
 
@@ -335,21 +328,26 @@ def test_xlsx_template_has_carrier_dropdown(tmp_path):
     assert listed == carriers
 
 
-def test_xlsx_template_has_service_dropdown(tmp_path):
+def test_xlsx_template_has_service_dependent_dropdown(tmp_path):
     path = tmp_path / "template.xlsx"
-    services = ["RoyalMail1stClass — 1st Class", "RoyalMail2ndClass — 2nd Class"]
-    write_xlsx_template(str(path), service_dropdown=services)
+    ref = [
+        ("RoyalMailV3", "RoyalMail1stClass", "1st Class"),
+        ("RoyalMailV3", "RoyalMail2ndClass", "2nd Class"),
+        ("FedEx", "FedExGround", "Ground"),
+    ]
+    write_xlsx_template(str(path), service_ref=ref)
 
     wb = load_workbook(str(path))
-    service_dvs = [
-        dv for dv in wb["Recipients"].data_validations.dataValidation
-        if "Services" in dv.formula1
+    ws = wb["Recipients"]
+    svc_dvs = [
+        dv for dv in ws.data_validations.dataValidation if "svc_" in dv.formula1
     ]
-    assert len(service_dvs) == 1
-    opts = wb["Services"]
-    assert opts.sheet_state == "hidden"
-    listed = [row[0].value for row in opts.iter_rows(min_row=2)]
-    assert listed == services
+    assert len(svc_dvs) == 1
+    assert svc_dvs[0].errorStyle == "warning"
+    assert "ServicesByCarrier" in wb.sheetnames
+    svc_ws = wb["ServicesByCarrier"]
+    assert svc_ws.sheet_state == "hidden"
+    assert "Service Reference" in wb.sheetnames
 
 
 def test_xlsx_template_has_service_reference_sheet(tmp_path):

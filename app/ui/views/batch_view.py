@@ -44,7 +44,6 @@ from app.services.batches import (
     buy_batch,
     carrier_choices,
     create_batch,
-    service_choices,
     generate_batch_label,
     parse_import,
     purchase_in_progress,
@@ -54,13 +53,13 @@ from app.services.batches import (
     revalidate,
     save_batch_locally,
     record_batch_shipments,
+    package_reference_rows,
     service_reference_rows,
     write_csv_template,
     write_xlsx_template,
 )
 from app.services.label_sheets import build_combined_labels
 from app.services.manifests import create_scan_forms_split, save_scan_form_locally
-from app.services.packages import predefined_package_choices
 from app.ui.open_file import open_label
 from app.ui.widgets.async_worker import run_async
 from app.ui.widgets.print_sheet_dialog import PrintSheetDialog
@@ -453,23 +452,12 @@ class BatchView(QWidget):
             )
             return
 
-        # Fetch the carrier package list off the UI thread, then write the
-        # workbook — the fetch may hit the network (falls back to cache).
-        #
-        # Narrowed to the carrier chosen in the picker above. The template used
-        # to offer every carrier's boxes regardless, so choosing Royal Mail and
-        # then downloading the sheet handed the recipient a dropdown of FedEx
-        # envelopes and USPS flat-rate boxes — none of which the batch could
-        # have been bought with. Read here, on the UI thread, because the worker
-        # must not touch a widget.
-        carrier = self._service_picker.current_carrier()
         self._pending_task = run_async(
             lambda: (
                 write_xlsx_template(
                     path,
-                    predefined_package_choices(carrier),
                     carrier_dropdown=carrier_choices(),
-                    service_dropdown=service_choices(),
+                    package_ref=package_reference_rows(),
                     service_ref=service_reference_rows(),
                 ),
                 path,

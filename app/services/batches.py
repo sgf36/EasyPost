@@ -141,23 +141,6 @@ def carrier_choices() -> list[str]:
     ]
 
 
-def service_choices() -> list[str]:
-    """Service dropdown labels for the xlsx template.
-
-    Returns "code — Human Readable" pairs grouped by carrier, stripped back to
-    the bare code at import by :func:`carrier_code_from_choice` (same contract).
-    """
-    seen: set[str] = set()
-    choices: list[str] = []
-    for code in all_carrier_codes():
-        for svc in service_levels_for_carrier(code):
-            label = f"{svc.name} — {svc.human_readable}" if svc.human_readable else svc.name
-            if label not in seen:
-                seen.add(label)
-                choices.append(label)
-    return choices
-
-
 def service_reference_rows() -> list[tuple[str, str, str]]:
     """(carrier_code, service_code, human_readable) for the xlsx reference sheet.
 
@@ -169,6 +152,24 @@ def service_reference_rows() -> list[tuple[str, str, str]]:
         for svc in service_levels_for_carrier(code):
             rows.append((code, svc.name, svc.human_readable or ""))
     return rows
+
+
+def package_reference_rows() -> list[tuple[str, str]]:
+    """(carrier_code, package_code) for every predefined package, grouped by
+    carrier.  Used by :func:`write_xlsx_template` to build a dependent
+    package dropdown keyed on the carrier column."""
+    from app.services.packages import list_predefined_packages
+
+    seen: set[tuple[str, str]] = set()
+    rows: list[tuple[str, str]] = []
+    for p in list_predefined_packages():
+        if not p.carrier or not p.name:
+            continue
+        key = (p.carrier, p.name)
+        if key not in seen:
+            seen.add(key)
+            rows.append(key)
+    return sorted(rows, key=lambda r: (r[0].casefold(), r[1].casefold()))
 
 
 _SAMPLE_ROW = {
@@ -195,21 +196,27 @@ def write_csv_template(path: str) -> None:
 
 def write_xlsx_template(
     path: str,
-    package_choices: Optional[list[str]] = None,
     carrier_dropdown: Optional[list[str]] = None,
-    service_dropdown: Optional[list[str]] = None,
+    package_ref: Optional[list[tuple[str, str]]] = None,
     service_ref: Optional[list[tuple[str, str, str]]] = None,
 ) -> None:
     """Write the batch template as an Excel workbook with dropdowns.
 
-    ``package_choices`` populates a data-validation list on the
-    ``predefined_package`` column. ``carrier_dropdown`` and
-    ``service_dropdown`` do the same for the ``carrier`` and ``service``
-    columns. ``service_ref`` writes a visible reference sheet mapping
-    carrier → service code → human-readable name for cross-reference.
+    ``carrier_dropdown`` populates a flat data-validation list on the
+    ``carrier`` column. ``package_ref`` and ``service_ref`` each build a
+    **dependent** dropdown (predefined_package and service, respectively)
+    that filters to the options offered by the carrier chosen in the same
+    row. The mechanism is INDIRECT + per-carrier named ranges: each carrier's
+    options live in a column on a hidden sheet, and an INDIRECT formula
+    resolves the carrier cell's value to the right named range at selection
+    time. ``errorStyle="warning"`` lets users type a value when no carrier
+    is selected yet.
     """
+    import re
+
     from openpyxl import Workbook
     from openpyxl.utils import get_column_letter
+    from openpyxl.workbook.defined_name import DefinedName
     from openpyxl.worksheet.datavalidation import DataValidation
 
     wb = Workbook()
@@ -219,11 +226,10 @@ def write_xlsx_template(
     ws.append([_SAMPLE_ROW[col] for col in CSV_COLUMNS])
     ws.freeze_panes = "A2"
 
+    carrier_col_letter = get_column_letter(CSV_COLUMNS.index("carrier") + 1)
+
     def add_dropdown(sheet_name: str, column: str, choices: list[str]) -> None:
-        """Back a column with a real dropdown, listing the choices on a hidden
-        sheet and referencing them by range. An inline list formula is capped
-        near 255 characters, which both the carrier set and 197 countries blow
-        straight past."""
+        """Back a column with a flat dropdown via a hidden sheet."""
         choices = [c for c in choices if c]
         if not choices:
             return
@@ -236,21 +242,69 @@ def write_xlsx_template(
         letter = get_column_letter(CSV_COLUMNS.index(column) + 1)
         ref = f"{sheet_name}!$A$2:$A${len(choices) + 1}"
         dv = DataValidation(type="list", formula1=f"={ref}", allow_blank=True)
-        # Apply to the data rows below the header, not the header itself.
         dv.add(f"{letter}2:{letter}1048576")
         ws.add_data_validation(dv)
 
-    add_dropdown("Packages", "predefined_package", package_choices or [])
-    # Country codes get the same treatment as packages, and for a better
-    # reason: "UK" is not a country code, and typing it produced a row that
-    # validated, then failed at the carrier — and looked international when it
-    # was not. A list nobody can mistype removes the whole class.
+    def add_dependent_dropdown(
+        sheet_name: str,
+        column: str,
+        prefix: str,
+        groups: dict[str, list[str]],
+    ) -> None:
+        """Back a column with a carrier-dependent dropdown using INDIRECT.
+
+        One column per carrier on a hidden sheet, a named range per carrier,
+        and an INDIRECT formula that resolves the carrier cell to the matching
+        named range."""
+        if not groups:
+            return
+        dep_ws = wb.create_sheet(sheet_name)
+        dep_ws.sheet_state = "hidden"
+        for col_idx, (carrier_code, labels) in enumerate(
+            sorted(groups.items(), key=lambda kv: kv[0].casefold()), 1
+        ):
+            col_letter = get_column_letter(col_idx)
+            dep_ws.cell(row=1, column=col_idx, value=carrier_code)
+            for row_idx, label in enumerate(labels, 2):
+                dep_ws.cell(row=row_idx, column=col_idx, value=label)
+            safe_name = prefix + re.sub(r"[^A-Za-z0-9_.]", "_", carrier_code)
+            range_ref = (
+                f"'{sheet_name}'!${col_letter}$2:${col_letter}${len(labels) + 1}"
+            )
+            wb.defined_names.add(DefinedName(safe_name, attr_text=range_ref))
+
+        target_col = get_column_letter(CSV_COLUMNS.index(column) + 1)
+        formula = (
+            f'=INDIRECT("{prefix}"'
+            f"&LEFT({carrier_col_letter}2,"
+            f'FIND(" —",{carrier_col_letter}2)-1))'
+        )
+        dv = DataValidation(type="list", formula1=formula, allow_blank=True)
+        dv.errorStyle = "warning"
+        dv.add(f"{target_col}2:{target_col}1048576")
+        ws.add_data_validation(dv)
+
     add_dropdown("Countries", "to_country", COUNTRY_CHOICES)
     add_dropdown("OriginCountries", "customs_origin_country", COUNTRY_CHOICES)
     add_dropdown("Carriers", "carrier", carrier_dropdown or [])
-    add_dropdown("Services", "service", service_dropdown or [])
+
+    if package_ref:
+        pkg_groups: dict[str, list[str]] = {}
+        for carrier_code, pkg_code in package_ref:
+            pkg_groups.setdefault(carrier_code, []).append(pkg_code)
+        add_dependent_dropdown(
+            "PackagesByCarrier", "predefined_package", "pkg_", pkg_groups,
+        )
 
     if service_ref:
+        svc_groups: dict[str, list[str]] = {}
+        for carrier_code, svc_code, readable in service_ref:
+            label = f"{svc_code} — {readable}" if readable else svc_code
+            svc_groups.setdefault(carrier_code, []).append(label)
+        add_dependent_dropdown(
+            "ServicesByCarrier", "service", "svc_", svc_groups,
+        )
+
         ref_ws = wb.create_sheet("Service Reference")
         ref_ws.append(["carrier", "service", "description"])
         for carrier_code, svc_code, readable in service_ref:
