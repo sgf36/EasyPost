@@ -302,7 +302,7 @@ def set_whats_new(client: ASCClient, version_id: str, whats_new: str,
           + (f", {skipped} failed" if skipped else ""))
 
 
-def submit_for_review(client: ASCClient, version_id: str) -> None:
+def submit_for_review(client: ASCClient, version_id: str, app_id: str = "") -> None:
     """Create the submission — this sends the version to Apple's review queue."""
     body = {
         "data": {
@@ -317,11 +317,60 @@ def submit_for_review(client: ASCClient, version_id: str) -> None:
     try:
         client.post("/appStoreVersionSubmissions", body)
         print("  Submitted for App Review.")
+        return
     except requests.HTTPError as e:
         if e.response is not None and e.response.status_code == 409:
             print("  Already submitted (409 Conflict) — nothing to do.")
+            return
+        if e.response is not None and e.response.status_code in (403, 405):
+            try:
+                print(f"  {e.response.status_code} response: {e.response.json()}")
+            except Exception:
+                print(f"  {e.response.status_code} response: {e.response.text[:500]}")
+            print("  Legacy endpoint failed, trying reviewSubmissions API...")
         else:
             raise
+    # Newer App Store Connect review submission API
+    if not app_id:
+        ver_data = client.get(f"/appStoreVersions/{version_id}",
+                              **{"include": "app"})
+        app_id = ver_data["included"][0]["id"]
+    print(f"  Creating reviewSubmission for app {app_id}...")
+    sub = client.post("/reviewSubmissions", {
+        "data": {
+            "type": "reviewSubmissions",
+            "attributes": {"platform": PLATFORM},
+            "relationships": {
+                "app": {"data": {"type": "apps", "id": app_id}},
+            },
+        }
+    })
+    sub_id = sub["data"]["id"]
+    print(f"  Review submission created: {sub_id}")
+    # Add the version as an item
+    client.post("/reviewSubmissionItems", {
+        "data": {
+            "type": "reviewSubmissionItems",
+            "relationships": {
+                "reviewSubmission": {
+                    "data": {"type": "reviewSubmissions", "id": sub_id},
+                },
+                "appStoreVersion": {
+                    "data": {"type": "appStoreVersions", "id": version_id},
+                },
+            },
+        }
+    })
+    print(f"  Added version {version_id} to submission")
+    # Confirm
+    client.patch(f"/reviewSubmissions/{sub_id}", {
+        "data": {
+            "type": "reviewSubmissions",
+            "id": sub_id,
+            "attributes": {"submitted": True},
+        }
+    })
+    print("  Submitted for App Review (via reviewSubmissions API).")
 
 
 def main() -> int:
@@ -355,7 +404,7 @@ def main() -> int:
     version_id = find_or_create_version(client, app_id, args.version)
     set_build(client, version_id, build_id)
     set_whats_new(client, version_id, args.whats_new, translations)
-    submit_for_review(client, version_id)
+    submit_for_review(client, version_id, app_id)
 
     print("\nMac App Store submission complete.")
     return 0
