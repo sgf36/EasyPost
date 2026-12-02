@@ -70,6 +70,19 @@ class ASCClient:
         r.raise_for_status()
         return r.json()
 
+    def get_all(self, path: str, **params) -> list[dict]:
+        """GET with automatic pagination — returns all items across pages."""
+        url = f"{API}{path}"
+        items: list[dict] = []
+        while url:
+            r = self._session.get(url, params=params, timeout=30)
+            r.raise_for_status()
+            body = r.json()
+            items.extend(body.get("data", []))
+            url = body.get("links", {}).get("next")
+            params = {}  # params are baked into the next URL
+        return items
+
     def post(self, path: str, body: dict) -> dict:
         r = self._session.post(f"{API}{path}", json=body, timeout=30)
         r.raise_for_status()
@@ -165,6 +178,11 @@ def find_or_create_version(client: ASCClient, app_id: str, version: str) -> str:
         result = client.post("/appStoreVersions", body)
     except requests.exceptions.HTTPError as e:
         if e.response is not None and e.response.status_code == 409:
+            try:
+                err_body = e.response.json()
+                print(f"  409 response: {json.dumps(err_body, indent=2)}")
+            except Exception:
+                print(f"  409 response text: {e.response.text[:500]}")
             print(f"  Version {version} already exists (409 Conflict), reusing...")
             for attempt in range(3):
                 if attempt:
@@ -180,10 +198,11 @@ def find_or_create_version(client: ASCClient, app_id: str, version: str) -> str:
                 for v in data["data"]:
                     print(f"  Found existing version in state {v['attributes']['appStoreState']} ({v['id']})")
                     return v["id"]
-            # Filtered query failed — try unfiltered as a last resort
-            print("  Filtered query returned nothing, scanning all versions...")
-            data = client.get(f"/apps/{app_id}/appStoreVersions")
-            for v in data["data"]:
+            # Filtered query failed — try paginated unfiltered scan
+            print("  Filtered query returned nothing, scanning all versions (paginated)...")
+            all_versions = client.get_all(f"/apps/{app_id}/appStoreVersions")
+            print(f"  Total versions found: {len(all_versions)}")
+            for v in all_versions:
                 vs = v["attributes"]["versionString"]
                 pl = v["attributes"]["platform"]
                 st = v["attributes"]["appStoreState"]
@@ -191,7 +210,30 @@ def find_or_create_version(client: ASCClient, app_id: str, version: str) -> str:
                 if vs == version and pl == PLATFORM:
                     print(f"  Matched via unfiltered scan")
                     return v["id"]
-            raise RuntimeError(f"409 Conflict but no version {version} found") from e
+            # Version exists (409) but isn't returned — it may be stuck
+            # in REPLACED or another terminal state. Delete and recreate.
+            print(f"  Version {version} not found in any state.")
+            print(f"  Checking for a stale PREPARE_FOR_SUBMISSION version blocking creation...")
+            for v in all_versions:
+                vs = v["attributes"]["versionString"]
+                pl = v["attributes"]["platform"]
+                st = v["attributes"]["appStoreState"]
+                if pl == PLATFORM and st == "PREPARE_FOR_SUBMISSION" and vs != version:
+                    print(f"  Found {vs} in PREPARE_FOR_SUBMISSION — deleting to unblock {version}...")
+                    r = client._session.delete(
+                        f"{API}/appStoreVersions/{v['id']}", timeout=30,
+                    )
+                    r.raise_for_status()
+                    print(f"  Deleted {vs} ({v['id']}), retrying version creation...")
+                    time.sleep(2)
+                    result = client.post("/appStoreVersions", body)
+                    version_id = result["data"]["id"]
+                    print(f"  Created version {version_id}")
+                    return version_id
+            raise RuntimeError(
+                f"409 Conflict but no version {version} found across "
+                f"{len(all_versions)} versions"
+            ) from e
         raise
     version_id = result["data"]["id"]
     print(f"  Created version {version_id}")
