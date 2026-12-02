@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} je nejednoznačné: čárka před třemi číslicemi může označovat desetinná místa nebo tisíce. Pro desetinná místa použijte tečku a žádný oddělovač tisíců",
   "batch_errors.at_least_one": "{field} musí být alespoň 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} není platná hodnota",
   "batch_errors.must_be_positive": "{field} musí být větší než nula",
   "batch_errors.not_a_country_code": "{field} není platný kód země",
   "batch_errors.not_a_number": "{field} musí být číslo",

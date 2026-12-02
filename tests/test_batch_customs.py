@@ -240,12 +240,13 @@ def test_the_xlsx_template_offers_country_dropdowns(tmp_path):
     from app.services.batches import write_xlsx_template
 
     path = tmp_path / "t.xlsx"
-    write_xlsx_template(str(path), package_choices=["Royal Mail — Letter"])
+    write_xlsx_template(str(path), package_ref=[("RoyalMailV3", "Letter")])
     wb = load_workbook(str(path))
     assert {"Countries", "OriginCountries"} <= set(wb.sheetnames)
     assert wb["Countries"].max_row - 1 == 197
     ranges = {str(dv.sqref) for dv in wb["Recipients"].data_validations.dataValidation}
-    assert len(ranges) == 3, ranges       # packages, destination, origin
+    # packages, destination, origin, contents type, non-delivery
+    assert len(ranges) == 5, ranges
 
 
 def test_the_reported_case(tmp_path):
@@ -323,3 +324,78 @@ def test_dimensions_must_be_positive(column):
     dimensions = {"length": "10", "width": "6", "height": "4", column: "-1"}
     row = _validate_row(2, _row(predefined_package="", **dimensions), from_country="US")
     assert column in _flagged(row)
+
+
+def test_a_row_can_supply_the_whole_declaration():
+    row = _validate_row(2, _customs_row(
+        customs_contents_type="Returned goods", customs_non_delivery_option="abandon",
+        customs_signer="Row Signer"), from_country="GB")
+    assert row.is_valid, row.errors
+    info = _row_to_shipment_params(row, "adr_1", from_country="GB")["customs_info"]
+    assert info["contents_type"] == "returned_goods"
+    assert info["non_delivery_option"] == "abandon"
+    assert info["customs_signer"] == "Row Signer"
+
+
+def test_blank_declaration_columns_fall_back_to_the_batch():
+    row = _validate_row(2, _customs_row(customs_contents_type="gift"), from_country="GB")
+    info = _row_to_shipment_params(
+        row, "adr_1", from_country="GB", declaration=DECLARATION)["customs_info"]
+    assert info["contents_type"] == "gift"
+    assert info["customs_signer"] == "S Fields"
+
+
+def test_no_signer_anywhere_is_refused():
+    row = _validate_row(2, _customs_row(), from_country="GB")
+    with pytest.raises(ValueError, match="missing_signer_or_certify"):
+        _row_to_shipment_params(
+            row, "adr_1", from_country="GB", declaration={"customs_signer": ""})
+
+
+@pytest.mark.parametrize("column", ["customs_contents_type", "customs_non_delivery_option"])
+def test_an_unknown_declaration_choice_is_flagged(column):
+    row = _validate_row(2, _customs_row(**{column: "nonsense"}), from_country="GB")
+    assert column in _flagged(row)
+
+
+@pytest.fixture
+def batch_page():
+    from PySide6.QtWidgets import QApplication
+
+    from app.core.db import init_db
+    from app.ui.views.batch_view import BatchView
+
+    app = QApplication.instance() or QApplication([])
+    init_db()
+    view = BatchView()
+    view._from_country = lambda: "GB"
+    yield view
+    view.deleteLater()
+    app.processEvents()
+
+
+def test_the_page_asks_only_for_what_rows_leave_out_but_always_certifies(batch_page):
+    view = batch_page
+    view._parsed_rows = [_validate_row(2, _customs_row(
+        customs_contents_type="gift", customs_non_delivery_option="return",
+        customs_signer="Row Signer"), from_country="GB")]
+    view._update_customs_group()
+    form = view._customs_form
+    assert not view._customs_group.isHidden()
+    assert not form.isRowVisible(view._contents_type_combo)
+    assert not form.isRowVisible(view._non_delivery_combo)
+    assert not form.isRowVisible(view._customs_signer_input)
+    assert form.isRowVisible(view._customs_certify_checkbox)
+
+    view._valid_row_count = 1
+    view._all_rows_have_carrier_service = lambda: True
+    view._update_create_enabled()
+    assert not view._create_batch_btn.isEnabled()
+    view._customs_certify_checkbox.setChecked(True)
+    assert view._create_batch_btn.isEnabled()
+
+    view._parsed_rows.append(_validate_row(3, _customs_row(), from_country="GB"))
+    view._update_customs_group()
+    view._update_create_enabled()
+    assert form.isRowVisible(view._customs_signer_input)
+    assert not view._create_batch_btn.isEnabled()

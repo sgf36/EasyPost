@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} không rõ nghĩa: dấu phẩy trước ba chữ số có thể chỉ phần thập phân hoặc hàng nghìn. Hãy dùng dấu chấm cho phần thập phân và không dùng dấu phân cách hàng nghìn",
   "batch_errors.at_least_one": "{field} phải ít nhất là 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} không phải là giá trị hợp lệ",
   "batch_errors.must_be_positive": "{field} phải lớn hơn 0",
   "batch_errors.not_a_country_code": "{field} không phải là mã quốc gia hợp lệ",
   "batch_errors.not_a_number": "{field} phải là một số",

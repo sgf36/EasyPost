@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} はあいまいです。3 桁の数字の前のカンマは小数点と桁区切りのどちらにも解釈できます。小数点にはピリオドを使い、桁区切りは付けないでください",
   "batch_errors.at_least_one": "{field} は 1 以上で入力してください",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} は有効な値ではありません",
   "batch_errors.must_be_positive": "{field} は 0 より大きい値で入力してください",
   "batch_errors.not_a_country_code": "{field} は有効な国コードではありません",
   "batch_errors.not_a_number": "{field} は数値で入力してください",

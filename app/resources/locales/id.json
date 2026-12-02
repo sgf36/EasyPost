@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} ambigu: koma sebelum tiga digit dapat menandai desimal atau ribuan. Gunakan titik untuk desimal dan jangan gunakan pemisah ribuan",
   "batch_errors.at_least_one": "{field} minimal 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} bukan nilai yang valid",
   "batch_errors.must_be_positive": "{field} harus lebih besar dari nol",
   "batch_errors.not_a_country_code": "{field} bukan kode negara yang valid",
   "batch_errors.not_a_number": "{field} harus berupa angka",

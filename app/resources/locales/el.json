@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "Το {field} είναι αμφίσημο: ένα κόμμα πριν από τρία ψηφία μπορεί να δηλώνει δεκαδικά ή χιλιάδες. Χρησιμοποιήστε τελεία για τα δεκαδικά και κανένα διαχωριστικό χιλιάδων",
   "batch_errors.at_least_one": "Το {field} πρέπει να είναι τουλάχιστον 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "Το {field} δεν είναι έγκυρη τιμή",
   "batch_errors.must_be_positive": "Το {field} πρέπει να είναι μεγαλύτερο από το μηδέν",
   "batch_errors.not_a_country_code": "Το {field} δεν είναι έγκυρος κωδικός χώρας",
   "batch_errors.not_a_number": "Το {field} πρέπει να είναι αριθμός",

@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} ina utata: koma kabla ya tarakimu tatu inaweza kuonyesha desimali au maelfu. Tumia nukta kwa desimali na usitumie kitenganishi cha maelfu",
   "batch_errors.at_least_one": "{field} lazima iwe angalau 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} si thamani halali",
   "batch_errors.must_be_positive": "{field} lazima iwe kubwa kuliko sifuri",
   "batch_errors.not_a_country_code": "{field} si msimbo halali wa nchi",
   "batch_errors.not_a_number": "{field} lazima iwe namba",

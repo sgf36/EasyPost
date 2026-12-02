@@ -78,7 +78,25 @@ CSV_COLUMNS = [
     # Royal Mail domestic rows with DHL eCS international ones.
     "carrier",
     "service",
+    # Per-row declaration overrides. When blank, the Batch page's answer
+    # applies. Certification is never read from a file: someone has to tick it.
+    "customs_contents_type",
+    "customs_non_delivery_option",
+    "customs_signer",
 ]
+
+CUSTOMS_CHOICES = {
+    "customs_contents_type": (
+        "merchandise", "documents", "gift", "sample", "returned_goods",
+    ),
+    "customs_non_delivery_option": ("return", "abandon"),
+}
+# Spreadsheet column -> build_customs_info argument.
+DECLARATION_COLUMNS = {
+    "customs_contents_type": "contents_type",
+    "customs_non_delivery_option": "non_delivery_option",
+    "customs_signer": "customs_signer",
+}
 
 # Needed on any row whose destination country differs from the sender's. Sending
 # an international shipment without them creates the batch and then fails every
@@ -184,6 +202,8 @@ _SAMPLE_ROW = {
     "customs_value": "12.50", "customs_hs_tariff": "610910",
     "customs_origin_country": "GB",
     "carrier": "", "service": "",
+    "customs_contents_type": "merchandise",
+    "customs_non_delivery_option": "return", "customs_signer": "",
 }
 
 
@@ -299,6 +319,10 @@ def write_xlsx_template(
 
     add_dropdown("Countries", "to_country", COUNTRY_CHOICES)
     add_dropdown("OriginCountries", "customs_origin_country", COUNTRY_CHOICES)
+    add_dropdown("ContentsTypes", "customs_contents_type",
+                 list(CUSTOMS_CHOICES["customs_contents_type"]))
+    add_dropdown("NonDelivery", "customs_non_delivery_option",
+                 list(CUSTOMS_CHOICES["customs_non_delivery_option"]))
     add_dropdown("Carriers", "carrier", carrier_dropdown or [])
 
     if package_ref:
@@ -426,6 +450,13 @@ def _validate_row(line_number: int, fields: dict, from_country: Optional[str] = 
             if error:
                 errors.append(error)
 
+        for column, choices in CUSTOMS_CHOICES.items():
+            choice = fields.get(column, "")
+            if choice:
+                fields[column] = choice.casefold().replace(" ", "_")
+                if fields[column] not in choices:
+                    errors.append(_row_error("invalid_choice", column))
+
     # Per-row carrier and service: reduce dropdown labels to bare codes (like
     # countries), then validate that both or neither are present and that the
     # values name something the catalogue recognises.
@@ -537,13 +568,19 @@ def _row_customs_info(f: dict, from_country: Optional[str], declaration: Optiona
 
     One customs item, built from the row's own columns; the parcel weight is
     reused as the item weight (see CSV_COLUMNS). The declaration-level fields —
-    contents type, signer, non-delivery option — are the same for every row in
-    the batch and come from the Batch page, not the spreadsheet.
+    contents type, signer, non-delivery option — come from the row where it
+    fills them in, and otherwise from the Batch page.
     """
     if not is_international(from_country, f.get("to_country")):
         return None
 
-    declaration = declaration or {}
+    declaration = dict(declaration or {})
+    for column, argument in DECLARATION_COLUMNS.items():
+        if f.get(column):
+            declaration[argument] = f[column]
+    # build_customs_info takes this as a required argument and reports a blank
+    # one itself; without the key the caller would see a TypeError instead.
+    declaration.setdefault("customs_signer", "")
     quantity = f.get("customs_quantity") or "1"
     item = customs_item(
         description=f.get("customs_description", ""),

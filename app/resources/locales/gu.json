@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} અસ્પષ્ટ છે: ત્રણ અંક પહેલાંનો અલ્પવિરામ દશાંશ અથવા હજાર બંને દર્શાવી શકે છે. દશાંશ માટે બિંદુ વાપરો અને હજાર વિભાજક ન વાપરો",
   "batch_errors.at_least_one": "{field} ઓછામાં ઓછું 1 હોવું જોઈએ",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} માન્ય મૂલ્ય નથી",
   "batch_errors.must_be_positive": "{field} શૂન્ય કરતાં મોટું હોવું જોઈએ",
   "batch_errors.not_a_country_code": "{field} માન્ય દેશ કોડ નથી",
   "batch_errors.not_a_number": "{field} સંખ્યા હોવી જોઈએ",

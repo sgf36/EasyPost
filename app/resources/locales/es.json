@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} es ambiguo: una coma seguida de tres dígitos puede indicar decimales o miles. Usa un punto para los decimales y ningún separador de miles",
   "batch_errors.at_least_one": "{field} debe ser al menos 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} no es un valor válido",
   "batch_errors.must_be_positive": "{field} debe ser mayor que cero",
   "batch_errors.not_a_country_code": "{field} no es un código de país válido",
   "batch_errors.not_a_number": "{field} debe ser un número",

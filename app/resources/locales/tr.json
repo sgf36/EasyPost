@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} belirsiz: üç rakamdan önceki virgül ondalıkları ya da binlikleri gösterebilir. Ondalıklar için nokta kullanın, binlik ayırıcı kullanmayın",
   "batch_errors.at_least_one": "{field} en az 1 olmalıdır",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} geçerli bir değer değil",
   "batch_errors.must_be_positive": "{field} sıfırdan büyük olmalıdır",
   "batch_errors.not_a_country_code": "{field} geçerli bir ülke kodu değil",
   "batch_errors.not_a_number": "{field} sayı olmalıdır",

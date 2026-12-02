@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} is dubbelzinnig: een komma vóór drie cijfers kan decimalen of duizendtallen aangeven. Gebruik een punt voor decimalen en geen scheidingsteken voor duizendtallen",
   "batch_errors.at_least_one": "{field} moet minimaal 1 zijn",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} is geen geldige waarde",
   "batch_errors.must_be_positive": "{field} moet groter zijn dan nul",
   "batch_errors.not_a_country_code": "{field} is geen geldige landcode",
   "batch_errors.not_a_number": "{field} moet een getal zijn",

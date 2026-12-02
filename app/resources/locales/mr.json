@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} संदिग्ध आहे: तीन अंकांपूर्वीचा स्वल्पविराम दशांश किंवा हजार दोन्ही दर्शवू शकतो. दशांशासाठी पूर्णविराम वापरा आणि हजार विभाजक वापरू नका",
   "batch_errors.at_least_one": "{field} किमान 1 असावे",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} वैध मूल्य नाही",
   "batch_errors.must_be_positive": "{field} शून्यापेक्षा मोठे असावे",
   "batch_errors.not_a_country_code": "{field} वैध देश कोड नाही",
   "batch_errors.not_a_number": "{field} संख्या असावी",

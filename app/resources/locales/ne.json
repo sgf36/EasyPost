@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} अस्पष्ट छ: तीन अङ्कअघिको अल्पविरामले दशमलव वा हजार दुवै जनाउन सक्छ। दशमलवका लागि थोप्लो प्रयोग गर्नुहोस् र हजार विभाजक नराख्नुहोस्",
   "batch_errors.at_least_one": "{field} कम्तीमा 1 हुनुपर्छ",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} मान्य मान होइन",
   "batch_errors.must_be_positive": "{field} शून्यभन्दा ठूलो हुनुपर्छ",
   "batch_errors.not_a_country_code": "{field} मान्य देश कोड होइन",
   "batch_errors.not_a_number": "{field} संख्या हुनुपर्छ",

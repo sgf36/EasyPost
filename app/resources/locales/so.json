@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} waa mad-madow: hakad ka horreeya saddex god wuxuu tilmaami karaa jajab tobanle ama kumanyaal. Jajabka tobanlaha u isticmaal dhibic, hana isticmaalin kala-sooca kumanyaalka",
   "batch_errors.at_least_one": "{field} waa inuu ugu yaraan 1 noqdaa",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} maaha qiime sax ah",
   "batch_errors.must_be_positive": "{field} waa inuu ka weynaadaa eber",
   "batch_errors.not_a_country_code": "{field} maaha koodhka dalka oo sax ah",
   "batch_errors.not_a_number": "{field} waa inuu noqdaa tiro",

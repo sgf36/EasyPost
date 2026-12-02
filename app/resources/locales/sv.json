@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} är tvetydigt: ett kommatecken före tre siffror kan markera decimaler eller tusental. Använd punkt för decimaler och ingen tusentalsavgränsare",
   "batch_errors.at_least_one": "{field} måste vara minst 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} är inte ett giltigt värde",
   "batch_errors.must_be_positive": "{field} måste vara större än noll",
   "batch_errors.not_a_country_code": "{field} är inte en giltig landskod",
   "batch_errors.not_a_number": "{field} måste vara ett tal",

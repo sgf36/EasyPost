@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} est ambigu : une virgule suivie de trois chiffres peut indiquer des décimales ou des milliers. Utilisez un point pour les décimales et aucun séparateur de milliers",
   "batch_errors.at_least_one": "{field} doit être au minimum 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} n'est pas une valeur valide",
   "batch_errors.must_be_positive": "{field} doit être supérieur à zéro",
   "batch_errors.not_a_country_code": "{field} n'est pas un code pays valide",
   "batch_errors.not_a_number": "{field} doit être un nombre",

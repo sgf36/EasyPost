@@ -73,16 +73,31 @@ def create_scan_forms_split(shipment_ids: list[str]) -> list:
     """Create separate ScanForms for domestic and international shipments.
 
     Returns a list of ScanForm objects (one or two, depending on the mix).
+
+    Each form is saved as soon as it exists. A ScanForm cannot be undone, so if
+    the second request fails the first must already be on record: otherwise its
+    shipments still look unmanifested and every retry is refused by the carrier.
     """
     domestic, international = _split_domestic_international(shipment_ids)
     scan_forms = []
     if domestic:
         logger.info("Creating domestic ScanForm for %d shipments", len(domestic))
-        scan_forms.append(create_scan_form(domestic))
+        scan_forms.append(_create_and_save(domestic))
     if international:
         logger.info("Creating international ScanForm for %d shipments", len(international))
-        scan_forms.append(create_scan_form(international))
+        scan_forms.append(_create_and_save(international))
     return scan_forms
+
+
+def _create_and_save(shipment_ids: list[str]):
+    scan_form = create_scan_form(shipment_ids)
+    try:
+        save_scan_form_locally(scan_form, shipment_ids)
+    except Exception:
+        # The form exists at the carrier whatever happened here. Reporting the
+        # request as failed would invite a second one; sync can recover this.
+        logger.exception("Could not save ScanForm %s locally", scan_form.id)
+    return scan_form
 
 
 def retrieve_scan_form(scan_form_id: str):
@@ -105,7 +120,34 @@ def list_scan_forms(
     return client.scan_form.all(**params)
 
 
-def save_scan_form_locally(scan_form) -> None:
+def fetch_all_scan_forms(page_size: int = 100) -> list:
+    """Every ScanForm on the account, following pagination to the end."""
+    forms: list = []
+    before_id = None
+    while True:
+        page = list_scan_forms(page_size=page_size, before_id=before_id)
+        batch = list(page.get("scan_forms") or [])
+        forms.extend(batch)
+        if not batch or not page.get("has_more"):
+            return forms
+        before_id = batch[-1].id
+
+
+def save_scan_forms_locally(scan_forms: list) -> None:
+    """Backfill: record forms fetched from EasyPost and link their shipments."""
+    for scan_form in scan_forms:
+        save_scan_form_locally(scan_form)
+
+
+def save_scan_form_locally(
+    scan_form, shipment_ids: Optional[list[str]] = None
+) -> None:
+    """Record a ScanForm and mark its shipments as manifested.
+
+    ``shipment_ids`` links shipments by ID too, because a form still being
+    created may not list tracking codes yet. A failed form manifests nothing,
+    so its shipments are released instead.
+    """
     mode = client_manager.active_mode
     address = getattr(scan_form, "address", None)
     address_str = None
@@ -132,7 +174,8 @@ def save_scan_form_locally(scan_form) -> None:
             ON CONFLICT(id) DO UPDATE SET
                 status=excluded.status, message=excluded.message,
                 form_url=excluded.form_url,
-                tracking_codes=excluded.tracking_codes
+                tracking_codes=COALESCE(excluded.tracking_codes, scan_forms.tracking_codes),
+                num_shipments=MAX(COALESCE(scan_forms.num_shipments, 0), excluded.num_shipments)
             """,
             (
                 scan_form.id,
@@ -143,10 +186,23 @@ def save_scan_form_locally(scan_form) -> None:
                 codes_str,
                 getattr(scan_form, "form_url", None),
                 getattr(scan_form, "batch_id", None),
-                len(tracking_codes),
+                len(tracking_codes) or len(shipment_ids or []),
                 getattr(scan_form, "created_at", None),
             ),
         )
+        if getattr(scan_form, "status", None) == "failed":
+            cur.execute(
+                "UPDATE shipments SET scan_form_id = NULL WHERE mode = ? AND scan_form_id = ?",
+                (mode, scan_form.id),
+            )
+            return
+        if shipment_ids:
+            placeholders = ",".join("?" * len(shipment_ids))
+            cur.execute(
+                f"""UPDATE shipments SET scan_form_id = ?
+                    WHERE mode = ? AND id IN ({placeholders})""",
+                [scan_form.id, mode, *shipment_ids],
+            )
         if tracking_codes:
             placeholders = ",".join("?" * len(tracking_codes))
             cur.execute(
@@ -184,11 +240,26 @@ def list_local_scan_forms() -> list[ScanFormRecord]:
     return [ScanFormRecord(**{k: row[k] for k in _SCAN_FORM_FIELDS}) for row in rows]
 
 
+# True when shipment ``s`` is in a ScanForm that has not failed. A form with no
+# recorded status counts: refusing a retry is safer than repeating a manifest.
+_MANIFESTED_SQL = """(
+    s.scan_form_id IS NOT NULL
+    OR EXISTS (
+        SELECT 1 FROM scan_forms sf
+        WHERE sf.mode = s.mode
+          AND COALESCE(sf.status, '') <> 'failed'
+          AND (',' || sf.tracking_codes || ',')
+              LIKE ('%,' || s.tracking_code || ',%')
+    )
+)"""
+
+
 def filter_manifestable(shipment_ids: list[str]) -> list[str]:
     """Return only the IDs that are still eligible for manifesting.
 
-    Drops shipments that are already in a scan form, voided, or missing
-    from the local database (not yet recorded).
+    Drops shipments that are voided or already in a scan form. An ID with no
+    local record is kept: nothing says it has been manifested, and dropping it
+    would report the batch as done when it is not.
     """
     if not shipment_ids:
         return []
@@ -199,17 +270,11 @@ def filter_manifestable(shipment_ids: list[str]) -> list[str]:
             f"""SELECT s.id FROM shipments s
                 WHERE s.mode = ?
                   AND s.id IN ({placeholders})
-                  AND s.tracking_code IS NOT NULL
-                  AND s.refund_status IS NULL
-                  AND NOT EXISTS (
-                      SELECT 1 FROM scan_forms sf
-                      WHERE sf.mode = ?
-                        AND (',' || sf.tracking_codes || ',')
-                            LIKE ('%,' || s.tracking_code || ',%')
-                  )""",
-            [mode, *shipment_ids, mode],
+                  AND (s.refund_status IS NOT NULL OR {_MANIFESTED_SQL})""",
+            [mode, *shipment_ids],
         )
-        return [row["id"] for row in cur.fetchall()]
+        excluded = {row["id"] for row in cur.fetchall()}
+    return [sid for sid in shipment_ids if sid not in excluded]
 
 
 def manifestable_shipment_ids() -> list[dict]:
@@ -218,7 +283,7 @@ def manifestable_shipment_ids() -> list[dict]:
     mode = client_manager.active_mode
     with db_cursor() as cur:
         cur.execute(
-            """
+            f"""
             SELECT s.id, s.tracking_code, s.carrier, s.service,
                    s.to_address, s.from_address, s.to_country, s.from_country,
                    s.created_at
@@ -226,14 +291,9 @@ def manifestable_shipment_ids() -> list[dict]:
             WHERE s.mode = ?
               AND s.tracking_code IS NOT NULL
               AND s.refund_status IS NULL
-              AND NOT EXISTS (
-                  SELECT 1 FROM scan_forms sf
-                  WHERE sf.mode = ?
-                    AND (',' || sf.tracking_codes || ',')
-                        LIKE ('%,' || s.tracking_code || ',%')
-              )
+              AND NOT {_MANIFESTED_SQL}
             ORDER BY s.created_at DESC
             """,
-            (mode, mode),
+            (mode,),
         )
         return [dict(row) for row in cur.fetchall()]

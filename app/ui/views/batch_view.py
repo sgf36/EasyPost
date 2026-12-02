@@ -37,6 +37,7 @@ from app.core.webhook_manager import webhook_manager
 from app.i18n import tr
 from app.services.addresses import address_choice_label, list_addresses
 from app.services.batches import (
+    DECLARATION_COLUMNS,
     backfill_batch_shipments,
     batch_failure_messages,
     batch_label_urls,
@@ -317,6 +318,7 @@ class BatchView(QWidget):
         self._customs_certify_checkbox.stateChanged.connect(self._update_create_enabled)
 
         form = QFormLayout()
+        self._customs_form = form
         # A QLabel that does not wrap reports its whole single line as its
         # minimum width, and a QScrollArea with setWidgetResizable honours that
         # — so this one sentence set the minimum width of the entire Batch page.
@@ -341,6 +343,29 @@ class BatchView(QWidget):
             "contents_type": self._contents_type_combo.currentData(),
             "non_delivery_option": self._non_delivery_combo.currentData(),
         }
+
+    def _rows_supply(self, column: str) -> bool:
+        """True when every valid international row fills in ``column`` itself."""
+        country = self._from_country()
+        rows = [
+            r for r in self._parsed_rows
+            if r.is_valid and is_international(country, r.fields.get("to_country"))
+        ]
+        return bool(rows) and all(r.fields.get(column) for r in rows)
+
+    def _update_customs_group(self) -> None:
+        """Ask only for what the spreadsheet leaves out. The certify box always
+        stays: a file cannot confirm a legal declaration."""
+        self._customs_group.setVisible(self._has_international_rows())
+        widgets = {
+            "customs_contents_type": self._contents_type_combo,
+            "customs_non_delivery_option": self._non_delivery_combo,
+            "customs_signer": self._customs_signer_input,
+        }
+        for column in DECLARATION_COLUMNS:
+            self._customs_form.setRowVisible(
+                widgets[column], not self._rows_supply(column)
+            )
 
     def _build_batch_group(self) -> QGroupBox:
         group = QGroupBox(tr("batch_shipments.batch_group_title"))
@@ -433,7 +458,7 @@ class BatchView(QWidget):
                 carrier=self._service_picker.current_carrier() or None,
             )
             self._render_preview()
-        self._customs_group.setVisible(self._has_international_rows())
+        self._update_customs_group()
         self._update_create_enabled()
 
     def _on_service_changed(self) -> None:
@@ -448,6 +473,9 @@ class BatchView(QWidget):
                 carrier=self._service_picker.current_carrier() or None,
             )
             self._render_preview()
+            # Which rows are valid may have changed, and with it what they supply.
+            self._update_customs_group()
+            self._update_create_enabled()
 
     def _on_download_template(self) -> None:
         # Excel default: only a workbook can carry the package dropdown. CSV
@@ -505,7 +533,7 @@ class BatchView(QWidget):
             QMessageBox.critical(self, tr("batch_shipments.invalid_csv_title"), str(exc))
             return
 
-        self._customs_group.setVisible(self._has_international_rows())
+        self._update_customs_group()
         self._render_preview()
 
     def _render_preview(self) -> None:
@@ -596,7 +624,8 @@ class BatchView(QWidget):
         rows_ready = getattr(self, "_valid_row_count", 0) > 0
         declaration = self._declaration()
         customs_ready = declaration is None or (
-            bool(declaration["customs_signer"]) and self._customs_certify_checkbox.isChecked()
+            (bool(declaration["customs_signer"]) or self._rows_supply("customs_signer"))
+            and self._customs_certify_checkbox.isChecked()
         )
         # The picker provides the fallback carrier/service. When every row
         # carries its own, the picker is not needed.

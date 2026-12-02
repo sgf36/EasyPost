@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} অস্পষ্ট: তিনটি অঙ্কের আগের কমা দশমিক বা হাজার দুটোই বোঝাতে পারে। দশমিকের জন্য বিন্দু ব্যবহার করুন এবং হাজারের বিভাজক দেবেন না",
   "batch_errors.at_least_one": "{field} কমপক্ষে ১ হতে হবে",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} একটি বৈধ মান নয়",
   "batch_errors.must_be_positive": "{field} শূন্যের চেয়ে বড় হতে হবে",
   "batch_errors.not_a_country_code": "{field} একটি বৈধ দেশের কোড নয়",
   "batch_errors.not_a_number": "{field} একটি সংখ্যা হতে হবে",

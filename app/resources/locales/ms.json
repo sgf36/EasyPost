@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} mengelirukan: koma sebelum tiga digit boleh menandakan perpuluhan atau ribuan. Gunakan titik untuk perpuluhan dan tanpa pemisah ribuan",
   "batch_errors.at_least_one": "{field} mestilah sekurang-kurangnya 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} bukan nilai yang sah",
   "batch_errors.must_be_positive": "{field} mestilah lebih besar daripada sifar",
   "batch_errors.not_a_country_code": "{field} bukan kod negara yang sah",
   "batch_errors.not_a_number": "{field} mestilah nombor",

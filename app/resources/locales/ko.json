@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field}이(가) 모호합니다. 세 자리 숫자 앞의 쉼표는 소수점일 수도 천 단위 구분일 수도 있습니다. 소수점에는 마침표를 쓰고 천 단위 구분 기호는 쓰지 마세요",
   "batch_errors.at_least_one": "{field}은(는) 1 이상이어야 합니다",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field}은(는) 유효한 값이 아닙니다",
   "batch_errors.must_be_positive": "{field}은(는) 0보다 커야 합니다",
   "batch_errors.not_a_country_code": "{field}은(는) 유효한 국가 코드가 아닙니다",
   "batch_errors.not_a_number": "{field}은(는) 숫자여야 합니다",

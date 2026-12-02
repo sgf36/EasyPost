@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} 有歧义：三位数字前的逗号既可能表示小数，也可能表示千位。小数请使用点号，且不要使用千位分隔符",
   "batch_errors.at_least_one": "{field} 不得小于 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} 不是有效值",
   "batch_errors.must_be_positive": "{field} 必须大于零",
   "batch_errors.not_a_country_code": "{field} 不是有效的国家/地区代码",
   "batch_errors.not_a_number": "{field} 必须为数字",

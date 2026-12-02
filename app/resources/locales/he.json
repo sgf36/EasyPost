@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} אינו חד־משמעי: פסיק לפני שלוש ספרות יכול לסמן ספרות עשרוניות או אלפים. השתמשו בנקודה לספרות עשרוניות וללא מפריד אלפים",
   "batch_errors.at_least_one": "{field} חייב להיות לפחות 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} אינו ערך תקין",
   "batch_errors.must_be_positive": "{field} חייב להיות גדול מאפס",
   "batch_errors.not_a_country_code": "{field} אינו קוד מדינה תקין",
   "batch_errors.not_a_number": "{field} חייב להיות מספר",

@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} ora cetha: koma sadurungé telung digit bisa nandhani desimal utawa éwon. Gunakna titik kanggo desimal lan aja nganggo pamisah éwon",
   "batch_errors.at_least_one": "{field} paling sethithik 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} dudu nilai sing bener",
   "batch_errors.must_be_positive": "{field} kudu luwih gedhé saka nol",
   "batch_errors.not_a_country_code": "{field} dudu kode negara sing bener",
   "batch_errors.not_a_number": "{field} kudu angka",

@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} je dvosmisleno: zarez ispred tri znamenke može označavati decimale ili tisuće. Za decimale upotrijebite točku i bez razdjelnika tisuća",
   "batch_errors.at_least_one": "{field} mora biti najmanje 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} nije važeća vrijednost",
   "batch_errors.must_be_positive": "{field} mora biti veće od nule",
   "batch_errors.not_a_country_code": "{field} nije važeća oznaka države",
   "batch_errors.not_a_number": "{field} mora biti broj",

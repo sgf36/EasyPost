@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "Pole {field} jest niejednoznaczne: przecinek przed trzema cyframi może oznaczać część dziesiętną lub tysiące. Użyj kropki dla części dziesiętnej i nie stosuj separatora tysięcy",
   "batch_errors.at_least_one": "Pole {field} musi wynosić co najmniej 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} nie jest prawidłową wartością",
   "batch_errors.must_be_positive": "Pole {field} musi być większe od zera",
   "batch_errors.not_a_country_code": "{field} nie jest prawidłowym kodem kraju",
   "batch_errors.not_a_number": "Pole {field} musi być liczbą",

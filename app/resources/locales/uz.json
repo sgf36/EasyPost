@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} noaniq: uch raqam oldidagi vergul o‘nli qismni ham, minglikni ham bildirishi mumkin. O‘nli qism uchun nuqtadan foydalaning va minglik ajratgichini qo‘ymang",
   "batch_errors.at_least_one": "{field} kamida 1 boʻlishi kerak",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} yaroqli qiymat emas",
   "batch_errors.must_be_positive": "{field} noldan katta boʻlishi kerak",
   "batch_errors.not_a_country_code": "{field} yaroqli mamlakat kodi emas",
   "batch_errors.not_a_number": "{field} raqam boʻlishi kerak",

@@ -32,7 +32,11 @@ from app.services.insurance import (
     is_pending,
     validate_amount,
 )
-from app.services.manifests import create_scan_forms_split, save_scan_form_locally
+from app.services.manifests import (
+    create_scan_forms_split,
+    filter_manifestable,
+    save_scan_form_locally,
+)
 from app.services.shipments import (
     is_refund_pending,
     list_shipments,
@@ -292,6 +296,8 @@ class HistoryView(QWidget):
             s for s in selected
             if s.tracking_code and not s.scan_form_id
         ]
+        allowed = set(filter_manifestable([s.id for s in eligible]))
+        eligible = [s for s in eligible if s.id in allowed]
         if not eligible:
             QMessageBox.information(
                 self,

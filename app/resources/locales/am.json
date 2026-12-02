@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} አሻሚ ነው፦ ከሦስት አሃዞች በፊት ያለ ኮማ አስርዮሽን ወይም ሺዎችን ሊያመለክት ይችላል። ለአስርዮሽ ነጥብ ይጠቀሙ፣ የሺዎች መለያ አይጠቀሙ",
   "batch_errors.at_least_one": "{field} ቢያንስ 1 መሆን አለበት",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} ትክክለኛ እሴት አይደለም",
   "batch_errors.must_be_positive": "{field} ከዜሮ በላይ መሆን አለበት",
   "batch_errors.not_a_country_code": "{field} ትክክለኛ የአገር ኮድ አይደለም",
   "batch_errors.not_a_number": "{field} ቁጥር መሆን አለበት",

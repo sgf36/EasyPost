@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} مبهم است: ویرگول پیش از سه رقم ممکن است اعشار یا هزارگان را نشان دهد. برای اعشار از نقطه استفاده کنید و جداکنندهٔ هزارگان نگذارید",
   "batch_errors.at_least_one": "{field} باید حداقل ۱ باشد",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} مقدار معتبری نیست",
   "batch_errors.must_be_positive": "{field} باید بزرگ‌تر از صفر باشد",
   "batch_errors.not_a_country_code": "{field} کد کشور معتبری نیست",
   "batch_errors.not_a_number": "{field} باید عدد باشد",

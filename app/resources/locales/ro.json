@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} este ambiguu: o virgulă urmată de trei cifre poate marca zecimale sau mii. Folosește punctul pentru zecimale și niciun separator de mii",
   "batch_errors.at_least_one": "{field} trebuie să fie cel puțin 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} nu este o valoare validă",
   "batch_errors.must_be_positive": "{field} trebuie să fie mai mare decât zero",
   "batch_errors.not_a_country_code": "{field} nu este un cod de țară valid",
   "batch_errors.not_a_number": "{field} trebuie să fie un număr",

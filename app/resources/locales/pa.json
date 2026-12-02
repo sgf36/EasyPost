@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} ਅਸਪਸ਼ਟ ਹੈ: ਤਿੰਨ ਅੰਕਾਂ ਤੋਂ ਪਹਿਲਾਂ ਵਾਲਾ ਕੌਮਾ ਦਸ਼ਮਲਵ ਜਾਂ ਹਜ਼ਾਰ ਦੋਵੇਂ ਦਰਸਾ ਸਕਦਾ ਹੈ। ਦਸ਼ਮਲਵ ਲਈ ਬਿੰਦੂ ਵਰਤੋ ਅਤੇ ਹਜ਼ਾਰ ਵੰਡਕ ਨਾ ਵਰਤੋ",
   "batch_errors.at_least_one": "{field} ਘੱਟੋ-ਘੱਟ 1 ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} ਇੱਕ ਵੈਧ ਮੁੱਲ ਨਹੀਂ ਹੈ",
   "batch_errors.must_be_positive": "{field} ਸਿਫ਼ਰ ਤੋਂ ਵੱਡਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ",
   "batch_errors.not_a_country_code": "{field} ਇੱਕ ਵੈਧ ਦੇਸ਼ ਕੋਡ ਨਹੀਂ ਹੈ",
   "batch_errors.not_a_number": "{field} ਇੱਕ ਸੰਖਿਆ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ",

@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} අපැහැදිලියි: ඉලක්කම් තුනකට පෙර ඇති කොමාව දශම හෝ දහස් යන දෙකම දැක්විය හැක. දශම සඳහා තිත භාවිත කර දහස් බෙදුම් ලකුණ භාවිත නොකරන්න",
   "batch_errors.at_least_one": "{field} අවම වශයෙන් 1 විය යුතුය",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} වලංගු අගයක් නොවේ",
   "batch_errors.must_be_positive": "{field} බිංදුවට වඩා වැඩි විය යුතුය",
   "batch_errors.not_a_country_code": "{field} වලංගු රටේ කේතයක් නොවේ",
   "batch_errors.not_a_number": "{field} අංකයක් විය යුතුය",

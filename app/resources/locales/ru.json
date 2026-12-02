@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "Поле {field} можно понять двояко: запятая перед тремя цифрами может отделять дробную часть или тысячи. Используйте точку для дробной части и не используйте разделитель тысяч",
   "batch_errors.at_least_one": "Поле {field} должно быть не меньше 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} не является допустимым значением",
   "batch_errors.must_be_positive": "Поле {field} должно быть больше нуля",
   "batch_errors.not_a_country_code": "{field} не является допустимым кодом страны",
   "batch_errors.not_a_number": "Поле {field} должно быть числом",

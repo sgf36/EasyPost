@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} edoghị anya: rịkọm tupu ọnụọgụ atọ nwere ike igosi ntụpọ ntụpọ ma ọ bụ puku. Jiri ntụpọ maka ntụpọ ntụpọ, ejikwala akara nkewa puku",
   "batch_errors.at_least_one": "{field} ga-abụ opekempe 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} abụghị uru ziri ezi",
   "batch_errors.must_be_positive": "{field} ga-akarịrị efu",
   "batch_errors.not_a_country_code": "{field} abụghị koodu obodo ziri ezi",
   "batch_errors.not_a_number": "{field} ga-abụ ọnụọgụ",

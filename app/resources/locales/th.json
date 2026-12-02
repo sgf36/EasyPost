@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} กำกวม: เครื่องหมายจุลภาคหน้าตัวเลขสามหลักอาจหมายถึงทศนิยมหรือหลักพัน ใช้จุดสำหรับทศนิยมและไม่ต้องใส่ตัวคั่นหลักพัน",
   "batch_errors.at_least_one": "{field} ต้องไม่น้อยกว่า 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} ไม่ใช่ค่าที่ถูกต้อง",
   "batch_errors.must_be_positive": "{field} ต้องมากกว่าศูนย์",
   "batch_errors.not_a_country_code": "{field} ไม่ใช่รหัสประเทศที่ถูกต้อง",
   "batch_errors.not_a_number": "{field} ต้องเป็นตัวเลข",

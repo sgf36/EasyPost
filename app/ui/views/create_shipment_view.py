@@ -56,7 +56,7 @@ from app.services.packages import (
     list_saved_packages,
     save_package,
 )
-from app.services.manifests import create_scan_form, save_scan_form_locally
+from app.services.manifests import create_scan_forms_split, save_scan_form_locally
 from app.services.tracking import track_shipment
 from app.services.shipments import (
     buy_shipment,
@@ -2434,7 +2434,7 @@ class CreateShipmentView(QWidget):
             return
         sid = self._current_shipment.id
         self._manifest_btn.setEnabled(False)
-        self._pending_task = run_async(lambda: create_scan_form([sid]), self)
+        self._pending_task = run_async(lambda: create_scan_forms_split([sid])[0], self)
         self._pending_task.succeeded.connect(lambda result: self._on_manifest_done(result))
         self._pending_task.failed.connect(self._on_manifest_error)
 

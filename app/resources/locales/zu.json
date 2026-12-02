@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} kuyadida: ukhefana ngaphambi kwamadijithi amathathu lungabonisa amadesimali noma izinkulungwane. Sebenzisa ichashazi kumadesimali futhi ungasebenzisi uphawu lokuhlukanisa izinkulungwane",
   "batch_errors.at_least_one": "{field} kumele okungenani kube ngu-1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} akulona inani elivumelekile",
   "batch_errors.must_be_positive": "{field} kumele kube ngaphezu kukaziro",
   "batch_errors.not_a_country_code": "{field} akulona ikhodi yezwe evumelekile",
   "batch_errors.not_a_number": "{field} kumele kube yinombolo",

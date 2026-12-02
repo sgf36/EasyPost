@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} ଅସ୍ପଷ୍ଟ: ତିନି ଅଙ୍କ ପୂର୍ବରୁ ଥିବା କମା ଦଶମିକ କିମ୍ବା ହଜାର ଉଭୟକୁ ଦର୍ଶାଇପାରେ। ଦଶମିକ ପାଇଁ ବିନ୍ଦୁ ବ୍ୟବହାର କରନ୍ତୁ ଏବଂ ହଜାର ବିଭାଜକ ବ୍ୟବହାର କରନ୍ତୁ ନାହିଁ",
   "batch_errors.at_least_one": "{field} ଅତି କମରେ 1 ହେବା ଆବଶ୍ୟକ",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} ଏକ ବୈଧ ମୂଲ୍ୟ ନୁହେଁ",
   "batch_errors.must_be_positive": "{field} ଶୂନ୍ୟଠାରୁ ଅଧିକ ହେବା ଆବଶ୍ୟକ",
   "batch_errors.not_a_country_code": "{field} ଏକ ବୈଧ ଦେଶ କୋଡ୍ ନୁହେଁ",
   "batch_errors.not_a_number": "{field} ଏକ ସଂଖ୍ୟା ହେବା ଆବଶ୍ୟକ",

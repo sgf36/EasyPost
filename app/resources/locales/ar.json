@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} ملتبس: قد تدل الفاصلة قبل ثلاثة أرقام على الكسور العشرية أو على الآلاف. استخدم النقطة للكسور العشرية ولا تستخدم فاصل الآلاف",
   "batch_errors.at_least_one": "يجب ألا يقل {field} عن 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} ليس قيمة صالحة",
   "batch_errors.must_be_positive": "يجب أن يكون {field} أكبر من صفر",
   "batch_errors.not_a_country_code": "{field} ليس رمز دولة صالحًا",
   "batch_errors.not_a_number": "يجب أن يكون {field} رقمًا",

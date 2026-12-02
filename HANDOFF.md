@@ -75,13 +75,16 @@ After pulling, restart the app and verify:
 
 ---
 
-## Not yet done
+## Done on desktop, 2026-12-02
 
-1. **Customs not required when rows provide it individually** — requested by the user. The architecture is clear (need to add `contents_type`, `non_delivery_option`, `customs_signer` to `CSV_COLUMNS` and gate the batch-level customs form on whether all international rows already supply them). No code written yet.
+- Outdated `package_choices` test fixed (it was the only CI failure).
+- Each manifest is saved as soon as it is created, so a later failure cannot lose it.
+- Failed manifests no longer tick or lock their shipments.
+- Shipments with no local record are no longer reported as manifested.
+- Backfill: opening the Manifests tab (or its Refresh) fetches every ScanForm from EasyPost and links shipments.
+- Customs: rows may supply `customs_contents_type`, `customs_non_delivery_option` and `customs_signer`. The certify box is always required.
 
-2. **History Status "Unknown"** — Not a bug. EasyPost returns `"unknown"` as the initial status for freshly purchased labels. The status updates after first carrier scan. The app doesn't poll for status updates after the initial save.
-
-3. **Backfill `scan_form_id` for existing shipments** — The fix only populates `scan_form_id` going forward (when `save_scan_form_locally` runs). To retroactively mark already-manifested shipments, either: (a) open the Manifests tab and click Refresh on each scan form, which re-saves it and triggers the new UPDATE, or (b) a one-time migration script.
+Not tested against a live EasyPost account. History status "Unknown" is EasyPost's initial status, not a bug.
 
 ---
 

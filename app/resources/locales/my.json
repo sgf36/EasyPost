@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} သည် အဓိပ္ပာယ်မရှင်းလင်းပါ- ဂဏန်းသုံးလုံးရှေ့ရှိ ကော်မာသည် ဒသမ သို့မဟုတ် ထောင်ဂဏန်းကို ဖော်ပြနိုင်သည်။ ဒသမအတွက် အစက်ကိုသုံးပြီး ထောင်ဂဏန်းခြားသင်္ကေတ မသုံးပါနှင့်",
   "batch_errors.at_least_one": "{field} သည် အနည်းဆုံး 1 ဖြစ်ရမည်",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} သည် မှန်ကန်သော တန်ဖိုး မဟုတ်ပါ",
   "batch_errors.must_be_positive": "{field} သည် သုညထက် ကြီးရမည်",
   "batch_errors.not_a_country_code": "{field} သည် မှန်ကန်သော နိုင်ငံကုဒ် မဟုတ်ပါ",
   "batch_errors.not_a_number": "{field} သည် ဂဏန်းဖြစ်ရမည်",

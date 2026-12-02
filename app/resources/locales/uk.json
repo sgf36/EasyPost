@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "Поле {field} можна зрозуміти двояко: кома перед трьома цифрами може відокремлювати дробову частину або тисячі. Використовуйте крапку для дробової частини й не використовуйте роздільник тисяч",
   "batch_errors.at_least_one": "Поле {field} має бути щонайменше 1",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} не є дійсним значенням",
   "batch_errors.must_be_positive": "Поле {field} має бути більше нуля",
   "batch_errors.not_a_country_code": "{field} не є дійсним кодом країни",
   "batch_errors.not_a_number": "Поле {field} має бути числом",

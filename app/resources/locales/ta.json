@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} தெளிவற்றது: மூன்று இலக்கங்களுக்கு முன் உள்ள காற்புள்ளி தசமத்தையோ ஆயிரங்களையோ குறிக்கலாம். தசமத்திற்குப் புள்ளியைப் பயன்படுத்தவும், ஆயிரப் பிரிப்பான் வேண்டாம்",
   "batch_errors.at_least_one": "{field} குறைந்தது 1 ஆக இருக்க வேண்டும்",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} செல்லுபடியாகும் மதிப்பு அல்ல",
   "batch_errors.must_be_positive": "{field} பூஜ்ஜியத்தை விட அதிகமாக இருக்க வேண்டும்",
   "batch_errors.not_a_country_code": "{field} செல்லுபடியாகும் நாட்டுக் குறியீடு அல்ல",
   "batch_errors.not_a_number": "{field} ஒரு எண்ணாக இருக்க வேண்டும்",

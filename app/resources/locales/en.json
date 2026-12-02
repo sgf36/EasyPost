@@ -59,6 +59,7 @@
   "amount_errors.too_many_decimals": "“{value}” has more than {places} decimal places.",
   "batch_errors.ambiguous_number": "{field} is ambiguous: a comma before three digits could mark decimals or thousands. Use a dot for decimals and no thousands separator",
   "batch_errors.at_least_one": "{field} must be at least 1",
+  "batch_errors.invalid_choice": "{field} is not a valid value",
   "batch_errors.must_be_positive": "{field} must be greater than zero",
   "batch_errors.not_a_country_code": "{field} is not a valid country code",
   "batch_errors.not_a_number": "{field} must be a number",

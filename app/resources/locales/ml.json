@@ -60,6 +60,7 @@
   "batch_errors.ambiguous_number": "{field} അവ്യക്തമാണ്: മൂന്ന് അക്കങ്ങൾക്ക് മുമ്പുള്ള കോമ ദശാംശത്തെയോ ആയിരങ്ങളെയോ സൂചിപ്പിക്കാം. ദശാംശത്തിന് പുള്ളി ഉപയോഗിക്കുക, ആയിരം വിഭജകം വേണ്ട",
   "batch_errors.at_least_one": "{field} കുറഞ്ഞത് 1 ആയിരിക്കണം",
   "batch_errors.carrier_required_with_service": "{field} is required when service is set",
+  "batch_errors.invalid_choice": "{field} സാധുവായ മൂല്യം അല്ല",
   "batch_errors.must_be_positive": "{field} പൂജ്യത്തേക്കാൾ വലുതായിരിക്കണം",
   "batch_errors.not_a_country_code": "{field} സാധുവായ രാജ്യ കോഡ് അല്ല",
   "batch_errors.not_a_number": "{field} ഒരു സംഖ്യയായിരിക്കണം",
