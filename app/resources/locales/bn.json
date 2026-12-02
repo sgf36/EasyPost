@@ -570,7 +570,7 @@
   "pair_mobile.expiry_note": "এই কোডটি দশ মিনিটের জন্য বৈধ এবং একবার ব্যবহার করা যাবে।",
   "pair_mobile.generate_button": "পেয়ারিং কোড তৈরি করুন",
   "pair_mobile.generating_button": "তৈরি হচ্ছে…",
-  "pair_mobile.intro": "ফোন থেকে শিপমেন্ট ট্র্যাক ও পরিচালনা করতে Easy-Post Mobile Companion সংযুক্ত করুন। মোবাইল অ্যাপগুলি শীঘ্রই App Store এবং Google Play-তে আসছে; এখানে তৈরি করা কোড সেগুলি উপলব্ধ হওয়া মাত্র পেয়ার হয়ে যাবে।",
+  "pair_mobile.intro": "ফোন থেকে শিপমেন্ট ট্র্যাক ও পরিচালনা করতে Easy-Post Mobile Companion সংযুক্ত করুন। iPhone-এর জন্য App Store-এ উপলব্ধ, Android সংস্করণ Google Play-তে পরীক্ষামূলক পর্যায়ে রয়েছে। সংযোগ করতে নিচে একটি পেয়ারিং কোড তৈরি করুন।",
   "pair_mobile.needs_key": "মোবাইল কম্প্যানিয়ন পেয়ার করতে সেটিংস-এর অধীনে একটি প্রোডাকশন EasyPost API কী যোগ করুন।",
   "pair_mobile.needs_production": "পেয়ার করতে প্রোডাকশন সংস্করণ প্রয়োজন। মোবাইল কম্প্যানিয়ন ব্যবহার করতে একটি প্রোডাকশন লাইসেন্স সক্রিয় করুন।",
   "pair_mobile.qr_group": "পেয়ার করতে স্ক্যান করুন",

@@ -570,7 +570,7 @@
   "pair_mobile.expiry_note": "هذا الرمز صالح لمدة عشر دقائق ويمكن استخدامه مرة واحدة.",
   "pair_mobile.generate_button": "إنشاء رمز الإقران",
   "pair_mobile.generating_button": "جارٍ الإنشاء…",
-  "pair_mobile.intro": "قم بتوصيل Easy-Post Mobile Companion لتتبع الشحنات وإدارتها من هاتفك. ستتوفر التطبيقات المحمولة قريبًا على App Store وGoogle Play؛ وسيتم إقران أي رمز يُنشأ هنا بمجرد توفرها.",
+  "pair_mobile.intro": "قم بتوصيل Easy-Post Mobile Companion لتتبع الشحنات وإدارتها من هاتفك. متوفر على App Store لأجهزة iPhone، مع إصدار Android قيد الاختبار على Google Play. قم بإنشاء رمز إقران أدناه للاتصال.",
   "pair_mobile.needs_key": "أضف مفتاح واجهة برمجة تطبيقات إنتاج من EasyPost ضمن الإعدادات لإقران التطبيق المرافق للجوال.",
   "pair_mobile.needs_production": "يتطلب الإقران إصدار الإنتاج. فعّل ترخيص إنتاج لاستخدام التطبيق المرافق للجوال.",
   "pair_mobile.qr_group": "امسح ضوئيًا للإقران",

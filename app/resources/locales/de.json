@@ -570,7 +570,7 @@
   "pair_mobile.expiry_note": "Dieser Code ist zehn Minuten lang gültig und kann einmal verwendet werden.",
   "pair_mobile.generate_button": "Kopplungscode generieren",
   "pair_mobile.generating_button": "Wird generiert…",
-  "pair_mobile.intro": "Verbinden Sie den Easy-Post Mobile Companion, um Sendungen vom Telefon aus zu verfolgen und zu verwalten. Die mobilen Apps erscheinen in Kürze im App Store und bei Google Play; ein hier generierter Code wird gekoppelt, sobald sie verfügbar sind.",
+  "pair_mobile.intro": "Verbinden Sie den Easy-Post Mobile Companion, um Sendungen vom Telefon aus zu verfolgen und zu verwalten. Im App Store für iPhone erhältlich, die Android-Version befindet sich in der Testphase bei Google Play. Erstellen Sie unten einen Kopplungscode zum Verbinden.",
   "pair_mobile.needs_key": "Fügen Sie unter Einstellungen einen EasyPost-Produktions-API-Schlüssel hinzu, um den Mobile Companion zu koppeln.",
   "pair_mobile.needs_production": "Zum Koppeln ist die Produktionsversion erforderlich. Aktivieren Sie eine Produktionslizenz, um den Mobile Companion zu nutzen.",
   "pair_mobile.qr_group": "Zum Koppeln scannen",

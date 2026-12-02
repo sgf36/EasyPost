@@ -570,7 +570,7 @@
   "pair_mobile.expiry_note": "รหัสนี้ใช้ได้นานสิบนาทีและใช้ได้เพียงครั้งเดียว",
   "pair_mobile.generate_button": "สร้างรหัสจับคู่",
   "pair_mobile.generating_button": "กำลังสร้าง…",
-  "pair_mobile.intro": "เชื่อมต่อ Easy-Post Mobile Companion เพื่อติดตามและจัดการการจัดส่งจากโทรศัพท์ แอปมือถือกำลังจะเปิดตัวเร็ว ๆ นี้บน App Store และ Google Play รหัสที่สร้างขึ้นที่นี่จะสามารถจับคู่ได้ทันทีที่แอปพร้อมใช้งาน",
+  "pair_mobile.intro": "เชื่อมต่อ Easy-Post Mobile Companion เพื่อติดตามและจัดการการจัดส่งจากโทรศัพท์ มีให้บริการบน App Store สำหรับ iPhone โดยเวอร์ชัน Android อยู่ระหว่างการทดสอบบน Google Play สร้างรหัสจับคู่ด้านล่างเพื่อเชื่อมต่อ",
   "pair_mobile.needs_key": "เพิ่มคีย์ API ของ EasyPost สำหรับใช้งานจริงในการตั้งค่าเพื่อจับคู่แอปคู่หูมือถือ",
   "pair_mobile.needs_production": "การจับคู่ต้องใช้เวอร์ชันใช้งานจริง เปิดใช้งานใบอนุญาตแบบใช้งานจริงเพื่อใช้แอปคู่หูมือถือ",
   "pair_mobile.qr_group": "สแกนเพื่อจับคู่",

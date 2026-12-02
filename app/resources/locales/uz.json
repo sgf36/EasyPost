@@ -570,7 +570,7 @@
   "pair_mobile.expiry_note": "Bu kod o'n daqiqa amal qiladi va faqat bir marta ishlatilishi mumkin.",
   "pair_mobile.generate_button": "Ulash kodini yaratish",
   "pair_mobile.generating_button": "Yaratilmoqda…",
-  "pair_mobile.intro": "Jo'natmalarni telefondan kuzatish va boshqarish uchun Easy-Post Mobile Companion ilovasini ulang. Mobil ilovalar tez orada App Store va Google Play'da paydo bo'ladi; bu yerda yaratilgan kod ular mavjud bo'lishi bilanoq ulanadi.",
+  "pair_mobile.intro": "Telefondan jo'natmalarni kuzatish va boshqarish uchun Easy-Post Mobile Companion-ni ulang. iPhone uchun App Store-da mavjud, Android versiyasi Google Play-da sinov bosqichida. Ulanish uchun quyida juftlash kodini yarating.",
   "pair_mobile.needs_key": "Mobil hamrohni ulash uchun Sozlamalar bo'limida ishlab chiqarish EasyPost API kalitini qo'shing.",
   "pair_mobile.needs_production": "Ulash uchun ishlab chiqarish versiyasi talab qilinadi. Mobil hamrohni ishlatish uchun ishlab chiqarish litsenziyasini faollashtiring.",
   "pair_mobile.qr_group": "Ulash uchun skanerlang",

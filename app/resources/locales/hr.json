@@ -570,7 +570,7 @@
   "pair_mobile.expiry_note": "Ovaj kôd vrijedi deset minuta i može se upotrijebiti jednom.",
   "pair_mobile.generate_button": "Generiraj kôd za uparivanje",
   "pair_mobile.generating_button": "Generiranje…",
-  "pair_mobile.intro": "Povežite Easy-Post Mobile Companion za praćenje i upravljanje pošiljkama s telefona. Mobilne aplikacije uskoro stižu na App Store i Google Play; kôd generiran ovdje uparit će se čim postanu dostupne.",
+  "pair_mobile.intro": "Povežite Easy-Post Mobile Companion za praćenje i upravljanje pošiljkama s telefona. Na App Storeu za iPhone, s Android izdanjem u testiranju na Google Playu. Generirajte kod za uparivanje u nastavku za povezivanje.",
   "pair_mobile.needs_key": "Dodajte proizvodni EasyPost API ključ u Postavkama kako biste uparili mobilnog pratitelja.",
   "pair_mobile.needs_production": "Uparivanje zahtijeva proizvodnu verziju. Aktivirajte proizvodnu licencu za korištenje mobilnog pratitelja.",
   "pair_mobile.qr_group": "Skeniraj za uparivanje",

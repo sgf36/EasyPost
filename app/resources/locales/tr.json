@@ -570,7 +570,7 @@
   "pair_mobile.expiry_note": "Bu kod on dakika geçerlidir ve yalnızca bir kez kullanılabilir.",
   "pair_mobile.generate_button": "Eşleştirme kodu oluştur",
   "pair_mobile.generating_button": "Oluşturuluyor…",
-  "pair_mobile.intro": "Gönderileri telefondan takip etmek ve yönetmek için Easy-Post Mobile Companion uygulamasını bağlayın. Mobil uygulamalar yakında App Store ve Google Play'de kullanıma sunulacak; burada oluşturulan bir kod, uygulamalar kullanılabilir olur olmaz eşleşecektir.",
+  "pair_mobile.intro": "Telefondan gönderi takibi ve yönetimi için Easy-Post Mobile Companion'ı bağlayın. iPhone için App Store'da mevcut, Android sürümü Google Play'de test aşamasındadır. Bağlanmak için aşağıda bir eşleştirme kodu oluşturun.",
   "pair_mobile.needs_key": "Mobil companion uygulamasını eşleştirmek için Ayarlar altında bir üretim EasyPost API anahtarı ekleyin.",
   "pair_mobile.needs_production": "Eşleştirme için üretim sürümü gereklidir. Mobil companion uygulamasını kullanmak için bir üretim lisansı etkinleştirin.",
   "pair_mobile.qr_group": "Eşleştirmek için tarayın",

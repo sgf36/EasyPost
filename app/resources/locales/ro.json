@@ -570,7 +570,7 @@
   "pair_mobile.expiry_note": "Acest cod este valabil timp de zece minute și poate fi utilizat o singură dată.",
   "pair_mobile.generate_button": "Generați codul de asociere",
   "pair_mobile.generating_button": "Se generează…",
-  "pair_mobile.intro": "Conectați Easy-Post Mobile Companion pentru a urmări și gestiona expedierile de pe telefon. Aplicațiile mobile vor fi disponibile în curând pe App Store și Google Play; un cod generat aici se va asocia imediat ce acestea devin disponibile.",
+  "pair_mobile.intro": "Conectați Easy-Post Mobile Companion pentru a urmări și gestiona expedierile de pe telefon. Disponibil în App Store pentru iPhone, cu ediția Android în testare pe Google Play. Generați un cod de asociere mai jos pentru a vă conecta.",
   "pair_mobile.needs_key": "Adăugați o cheie API EasyPost de producție în Setări pentru a asocia aplicația mobilă însoțitoare.",
   "pair_mobile.needs_production": "Asocierea necesită versiunea de producție. Activați o licență de producție pentru a utiliza aplicația mobilă însoțitoare.",
   "pair_mobile.qr_group": "Scanați pentru asociere",

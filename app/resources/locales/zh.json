@@ -570,7 +570,7 @@
   "pair_mobile.expiry_note": "此配对码有效期为十分钟，且仅可使用一次。",
   "pair_mobile.generate_button": "生成配对码",
   "pair_mobile.generating_button": "正在生成…",
-  "pair_mobile.intro": "连接 Easy-Post Mobile Companion，以便通过手机跟踪和管理货运。移动应用即将在 App Store 和 Google Play 上线；在此生成的配对码将在应用可用后立即生效。",
+  "pair_mobile.intro": "连接 Easy-Post Mobile Companion，以便通过手机跟踪和管理货运。已在 App Store 上架（iPhone），Android 版本正在 Google Play 上进行测试。在下方生成配对码以连接。",
   "pair_mobile.needs_key": "请在设置中添加生产环境 EasyPost API 密钥，以配对移动伴侣应用。",
   "pair_mobile.needs_production": "配对需要生产版本。请激活生产许可证以使用移动伴侣应用。",
   "pair_mobile.qr_group": "扫描以配对",

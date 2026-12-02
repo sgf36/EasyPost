@@ -570,7 +570,7 @@
   "pair_mobile.expiry_note": "یہ کوڈ دس منٹ کے لیے کارآمد ہے اور صرف ایک بار استعمال کیا جا سکتا ہے۔",
   "pair_mobile.generate_button": "جوڑنے کا کوڈ تیار کریں",
   "pair_mobile.generating_button": "تیار کیا جا رہا ہے…",
-  "pair_mobile.intro": "فون سے ترسیلات کو ٹریک اور منظم کرنے کے لیے Easy-Post Mobile Companion کو مربوط کریں۔ موبائل ایپس جلد ہی App Store اور Google Play پر دستیاب ہوں گی؛ یہاں تیار کردہ کوڈ ان کے دستیاب ہوتے ہی جوڑا جا سکے گا۔",
+  "pair_mobile.intro": "فون سے شپمنٹ ٹریک اور منظم کرنے کے لیے Easy-Post Mobile Companion کو جوڑیں۔ iPhone کے لیے App Store پر دستیاب ہے، Android ایڈیشن Google Play پر ٹیسٹنگ میں ہے۔ جوڑنے کے لیے نیچے پیئرنگ کوڈ بنائیں۔",
   "pair_mobile.needs_key": "موبائل کمپینین کو جوڑنے کے لیے سیٹنگز میں پروڈکشن EasyPost API کلید شامل کریں۔",
   "pair_mobile.needs_production": "جوڑنے کے لیے پروڈکشن ورژن درکار ہے۔ موبائل کمپینین استعمال کرنے کے لیے پروڈکشن لائسنس فعال کریں۔",
   "pair_mobile.qr_group": "جوڑنے کے لیے اسکین کریں",

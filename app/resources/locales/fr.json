@@ -570,7 +570,7 @@
   "pair_mobile.expiry_note": "Ce code est valable dix minutes et ne peut être utilisé qu'une seule fois.",
   "pair_mobile.generate_button": "Générer un code de jumelage",
   "pair_mobile.generating_button": "Génération…",
-  "pair_mobile.intro": "Connectez Easy-Post Mobile Companion pour suivre et gérer les envois depuis un téléphone. Les applications mobiles arrivent bientôt sur l'App Store et Google Play ; un code généré ici se jumellera dès qu'elles seront disponibles.",
+  "pair_mobile.intro": "Connectez Easy-Post Mobile Companion pour suivre et gérer les envois depuis un téléphone. Sur l'App Store pour iPhone, avec l'édition Android en phase de test sur Google Play. Générez un code de jumelage ci-dessous pour vous connecter.",
   "pair_mobile.needs_key": "Ajoutez une clé API EasyPost de production sous Paramètres pour jumeler le compagnon mobile.",
   "pair_mobile.needs_production": "Le jumelage nécessite la version de production. Activez une licence de production pour utiliser le compagnon mobile.",
   "pair_mobile.qr_group": "Scanner pour jumeler",

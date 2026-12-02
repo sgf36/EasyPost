@@ -570,7 +570,7 @@
   "pair_mobile.expiry_note": "Deze code is tien minuten geldig en kan eenmalig worden gebruikt.",
   "pair_mobile.generate_button": "Koppelingscode genereren",
   "pair_mobile.generating_button": "Bezig met genereren…",
-  "pair_mobile.intro": "Verbind de Easy-Post Mobile Companion om zendingen vanaf een telefoon te volgen en te beheren. De mobiele apps verschijnen binnenkort in de App Store en Google Play; een hier gegenereerde code wordt gekoppeld zodra ze beschikbaar zijn.",
+  "pair_mobile.intro": "Verbind Easy-Post Mobile Companion om zendingen vanaf de telefoon te volgen en te beheren. Beschikbaar in de App Store voor iPhone, met de Android-editie in testfase op Google Play. Genereer hieronder een koppelingscode om te verbinden.",
   "pair_mobile.needs_key": "Voeg onder Instellingen een productie-EasyPost-API-sleutel toe om de mobiele companion te koppelen.",
   "pair_mobile.needs_production": "Koppelen vereist de productieversie. Activeer een productielicentie om de mobiele companion te gebruiken.",
   "pair_mobile.qr_group": "Scannen om te koppelen",

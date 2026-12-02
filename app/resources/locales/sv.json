@@ -570,7 +570,7 @@
   "pair_mobile.expiry_note": "Koden är giltig i tio minuter och kan endast användas en gång.",
   "pair_mobile.generate_button": "Skapa parkopplingskod",
   "pair_mobile.generating_button": "Skapar…",
-  "pair_mobile.intro": "Anslut Easy-Post Mobile Companion för att spåra och hantera sändningar från en telefon. Mobilapparna lanseras snart i App Store och Google Play; en kod som skapas här parkopplas så snart de blir tillgängliga.",
+  "pair_mobile.intro": "Anslut Easy-Post Mobile Companion för att spåra och hantera försändelser från telefonen. På App Store för iPhone, med Android-utgåvan under testning på Google Play. Generera en parkopplingskod nedan för att ansluta.",
   "pair_mobile.needs_key": "Lägg till en produktions-API-nyckel för EasyPost under Inställningar för att parkoppla mobilappen.",
   "pair_mobile.needs_production": "Parkoppling kräver produktionsversionen. Aktivera en produktionslicens för att använda mobilappen.",
   "pair_mobile.qr_group": "Skanna för att parkoppla",

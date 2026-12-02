@@ -570,7 +570,7 @@
   "pair_mobile.expiry_note": "Kod ini sah selama sepuluh minit dan boleh digunakan sekali sahaja.",
   "pair_mobile.generate_button": "Jana kod penggandingan",
   "pair_mobile.generating_button": "Menjana…",
-  "pair_mobile.intro": "Sambungkan Easy-Post Mobile Companion untuk menjejak dan menguruskan penghantaran daripada telefon. Aplikasi mudah alih akan tersedia tidak lama lagi di App Store dan Google Play; kod yang dijana di sini akan digandingkan sebaik sahaja ia tersedia.",
+  "pair_mobile.intro": "Sambungkan Easy-Post Mobile Companion untuk menjejak dan mengurus penghantaran dari telefon. Tersedia di App Store untuk iPhone, dengan edisi Android dalam ujian di Google Play. Jana kod gandingan di bawah untuk menyambung.",
   "pair_mobile.needs_key": "Tambah kunci API EasyPost pengeluaran di bawah Tetapan untuk menggandingkan aplikasi pendamping mudah alih.",
   "pair_mobile.needs_production": "Penggandingan memerlukan versi pengeluaran. Aktifkan lesen pengeluaran untuk menggunakan aplikasi pendamping mudah alih.",
   "pair_mobile.qr_group": "Imbas untuk menggandingkan",

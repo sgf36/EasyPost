@@ -570,7 +570,7 @@
   "pair_mobile.expiry_note": "Kode iki sah sajrone sepuluh menit lan mung bisa digunakake sepisan.",
   "pair_mobile.generate_button": "Gawe kode pemasangan",
   "pair_mobile.generating_button": "Nggawe…",
-  "pair_mobile.intro": "Sambungake Easy-Post Mobile Companion kanggo nglacak lan ngatur pengiriman saka telpon. Aplikasi seluler bakal enggal rawuh ing App Store lan Google Play; kode sing digawe ing kene bakal dipasangake sanalika wis kasedhiya.",
+  "pair_mobile.intro": "Sambungake Easy-Post Mobile Companion kanggo nglacak lan ngatur kiriman saka telpon. Kasedhiya ing App Store kanggo iPhone, edisi Android lagi diuji ing Google Play. Gawe kode pasangan ing ngisor kanggo nyambung.",
   "pair_mobile.needs_key": "Tambahake kunci API EasyPost produksi ing Setelan kanggo masang companion seluler.",
   "pair_mobile.needs_production": "Pemasangan mbutuhake versi produksi. Aktifake lisensi produksi kanggo nggunakake companion seluler.",
   "pair_mobile.qr_group": "Pindai kanggo masang",

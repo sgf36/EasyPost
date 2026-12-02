@@ -570,7 +570,7 @@
   "pair_mobile.expiry_note": "Este código é válido por dez minutos e pode ser usado uma vez.",
   "pair_mobile.generate_button": "Gerar código de pareamento",
   "pair_mobile.generating_button": "Gerando…",
-  "pair_mobile.intro": "Conecte o Easy-Post Mobile Companion para acompanhar e gerenciar remessas a partir de um telefone. Os aplicativos móveis chegarão em breve à App Store e ao Google Play; um código gerado aqui será pareado assim que estiverem disponíveis.",
+  "pair_mobile.intro": "Conecte o Easy-Post Mobile Companion para acompanhar e gerenciar remessas a partir de um telefone. Na App Store para iPhone, com a edição Android em teste no Google Play. Gere um código de pareamento abaixo para conectar.",
   "pair_mobile.needs_key": "Adicione uma chave de API de produção da EasyPost em Configurações para parear o aplicativo complementar móvel.",
   "pair_mobile.needs_production": "O pareamento requer a versão de produção. Ative uma licença de produção para usar o aplicativo complementar móvel.",
   "pair_mobile.qr_group": "Digitalizar para parear",

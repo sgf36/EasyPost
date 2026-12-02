@@ -570,7 +570,7 @@
   "pair_mobile.expiry_note": "Tento kód je platný deset minut a lze jej použít jednou.",
   "pair_mobile.generate_button": "Vygenerovat párovací kód",
   "pair_mobile.generating_button": "Generuje se…",
-  "pair_mobile.intro": "Připojte Easy-Post Mobile Companion a sledujte a spravujte zásilky z telefonu. Mobilní aplikace budou brzy k dispozici v App Store a Google Play; kód vygenerovaný zde se spáruje, jakmile budou dostupné.",
+  "pair_mobile.intro": "Připojte Easy-Post Mobile Companion pro sledování a správu zásilek z telefonu. K dispozici v App Store pro iPhone, s Android edicí v testování na Google Play. Vygenerujte párovací kód níže pro připojení.",
   "pair_mobile.needs_key": "Přidejte produkční API klíč EasyPost v Nastavení, abyste mohli spárovat mobilního companiona.",
   "pair_mobile.needs_production": "Párování vyžaduje produkční verzi. Aktivujte produkční licenci pro použití mobilního companiona.",
   "pair_mobile.qr_group": "Naskenováním spárujete",

@@ -570,7 +570,7 @@
   "pair_mobile.expiry_note": "यह कोड दस मिनट के लिए मान्य है और इसे एक बार उपयोग किया जा सकता है।",
   "pair_mobile.generate_button": "जोड़ी कोड जनरेट करें",
   "pair_mobile.generating_button": "जनरेट हो रहा है…",
-  "pair_mobile.intro": "फ़ोन से शिपमेंट को ट्रैक और प्रबंधित करने के लिए Easy-Post Mobile Companion को कनेक्ट करें। मोबाइल ऐप जल्द ही App Store और Google Play पर आ रहे हैं; यहां जनरेट किया गया कोड उनके उपलब्ध होते ही जोड़ा जा सकेगा।",
+  "pair_mobile.intro": "फ़ोन से शिपमेंट ट्रैक और प्रबंधित करने के लिए Easy-Post Mobile Companion कनेक्ट करें। iPhone के लिए App Store पर उपलब्ध, Android संस्करण Google Play पर परीक्षण में है। कनेक्ट करने के लिए नीचे एक पेयरिंग कोड जनरेट करें।",
   "pair_mobile.needs_key": "मोबाइल कम्पैनियन को जोड़ने के लिए सेटिंग्स के तहत एक प्रोडक्शन EasyPost API कुंजी जोड़ें।",
   "pair_mobile.needs_production": "जोड़ने के लिए प्रोडक्शन संस्करण आवश्यक है। मोबाइल कम्पैनियन का उपयोग करने के लिए प्रोडक्शन लाइसेंस सक्रिय करें।",
   "pair_mobile.qr_group": "जोड़ने के लिए स्कैन करें",

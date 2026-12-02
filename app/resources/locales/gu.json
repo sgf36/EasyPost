@@ -570,7 +570,7 @@
   "pair_mobile.expiry_note": "આ કોડ દસ મિનિટ માટે માન્ય છે અને એક વાર ઉપયોગમાં લઈ શકાય છે.",
   "pair_mobile.generate_button": "જોડાણ કોડ જનરેટ કરો",
   "pair_mobile.generating_button": "જનરેટ થઈ રહ્યું છે…",
-  "pair_mobile.intro": "ફોન પરથી શિપમેન્ટ ટ્રૅક અને મેનેજ કરવા માટે Easy-Post Mobile Companion ને કનેક્ટ કરો. મોબાઇલ એપ્સ ટૂંક સમયમાં App Store અને Google Play પર આવી રહી છે; અહીં જનરેટ કરેલો કોડ તે ઉપલબ્ધ થતાં જ જોડાઈ જશે.",
+  "pair_mobile.intro": "ફોન પરથી શિપમેન્ટ ટ્રેક અને મેનેજ કરવા Easy-Post Mobile Companion કનેક્ટ કરો. iPhone માટે App Store પર ઉપલબ્ધ, Android એડિશન Google Play પર ટેસ્ટિંગમાં છે. કનેક્ટ કરવા નીચે પેરિંગ કોડ જનરેટ કરો.",
   "pair_mobile.needs_key": "મોબાઇલ કમ્પેનિયનને જોડવા માટે સેટિંગ્સ હેઠળ પ્રોડક્શન EasyPost API કી ઉમેરો.",
   "pair_mobile.needs_production": "જોડાણ માટે પ્રોડક્શન વર્ઝન જરૂરી છે. મોબાઇલ કમ્પેનિયનનો ઉપયોગ કરવા માટે પ્રોડક્શન લાયસન્સ સક્રિય કરો.",
   "pair_mobile.qr_group": "જોડવા માટે સ્કેન કરો",

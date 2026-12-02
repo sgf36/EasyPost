@@ -570,7 +570,7 @@
   "pair_mobile.expiry_note": "Msimbo huu ni halali kwa dakika kumi na unaweza kutumika mara moja tu.",
   "pair_mobile.generate_button": "Zalisha msimbo wa kuoanisha",
   "pair_mobile.generating_button": "Inazalisha…",
-  "pair_mobile.intro": "Unganisha Easy-Post Mobile Companion ili kufuatilia na kudhibiti shehena kutoka kwa simu. Programu za simu zitapatikana hivi karibuni kwenye App Store na Google Play; msimbo utakaozalishwa hapa utaoanishwa mara tu zitakapopatikana.",
+  "pair_mobile.intro": "Unganisha Easy-Post Mobile Companion ili kufuatilia na kusimamia usafirishaji kutoka kwenye simu. Inapatikana kwenye App Store kwa iPhone, toleo la Android linajaribiwa kwenye Google Play. Tengeneza msimbo wa kuunganisha hapa chini ili kuunganisha.",
   "pair_mobile.needs_key": "Ongeza ufunguo wa API wa EasyPost wa uzalishaji chini ya Mipangilio ili kuoanisha programu shirikishi ya simu.",
   "pair_mobile.needs_production": "Kuoanisha kunahitaji toleo la uzalishaji. Amilisha leseni ya uzalishaji ili kutumia programu shirikishi ya simu.",
   "pair_mobile.qr_group": "Changanua ili kuoanisha",

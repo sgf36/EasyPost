@@ -570,7 +570,7 @@
   "pair_mobile.expiry_note": "このコードの有効期限は10分で、1回のみ使用できます。",
   "pair_mobile.generate_button": "ペアリングコードを生成",
   "pair_mobile.generating_button": "生成中…",
-  "pair_mobile.intro": "Easy-Post Mobile Companionを接続すると、電話から配送状況を追跡・管理できます。モバイルアプリはまもなくApp StoreとGoogle Playに登場します。ここで生成したコードは、提供され次第ペアリングに使用できます。",
+  "pair_mobile.intro": "Easy-Post Mobile Companionを接続して、電話から配送状況を追跡・管理できます。iPhoneはApp Storeで提供中、Android版はGoogle Playでテスト中です。接続するには、下のペアリングコードを生成してください。",
   "pair_mobile.needs_key": "モバイルコンパニオンとペアリングするには、設定で本番用EasyPost APIキーを追加してください。",
   "pair_mobile.needs_production": "ペアリングには本番バージョンが必要です。モバイルコンパニオンを使用するには、本番ライセンスを有効化してください。",
   "pair_mobile.qr_group": "スキャンしてペアリング",

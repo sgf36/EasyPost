@@ -570,7 +570,7 @@
   "pair_mobile.expiry_note": "Mã này có hiệu lực trong mười phút và chỉ có thể sử dụng một lần.",
   "pair_mobile.generate_button": "Tạo mã ghép nối",
   "pair_mobile.generating_button": "Đang tạo…",
-  "pair_mobile.intro": "Kết nối Easy-Post Mobile Companion để theo dõi và quản lý các lô hàng từ điện thoại. Các ứng dụng di động sắp ra mắt trên App Store và Google Play; mã được tạo tại đây sẽ ghép nối ngay khi ứng dụng khả dụng.",
+  "pair_mobile.intro": "Kết nối Easy-Post Mobile Companion để theo dõi và quản lý lô hàng từ điện thoại. Có trên App Store cho iPhone, phiên bản Android đang được thử nghiệm trên Google Play. Tạo mã ghép nối bên dưới để kết nối.",
   "pair_mobile.needs_key": "Thêm khóa API EasyPost bản chính thức trong mục Cài đặt để ghép nối ứng dụng đồng hành trên di động.",
   "pair_mobile.needs_production": "Việc ghép nối yêu cầu phiên bản chính thức. Kích hoạt giấy phép bản chính thức để sử dụng ứng dụng đồng hành trên di động.",
   "pair_mobile.qr_group": "Quét để ghép nối",

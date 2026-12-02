@@ -570,7 +570,7 @@
   "pair_mobile.expiry_note": "این کد به مدت ده دقیقه معتبر است و فقط یک‌بار قابل استفاده است.",
   "pair_mobile.generate_button": "تولید کد جفت‌سازی",
   "pair_mobile.generating_button": "در حال تولید…",
-  "pair_mobile.intro": "برای ردیابی و مدیریت مرسولات از طریق تلفن، به Easy-Post Mobile Companion متصل شوید. برنامه‌های موبایل به‌زودی در App Store و Google Play در دسترس قرار می‌گیرند؛ کدی که اینجا تولید می‌شود به محض در دسترس بودن آن‌ها جفت خواهد شد.",
+  "pair_mobile.intro": "Easy-Post Mobile Companion را برای ردیابی و مدیریت محموله‌ها از طریق تلفن متصل کنید. در App Store برای iPhone موجود است، نسخه Android در حال آزمایش روی Google Play است. برای اتصال، یک کد جفت‌سازی در زیر ایجاد کنید.",
   "pair_mobile.needs_key": "برای جفت‌سازی همراه موبایل، یک کلید API تولید EasyPost در بخش تنظیمات اضافه کنید.",
   "pair_mobile.needs_production": "جفت‌سازی به نسخه تولید نیاز دارد. برای استفاده از همراه موبایل، یک مجوز تولید فعال کنید.",
   "pair_mobile.qr_group": "برای جفت‌سازی اسکن کنید",

@@ -570,7 +570,7 @@
   "pair_mobile.expiry_note": "This code is valid for ten minutes and can be used once.",
   "pair_mobile.generate_button": "Generate pairing code",
   "pair_mobile.generating_button": "Generating…",
-  "pair_mobile.intro": "Connect the Easy-Post Mobile Companion to track and manage shipments from a phone. The mobile apps are arriving soon on the App Store and Google Play; a code generated here will pair as soon as they are available.",
+  "pair_mobile.intro": "Connect the Easy-Post Mobile Companion to track and manage shipments from a phone. On the App Store for iPhone, with the Android edition in testing on Google Play. Generate a pairing code below to connect.",
   "pair_mobile.needs_key": "Add a production EasyPost API key under Settings to pair the mobile companion.",
   "pair_mobile.needs_production": "Pairing requires the production version. Activate a production licence to use the mobile companion.",
   "pair_mobile.qr_group": "Scan to pair",

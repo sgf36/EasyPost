@@ -570,7 +570,7 @@
   "pair_mobile.expiry_note": "Le khodi isebenza imizuzu eyishumi futhi ingasetshenziswa kanye kuphela.",
   "pair_mobile.generate_button": "Khiqiza ikhodi yokubhangqa",
   "pair_mobile.generating_button": "Iyakhiqizwa…",
-  "pair_mobile.intro": "Xhuma i-Easy-Post Mobile Companion ukuze ulandelele futhi uphathe izithuthwa usebenzisa ifoni. Izinhlelo zokusebenza zeselula zizofika maduze ku-App Store nakuGoogle Play; ikhodi ekhiqizwe lapha izobhangqana ngokushesha lapho sezitholakala.",
+  "pair_mobile.intro": "Xhuma i-Easy-Post Mobile Companion ukuze ulandele futhi uphathe ukuthunyelwa kwezinto ngefoni. Itholakala ku-App Store ye-iPhone, uhlelo lwe-Android lusesigabeni sokuhlolwa ku-Google Play. Khiqiza ikhodi yokuxhuma ngezansi ukuze uxhume.",
   "pair_mobile.needs_key": "Engeza ukhiye we-EasyPost API wokusebenza ngempela ngaphansi kwezinga elithi Izilungiselelo ukuze ubhangqe i-mobile companion.",
   "pair_mobile.needs_production": "Ukubhangqa kudinga inguqulo yokusebenza ngempela. Yenza umvumo wokusebenza ngempela ube sebenza ukuze usebenzise i-mobile companion.",
   "pair_mobile.qr_group": "Skena ukuze ubhangqe",

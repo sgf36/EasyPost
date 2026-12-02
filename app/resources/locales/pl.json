@@ -570,7 +570,7 @@
   "pair_mobile.expiry_note": "Ten kod jest ważny przez dziesięć minut i można go użyć jednorazowo.",
   "pair_mobile.generate_button": "Wygeneruj kod parowania",
   "pair_mobile.generating_button": "Generowanie…",
-  "pair_mobile.intro": "Połącz aplikację Easy-Post Mobile Companion, aby śledzić przesyłki i zarządzać nimi z telefonu. Aplikacje mobilne pojawią się wkrótce w App Store i Google Play; kod wygenerowany tutaj sparuje się, gdy tylko staną się dostępne.",
+  "pair_mobile.intro": "Połącz Easy-Post Mobile Companion, aby śledzić przesyłki i zarządzać nimi z telefonu. Dostępne w App Store dla iPhone'a, z wydaniem na Androida w fazie testów w Google Play. Wygeneruj poniżej kod parowania, aby się połączyć.",
   "pair_mobile.needs_key": "Dodaj produkcyjny klucz API EasyPost w Ustawieniach, aby sparować aplikację mobilną.",
   "pair_mobile.needs_production": "Parowanie wymaga wersji produkcyjnej. Aktywuj licencję produkcyjną, aby korzystać z aplikacji towarzyszącej na telefonie.",
   "pair_mobile.qr_group": "Zeskanuj, aby sparować",

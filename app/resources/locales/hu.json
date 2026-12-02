@@ -570,7 +570,7 @@
   "pair_mobile.expiry_note": "Ez a kód tíz percig érvényes, és egyszer használható fel.",
   "pair_mobile.generate_button": "Párosítási kód létrehozása",
   "pair_mobile.generating_button": "Létrehozás…",
-  "pair_mobile.intro": "Csatlakoztassa az Easy-Post Mobile Companion alkalmazást a szállítmányok telefonról történő nyomon követéséhez és kezeléséhez. A mobilalkalmazások hamarosan elérhetők lesznek az App Store-ban és a Google Play-en; az itt létrehozott kód azonnal párosítható lesz, amint elérhetővé válnak.",
+  "pair_mobile.intro": "Csatlakoztassa az Easy-Post Mobile Companion-t a küldemények nyomon követéséhez és kezeléséhez telefonról. iPhone-ra az App Store-ban érhető el, az Android kiadás tesztelés alatt áll a Google Playen. Hozzon létre egy párosítási kódot az alábbiakban a csatlakozáshoz.",
   "pair_mobile.needs_key": "Adjon hozzá egy éles EasyPost API-kulcsot a Beállítások alatt a mobil kísérő párosításához.",
   "pair_mobile.needs_production": "A párosításhoz éles verzió szükséges. Aktiváljon éles licencet a mobil kísérő használatához.",
   "pair_mobile.qr_group": "Beolvasás a párosításhoz",
