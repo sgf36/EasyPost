@@ -98,6 +98,8 @@ class HistoryView(QWidget):
             header.setSectionResizeMode(index, QHeaderView.ResizeMode.ResizeToContents)
         for index in (1, 3):
             header.setSectionResizeMode(index, QHeaderView.ResizeMode.Stretch)
+        header.setSectionResizeMode(len(_COLUMN_KEYS) - 1, QHeaderView.ResizeMode.Fixed)
+        self._table.setWordWrap(False)
         self._table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         # Multi-select purchased shipments to combine their labels onto one sheet.
         self._table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
@@ -142,22 +144,17 @@ class HistoryView(QWidget):
         records = list_shipments()
         self._records = records
         self._table.setRowCount(len(records))
+        actions_width = 0
+        actions_height = 0
         for row, rec in enumerate(records):
             values = [
                 rec.tracking_code or "",
                 rec.to_address or "",
-                # These four were the raw API fields: the Carrier column read
-                # "RoyalMailV3", Service read "RoyalMail2ndClass" and Status
-                # read "purchased", all on a published store screenshot.
                 display_carrier(rec.carrier or ""),
                 display_service(rec.service or ""),
                 format_money(rec.rate_amount, rec.rate_currency) if rec.rate_amount else "",
                 display_status(rec.status),
                 "✓" if rec.scan_form_id else "—",
-                # Insurance is always US dollars whatever the shipment is priced
-                # in (see services/insurance.py), so this column cannot borrow
-                # the rate's currency — and a bare figure beside "3.85 GBP" in
-                # the column before it reads as the same currency.
                 format_money(rec.insured_amount, INSURANCE_CURRENCY)
                 if rec.insured_amount else "—",
                 display_status(rec.refund_status, blank="—"),
@@ -192,6 +189,15 @@ class HistoryView(QWidget):
                 actions_layout.addWidget(check_btn)
 
             self._table.setCellWidget(row, len(_COLUMN_KEYS) - 1, actions)
+            actions.adjustSize()
+            actions_width = max(actions_width, actions.sizeHint().width())
+            actions_height = max(actions_height, actions.sizeHint().height())
+
+        if records:
+            self._table.setColumnWidth(len(_COLUMN_KEYS) - 1, actions_width + 12)
+            row_height = actions_height + 10
+            for row in range(len(records)):
+                self._table.setRowHeight(row, row_height)
 
     def _on_insure_clicked(self, shipment_id: str) -> None:
         amount, ok = QInputDialog.getText(

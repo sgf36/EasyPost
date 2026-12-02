@@ -15,6 +15,8 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QMessageBox,
     QPushButton,
+    QSizePolicy,
+    QSplitter,
     QTableWidget,
     QTableWidgetItem,
     QVBoxLayout,
@@ -63,8 +65,18 @@ class AddressBookView(QWidget):
         layout = QVBoxLayout(self)
         layout.addWidget(QLabel(f"<h2>{tr('address_book.title')}</h2>"))
 
-        layout.addWidget(self._build_form_group())
-        layout.addWidget(self._build_table_group(), stretch=1)
+        splitter = QSplitter(Qt.Orientation.Vertical)
+        form_group = self._build_form_group()
+        form_group.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Maximum)
+        splitter.addWidget(form_group)
+        table_group = self._build_table_group()
+        splitter.addWidget(table_group)
+        splitter.setStretchFactor(0, 0)
+        splitter.setStretchFactor(1, 1)
+        splitter.setCollapsible(0, True)
+        splitter.setCollapsible(1, False)
+        table_group.setMinimumHeight(180)
+        layout.addWidget(splitter, stretch=1)
 
         self.refresh_table()
 
