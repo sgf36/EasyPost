@@ -141,9 +141,12 @@ def find_or_create_version(client: ASCClient, app_id: str, version: str) -> str:
             "WAITING_FOR_REVIEW",
             "IN_REVIEW",
             "READY_FOR_SALE",
+            "PENDING_DEVELOPER_RELEASE",
+            "READY_FOR_DISTRIBUTION",
         ):
             print(f"  Found version {version} in state {state} ({v['id']})")
             return v["id"]
+        print(f"  Skipping version {version} in state {state} ({v['id']})")
 
     print(f"  Creating new version {version}...")
     body = {
@@ -163,16 +166,31 @@ def find_or_create_version(client: ASCClient, app_id: str, version: str) -> str:
     except requests.exceptions.HTTPError as e:
         if e.response is not None and e.response.status_code == 409:
             print(f"  Version {version} already exists (409 Conflict), reusing...")
-            data = client.get(
-                f"/apps/{app_id}/appStoreVersions",
-                **{
-                    "filter[versionString]": version,
-                    "filter[platform]": PLATFORM,
-                },
-            )
+            for attempt in range(3):
+                if attempt:
+                    time.sleep(2)
+                    print(f"  Retry {attempt}/2...")
+                data = client.get(
+                    f"/apps/{app_id}/appStoreVersions",
+                    **{
+                        "filter[versionString]": version,
+                        "filter[platform]": PLATFORM,
+                    },
+                )
+                for v in data["data"]:
+                    print(f"  Found existing version in state {v['attributes']['appStoreState']} ({v['id']})")
+                    return v["id"]
+            # Filtered query failed — try unfiltered as a last resort
+            print("  Filtered query returned nothing, scanning all versions...")
+            data = client.get(f"/apps/{app_id}/appStoreVersions")
             for v in data["data"]:
-                print(f"  Found existing version in state {v['attributes']['appStoreState']} ({v['id']})")
-                return v["id"]
+                vs = v["attributes"]["versionString"]
+                pl = v["attributes"]["platform"]
+                st = v["attributes"]["appStoreState"]
+                print(f"    {vs} ({pl}) — {st} [{v['id']}]")
+                if vs == version and pl == PLATFORM:
+                    print(f"  Matched via unfiltered scan")
+                    return v["id"]
             raise RuntimeError(f"409 Conflict but no version {version} found") from e
         raise
     version_id = result["data"]["id"]
