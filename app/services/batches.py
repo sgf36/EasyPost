@@ -141,6 +141,23 @@ def carrier_choices() -> list[str]:
     ]
 
 
+def service_choices() -> list[str]:
+    """Service dropdown labels for the xlsx template.
+
+    Returns "code — Human Readable" pairs grouped by carrier, stripped back to
+    the bare code at import by :func:`carrier_code_from_choice` (same contract).
+    """
+    seen: set[str] = set()
+    choices: list[str] = []
+    for code in all_carrier_codes():
+        for svc in service_levels_for_carrier(code):
+            label = f"{svc.name} — {svc.human_readable}" if svc.human_readable else svc.name
+            if label not in seen:
+                seen.add(label)
+                choices.append(label)
+    return choices
+
+
 def service_reference_rows() -> list[tuple[str, str, str]]:
     """(carrier_code, service_code, human_readable) for the xlsx reference sheet.
 
@@ -180,16 +197,16 @@ def write_xlsx_template(
     path: str,
     package_choices: Optional[list[str]] = None,
     carrier_dropdown: Optional[list[str]] = None,
+    service_dropdown: Optional[list[str]] = None,
     service_ref: Optional[list[tuple[str, str, str]]] = None,
 ) -> None:
     """Write the batch template as an Excel workbook with dropdowns.
 
     ``package_choices`` populates a data-validation list on the
-    ``predefined_package`` column. ``carrier_dropdown`` does the same for the
-    ``carrier`` column (labels like "RoyalMailV3 — Royal Mail V3").
-    ``service_ref`` writes a visible reference sheet mapping carrier → service
-    code → human-readable name, since a flat dropdown of thousands of services
-    is unusable.
+    ``predefined_package`` column. ``carrier_dropdown`` and
+    ``service_dropdown`` do the same for the ``carrier`` and ``service``
+    columns. ``service_ref`` writes a visible reference sheet mapping
+    carrier → service code → human-readable name for cross-reference.
     """
     from openpyxl import Workbook
     from openpyxl.utils import get_column_letter
@@ -231,6 +248,7 @@ def write_xlsx_template(
     add_dropdown("Countries", "to_country", COUNTRY_CHOICES)
     add_dropdown("OriginCountries", "customs_origin_country", COUNTRY_CHOICES)
     add_dropdown("Carriers", "carrier", carrier_dropdown or [])
+    add_dropdown("Services", "service", service_dropdown or [])
 
     if service_ref:
         ref_ws = wb.create_sheet("Service Reference")

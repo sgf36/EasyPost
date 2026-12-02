@@ -335,6 +335,23 @@ def test_xlsx_template_has_carrier_dropdown(tmp_path):
     assert listed == carriers
 
 
+def test_xlsx_template_has_service_dropdown(tmp_path):
+    path = tmp_path / "template.xlsx"
+    services = ["RoyalMail1stClass — 1st Class", "RoyalMail2ndClass — 2nd Class"]
+    write_xlsx_template(str(path), service_dropdown=services)
+
+    wb = load_workbook(str(path))
+    service_dvs = [
+        dv for dv in wb["Recipients"].data_validations.dataValidation
+        if "Services" in dv.formula1
+    ]
+    assert len(service_dvs) == 1
+    opts = wb["Services"]
+    assert opts.sheet_state == "hidden"
+    listed = [row[0].value for row in opts.iter_rows(min_row=2)]
+    assert listed == services
+
+
 def test_xlsx_template_has_service_reference_sheet(tmp_path):
     path = tmp_path / "template.xlsx"
     ref = [
