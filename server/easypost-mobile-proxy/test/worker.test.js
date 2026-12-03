@@ -149,9 +149,9 @@ const phoneHeaders = (p) => ({ authorization: p.authorization, "x-ep-kek": p.kek
 // ---- allow-list -----------------------------------------------------------
 
 describe("allow-list", () => {
-  // Every call Easy-Post Mobile Companion 1.3.0 makes through the proxy, from
+  // Every call Easy-Post Mobile Companion 1.4.0 makes through the proxy, from
   // lib/services/proxy_client.dart in sgf36/Easy-Post-Mobile-Companion:
-  // five paged collection GETs and cancelling a pickup. If the app gains a
+  // six paged collection GETs and cancelling a pickup. If the app gains a
   // call, it has to be added here and to ALLOW in the same change.
   const APP_CALLS = [
     ["GET", "/trackers?page_size=100"],
@@ -159,6 +159,7 @@ describe("allow-list", () => {
     ["GET", "/insurances?page_size=100"],
     ["GET", "/claims?page_size=100"],
     ["GET", "/pickups?page_size=100"],
+    ["GET", "/scan_forms?page_size=100"],
     ["POST", "/pickups/pickup_123/cancel"],
   ];
 
@@ -173,6 +174,8 @@ describe("allow-list", () => {
     ["POST", "/shipments/shp_1/buy"], // control: always refused
     ["POST", "/shipments/shp_1/refund"], // the app never requests refunds
     ["POST", "/refunds"],
+    ["POST", "/scan_forms"], // the app only lists manifests
+    ["GET", "/scan_forms/sf_1"],
     ["GET", "/trackers/trk_1"], // the app never fetches a single object
     ["GET", "/api_keys"],
     ["DELETE", "/pickups/pickup_123"],
