@@ -56,7 +56,7 @@
 <section class="legal">
   <div class="wrap prose">
     <h1>Mobile privacy policy</h1>
-    <p class="updated">Last updated 14 August 2026</p>
+    <p class="updated">Last updated 3 December 2026</p>
 
     <p>This policy covers the <strong>Easy-Post Mobile Companion</strong> apps for iOS and Android. It sits alongside the <a href="privacy.html">Easy-Post Desktop privacy policy</a>. The data controller is <strong>Spencer Fields</strong>, a sole trader established in the United Kingdom, at Lytchett House, 13 Freeland Park, Wareham Road, Lytchett Matravers, Poole, BH16 6FA, contactable at <a href="mailto:Apps@spencerfields.com">Apps@spencerfields.com</a>.</p>
 
@@ -69,7 +69,8 @@
     <h2>What is transmitted, and to whom</h2>
     <ul>
       <li><strong>EasyPost</strong> — to show tracking and to perform the actions offered in the app, requests are sent through the Supplier's proxy to EasyPost, using the paired account's own key. This is the same account the desktop application already uses.</li>
-      <li><strong>Map locations</strong> — to place approximate pins on the journey map, the city and region names contained in a shipment's scan history are sent to OpenStreetMap's public geocoding service. No account identifier, no key and no personal contact detail is included.</li>
+      <li><strong>Map locations</strong> — to place approximate pins on the journey map, the city and region names contained in a shipment's scan history are sent to OpenStreetMap's public geocoding service. From version 1.4.0, when a parcel has been delivered, the street, town, region, postcode and country it was addressed to are also sent to the phone's own geocoding service (Apple's on iPhone, Google's on Android) so that the delivery can be placed on the map. The map itself is provided by Apple, Google or OpenStreetMap, which receive the area being viewed. The recipient's name, company, telephone number and email address are not sent, and neither is any account identifier or key.</li>
+      <li><strong>Delivery pictures and tracking pages</strong> — from version 1.4.0, proof-of-delivery pictures, where the carrier and EasyPost provide them, are downloaded directly from the web address EasyPost supplies. Opening a carrier's tracking page sends the tracking number to that carrier, or opens EasyPost's own page for the parcel.</li>
       <li><strong>Push notifications (when offered)</strong> — a device notification token may be registered with the Supplier's backend and with Apple Push Notification service or Firebase Cloud Messaging, solely to deliver tracking updates. This is used for no other purpose.</li>
     </ul>
 
