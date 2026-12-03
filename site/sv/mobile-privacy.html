@@ -52,7 +52,7 @@
 <section class="legal">
   <div class="wrap prose">
     <h1>Integritetspolicy för mobilen</h1>
-    <p class="updated">Senast uppdaterad 14 augusti 2026</p>
+    <p class="updated">Senast uppdaterad 3 december 2026</p>
 
     <p>Denna policy gäller apparna <strong>Easy-Post Mobile Companion</strong> för iOS och Android. Den kompletterar <a href="privacy.html">integritetspolicyn för Easy-Post Desktop</a>. Personuppgiftsansvarig är <strong>Spencer Fields</strong>, en enskild näringsidkare etablerad i Storbritannien, på Lytchett House, 13 Freeland Park, Wareham Road, Lytchett Matravers, Poole, BH16 6FA, som kan kontaktas på <a href="mailto:Apps@spencerfields.com">Apps@spencerfields.com</a>.</p>
 
@@ -65,7 +65,8 @@
     <h2>Vad som överförs, och till vem</h2>
     <ul>
       <li><strong>EasyPost</strong> — för att visa spårning och utföra de åtgärder som erbjuds i appen skickas förfrågningar via leverantörens proxy till EasyPost, med hjälp av det sammankopplade kontots egen nyckel. Det är samma konto som skrivbordsprogrammet redan använder.</li>
-      <li><strong>Kartplatser</strong> — för att placera ungefärliga markeringar på resekartan skickas stads- och regionnamnen från en försändelses skanningshistorik till OpenStreetMaps allmänna geokodningstjänst. Ingen kontoidentifierare, ingen nyckel och inga personliga kontaktuppgifter ingår.</li>
+      <li><strong>Kartplatser</strong> — för att placera ungefärliga markeringar på resekartan skickas stads- och regionnamnen från en försändelses skanningshistorik till OpenStreetMaps allmänna geokodningstjänst. Från version 1.4.0 skickas även gatan, orten, regionen, postnumret och landet som ett levererat paket var adresserat till till telefonens geokodningstjänst (Apple på iPhone, Google på Android) så att leveransen kan visas på kartan. Kartan tillhandahålls av Apple, Google eller OpenStreetMap, som får veta vilket område som visas. Mottagarens namn, företag, telefonnummer och e-postadress skickas inte, och inte heller någon kontoidentifierare eller nyckel.</li>
+      <li><strong>Leveransbilder och spårningssidor</strong> — från version 1.4.0 hämtas leveransbevisbilder, när transportören och EasyPost tillhandahåller dem, direkt från den webbadress som EasyPost anger. När en transportörs spårningssida öppnas skickas spårningsnumret till transportören, eller så öppnas EasyPosts sida för paketet.</li>
       <li><strong>Push-notiser (när det erbjuds)</strong> — en enhetsnotistoken kan registreras hos leverantörens backend och hos Apple Push Notification service eller Firebase Cloud Messaging, enbart för att leverera spårningsuppdateringar. Detta används inte för något annat ändamål.</li>
     </ul>
 
