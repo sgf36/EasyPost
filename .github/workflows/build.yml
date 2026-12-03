@@ -37,6 +37,43 @@ on:
         default: false
 
 jobs:
+  # The build runs on the newest macOS, so this is what shows the app still
+  # works on an older one.
+  tests-macos-15:
+    if: ${{ github.event.inputs.screenshots_only != 'true' }}
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements-dev.txt
+      - name: Run tests
+        shell: bash
+        run: |
+          # PySide6/Qt can segfault during process-exit cleanup on macOS CI
+          # runners ("QObject: shared QObject was deleted directly", SIGSEGV
+          # exit 139) AFTER every test has already passed. The segfault exit
+          # code replaces pytest's own exit code, making a green run red.
+          #
+          # --junitxml is flushed before cleanup runs, so the XML captures
+          # the real result. The || true prevents the crash from failing the
+          # step; the Python check reads the XML and exits 1 only when tests
+          # actually failed. An incomplete XML (mid-run crash) fails the parse
+          # and exits 1, so real crashes are not masked.
+          python -m pytest tests/ -v --junitxml=test-results.xml || true
+          python -c "
+          import xml.etree.ElementTree as ET, sys
+          tree = ET.parse('test-results.xml')
+          suite = tree.find('.//testsuite')
+          failures = int(suite.attrib.get('failures', 0))
+          errors = int(suite.attrib.get('errors', 0))
+          if failures + errors:
+              sys.exit(1)
+          "
+
   # A dispatch aimed at screenshots must not run the build matrix. That matrix
   # signs, notarizes and uploads a Mac App Store package, so every dispatch mints
   # a build off github.run_number — capturing seven locales would have burned
@@ -149,6 +186,10 @@ jobs:
       - name: Verify variant flags survived packaging (macOS)
         if: matrix.os == 'macos-latest'
         run: bash packaging/verify_variant_flags.sh dist/EasyPostDesktop.app
+
+      - name: Verify the declared minimum macOS
+        if: matrix.os == 'macos-latest'
+        run: bash packaging/verify_macos_minimum.sh dist/EasyPostDesktop.app
 
       # Never on a pull request. Notarization is a paid round-trip to Apple that
       # tells a reviewer nothing a plain build does not, and the Windows signing
