@@ -473,7 +473,7 @@ const EASY_POST_FACTS = `- Easy-Post Desktop is an independent, open-source desk
 - The licence key is emailed immediately after purchase to the address used at checkout; if it is missing, check the spam folder. The Microsoft Store version needs no licence key.
 - Each licence covers a set number of computers; the first run on a machine claims a place. A machine can be released from Settings, or from a new machine; a computer not seen for six months releases its place automatically.
 - The Windows direct download shows a SmartScreen "Windows protected your PC" warning because it is not yet code-signed: click More info, then Run anyway. The Microsoft Store build is signed by Microsoft and shows no warning. The macOS build is signed and notarized by Apple.
-- Supported systems: Windows 10 version 1809 or later (64-bit), or macOS 12 or later (Apple Silicon or Intel). The interface is available in fifty languages.
+- Supported systems: Windows 10 version 1809 or later (64-bit), or macOS 14.4 or later (Apple Silicon only). The interface is available in fifty languages.
 - Downloads and checksums: https://easy-post.spencerfields.com/download.html . Full FAQ: https://easy-post.spencerfields.com/faq.html . Source code: https://github.com/sgf36/EasyPost .
 - The application stores data locally and has no analytics or telemetry; activation sends only a one-way fingerprint. Details: https://easy-post.spencerfields.com/privacy.html .
 - Contact: Apps@spencerfields.com or +44 20 8132 5790.`;

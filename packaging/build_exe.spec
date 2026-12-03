@@ -206,6 +206,10 @@ coll = COLLECT(
 # bundle on macOS. Meaningless on Windows (BUNDLE is a no-op there), so only
 # invoke it when actually building on macOS.
 if sys.platform == "darwin":
+    # The Mac App Store build takes its minimum from the same file.
+    import plistlib
+    with open(Path(SPECPATH) / "mas" / "Info.plist.additions", "rb") as fh:
+        minimum_macos = plistlib.load(fh)["LSMinimumSystemVersion"]
     app = BUNDLE(
         coll,
         name="EasyPostDesktop.app",
@@ -215,5 +219,6 @@ if sys.platform == "darwin":
             'NSPrincipalClass': 'NSApplication',
             'LSBackgroundOnly': False,
             'NSHighResolutionCapable': True,
+            'LSMinimumSystemVersion': minimum_macos,
         },
     )

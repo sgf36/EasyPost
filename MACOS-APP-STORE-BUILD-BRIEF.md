@@ -63,7 +63,7 @@ building the macOS twin of each:
 Run these and confirm before touching code:
 
 ```bash
-sw_vers                       # macOS 12+ expected
+sw_vers                       # macOS 14.4+ expected
 xcodebuild -version           # Xcode present (needed for signing/productbuild/StoreKit)
 xcrun --find productbuild     # part of the MAS packaging chain
 python3 --version             # 3.11+ (repo developed on 3.14)
@@ -313,7 +313,7 @@ usually work without it).
 
 `CFBundleIdentifier` (the registered id), `CFBundleShortVersionString`
 (align with the current app version — Windows is at `1.0.6.0`; use `1.0.6` for
-macOS), `LSMinimumSystemVersion` `12.0`, `LSApplicationCategoryType`
+macOS), `LSMinimumSystemVersion` `14.4`, `LSApplicationCategoryType`
 (`public.app-category.business` or `productivity`), and the usual bundle name/
 display-name keys.
 
