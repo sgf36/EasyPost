@@ -49,6 +49,7 @@ const ALLOW = [
   { method: "GET", re: /^\/insurances$/ },
   { method: "GET", re: /^\/pickups$/ },
   { method: "GET", re: /^\/claims$/ },
+  { method: "GET", re: /^\/scan_forms$/ },
   { method: "POST", re: /^\/pickups\/[^/]+\/cancel$/ },
 ];
 

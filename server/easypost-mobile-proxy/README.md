@@ -45,7 +45,7 @@ See `../../MOBILE-COMPANION-BUILD-BRIEF.md` for the full design.
 | `ANY /ep/*` | phone | scope-enforced proxy to EasyPost; headers `Authorization: Bearer <device_token>` + `X-EP-KEK: <kek>` |
 
 Allow-list (everything else → 403) is exactly what the mobile app calls:
-`GET /trackers`, `/shipments`, `/insurances`, `/pickups`, `/claims` (collections,
+`GET /trackers`, `/shipments`, `/insurances`, `/pickups`, `/claims`, `/scan_forms` (collections,
 paged by query string) and `POST /pickups/{id}/cancel`. **Nothing that spends
 money is reachable** — not labels, rates, insurance, pickups or claims — because
 a copied device credential can call any allowed route with curl, whatever the
