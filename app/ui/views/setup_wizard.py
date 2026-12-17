@@ -27,9 +27,10 @@ from app.config import MAS_BUILD, MODE_PRODUCTION, MODE_TEST
 from app.core.credential_store import Credentials, save_credentials
 from app.core.settings import load_settings, save_settings
 from app.i18n import SUPPORTED_LOCALES, is_rtl, tr
+from app.ui.layout import configure_form
 from app.ui.widgets.key_verification import FIELD_TEST, mark_field, verify_key_slots
 
-_CARD_MAX_WIDTH = 460
+_CARD_MAX_WIDTH = 520
 
 # Where someone without an EasyPost account gets one, and where an account
 # holder finds both keys. Kept out of the catalogues so a translation can never
@@ -139,8 +140,8 @@ class SetupWizard(QWidget):
             )
 
         self._form = QFormLayout()
+        configure_form(self._form)
         self._form.setSpacing(10)
-        self._form.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.ExpandingFieldsGrow)
         self._test_key_form_label = QLabel()
         self._prod_key_form_label = QLabel()
         self._form.addRow(self._test_key_form_label, self._test_key_input)

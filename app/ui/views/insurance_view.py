@@ -20,6 +20,7 @@ from app.services.insurance import (
     is_pending,
     validate_amount,
 )
+from app.ui.layout import configure_form, page_title
 from app.ui.widgets.async_worker import run_async
 from app.ui.widgets.carrier_combo import CarrierCombo
 from app.ui.widgets.purchase_confirm import confirm_if_production
@@ -31,7 +32,7 @@ class InsuranceView(QWidget):
         self._pending_task = None
 
         layout = QVBoxLayout(self)
-        layout.addWidget(QLabel(f"<h2>{tr('insurance.title')}</h2>"))
+        layout.addWidget(page_title(tr("insurance.title")))
         # 168 characters in English, 243 in German. Unwrapped, that single line
         # is the minimum width of the entire page.
         intro = QLabel(tr("insurance.intro_text"))
@@ -43,6 +44,7 @@ class InsuranceView(QWidget):
     def _build_form_group(self) -> QGroupBox:
         group = QGroupBox(tr("insurance.form_group_title"))
         form = QFormLayout()
+        configure_form(form)
 
         self._tracking_code_input = QLineEdit()
         # Same picker as Tracking, and typeable for the same reason: the

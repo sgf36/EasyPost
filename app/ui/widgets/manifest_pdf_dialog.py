@@ -9,7 +9,6 @@ from __future__ import annotations
 import tempfile
 from pathlib import Path
 
-from PySide6.QtCore import QSize
 from PySide6.QtPdf import QPdfDocument
 from PySide6.QtPdfWidgets import QPdfView
 from PySide6.QtWidgets import (
@@ -26,6 +25,7 @@ from PySide6.QtWidgets import (
 
 from app.i18n import tr
 from app.services.manifest_documents import combine_manifest_pdfs, urls_from_scan_forms
+from app.ui.layout import fit_widget_to_screen
 from app.ui.widgets.async_worker import run_async
 
 
@@ -41,8 +41,8 @@ class ManifestPdfDialog(QDialog):
     def __init__(self, urls: list[str], parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setWindowTitle(tr("manifests.pdf_title"))
-        self.resize(900, 720)
-        self.setMinimumSize(QSize(640, 480))
+        self.setSizeGripEnabled(True)
+        fit_widget_to_screen(self, 900, 720, min_w=640, min_h=480)
         self._urls = list(urls)
         self._pdf: bytes | None = None
         self._pages = 0

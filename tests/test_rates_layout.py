@@ -23,9 +23,11 @@ from PySide6.QtWidgets import QApplication, QLabel
 from app.core.settings import load_settings, save_settings
 from app.i18n import SUPPORTED_LOCALES, clear_cache
 
-# The page the view is given inside MainWindow: the window, less the fixed
-# 196px navigation sidebar and the view stack's 18px margins either side
-# (app/ui/main_window.py), less the mode banner's height.
+# The page the view is given inside MainWindow: the window, less the navigation
+# sidebar (196px minimum; longer labels can grow it to 280px) and the view
+# stack's 18px margins either side (app/ui/main_window.py), less the mode
+# banner's height. Rates are measured at the 196px floor; a wider sidebar
+# is covered by fit_nav_width tests.
 NAV_WIDTH, STACK_MARGINS, BANNER = 196, 36, 40
 WINDOWS = {"default 1100x720": (1100, 720), "minimum 880x600": (880, 600)}
 

@@ -9,7 +9,7 @@ from __future__ import annotations
 import tempfile
 from pathlib import Path
 
-from PySide6.QtCore import QSize, Qt
+from PySide6.QtCore import Qt
 from PySide6.QtGui import QPixmap
 from PySide6.QtPdf import QPdfDocument
 from PySide6.QtPdfWidgets import QPdfView
@@ -30,6 +30,7 @@ from PySide6.QtWidgets import (
 
 from app.i18n import tr
 from app.services.documents import DocumentBytes, load_document
+from app.ui.layout import fit_widget_to_screen
 from app.ui.widgets.async_worker import run_async
 
 _FILTERS = {
@@ -60,8 +61,8 @@ class DocumentDialog(QDialog):
     ) -> None:
         super().__init__(parent)
         self.setWindowTitle(tr("document.title"))
-        self.resize(880, 700)
-        self.setMinimumSize(QSize(520, 400))
+        self.setSizeGripEnabled(True)
+        fit_widget_to_screen(self, 880, 700, min_w=520, min_h=400)
         self._source = url_or_path
         self._file_type = file_type
         self._loaded: DocumentBytes | None = None

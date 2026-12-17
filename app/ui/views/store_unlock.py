@@ -68,7 +68,7 @@ def _store_tr(key: str) -> str:
     return tr(store_key(key))
 
 
-_CARD_MAX_WIDTH = 460
+_CARD_MAX_WIDTH = 520
 
 _CARD_STYLE = """
 QFrame#storeUnlockCard {

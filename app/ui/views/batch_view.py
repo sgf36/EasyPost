@@ -62,6 +62,7 @@ from app.services.batches import (
 from app.services.label_sheets import build_combined_labels
 from app.services.manifests import create_scan_forms_split, filter_manifestable, save_scan_form_locally
 from app.ui.open_file import open_label
+from app.ui.layout import configure_form, page_title, wrapping_label
 from app.ui.widgets.async_worker import run_async
 from app.ui.widgets.manifest_pdf_dialog import show_manifest_pdfs, urls_from_scan_forms
 from app.ui.widgets.print_sheet_dialog import PrintSheetDialog
@@ -114,7 +115,7 @@ class BatchView(QWidget):
         self._per_row_service_label.setVisible(False)
 
         layout = QVBoxLayout(self)
-        layout.addWidget(QLabel(f"<h2>{tr('batch_shipments.title')}</h2>"))
+        layout.addWidget(page_title(tr("batch_shipments.title")))
         layout.addWidget(self._build_import_group())
         layout.addWidget(self._build_preview_group(), stretch=1)
         layout.addWidget(self._build_customs_group())
@@ -168,7 +169,6 @@ class BatchView(QWidget):
 
     def _build_import_group(self) -> QGroupBox:
         group = QGroupBox(tr("batch_shipments.import_group_title"))
-        row = QHBoxLayout()
 
         self._from_combo = QComboBox()
         self._from_combo.setMinimumContentsLength(12)
@@ -194,11 +194,21 @@ class BatchView(QWidget):
         browse_btn = QPushButton(tr("batch_shipments.choose_csv_button"))
         browse_btn.clicked.connect(self._on_browse_csv)
 
-        row.addWidget(QLabel(tr("batch_shipments.ship_from_label")))
-        row.addWidget(self._from_combo, stretch=1)
-        row.addWidget(template_btn)
-        row.addWidget(browse_btn)
-        group.setLayout(row)
+        from_row = QHBoxLayout()
+        from_row.setContentsMargins(0, 0, 0, 0)
+        from_row.addWidget(QLabel(tr("batch_shipments.ship_from_label")))
+        from_row.addWidget(self._from_combo, stretch=1)
+        file_row = QHBoxLayout()
+        file_row.setContentsMargins(0, 0, 0, 0)
+        file_row.addWidget(template_btn)
+        file_row.addWidget(browse_btn)
+        file_row.addStretch(1)
+        stack = QVBoxLayout()
+        stack.setContentsMargins(0, 0, 0, 0)
+        stack.setSpacing(8)
+        stack.addLayout(from_row)
+        stack.addLayout(file_row)
+        group.setLayout(stack)
         return group
 
     def _build_preview_group(self) -> QGroupBox:
@@ -214,7 +224,7 @@ class BatchView(QWidget):
         self._preview_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
         self._preview_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
 
-        self._summary_label = QLabel(tr("batch_shipments.no_csv_loaded"))
+        self._summary_label = wrapping_label(tr("batch_shipments.no_csv_loaded"))
 
         # Rating belongs here rather than beside Create batch: it is a question
         # about the parcels just imported, and its answer narrows the carrier
@@ -319,6 +329,7 @@ class BatchView(QWidget):
         self._customs_certify_checkbox.stateChanged.connect(self._update_create_enabled)
 
         form = QFormLayout()
+        configure_form(form)
         self._customs_form = form
         # A QLabel that does not wrap reports its whole single line as its
         # minimum width, and a QScrollArea with setWidgetResizable honours that

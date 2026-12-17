@@ -29,6 +29,7 @@ from app.services.mobile_pairing import (
     register_pairing,
     revoke_all_phones,
 )
+from app.ui.layout import page_title
 from app.ui.theme import TEXT_MUTED
 from app.ui.widgets.async_worker import run_async
 
@@ -49,7 +50,7 @@ class PairMobileView(QWidget):
         self._pending_revoke_task = None
 
         layout = QVBoxLayout(self)
-        layout.addWidget(QLabel(f"<h2>{tr('pair_mobile.title')}</h2>"))
+        layout.addWidget(page_title(tr("pair_mobile.title")))
 
         intro = QLabel(tr("pair_mobile.intro"))
         intro.setWordWrap(True)
@@ -73,6 +74,7 @@ class PairMobileView(QWidget):
         qr_layout.addWidget(self._qr_label)
 
         self._expiry_label = QLabel(tr("pair_mobile.expiry_note"))
+        self._expiry_label.setWordWrap(True)
         self._expiry_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self._expiry_label.setStyleSheet(f"color: {TEXT_MUTED};")
         qr_layout.addWidget(self._expiry_label)

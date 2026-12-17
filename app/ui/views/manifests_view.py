@@ -8,7 +8,6 @@ from PySide6.QtWidgets import (
     QAbstractItemView,
     QGroupBox,
     QHBoxLayout,
-    QHeaderView,
     QLabel,
     QListWidget,
     QListWidgetItem,
@@ -33,6 +32,12 @@ from app.services.manifests import (
     save_scan_form_locally,
     save_scan_forms_locally,
 )
+from app.ui.layout import (
+    configure_action_table,
+    page_title,
+    size_action_column,
+    wrapping_button_grid,
+)
 from app.ui.widgets.async_worker import run_async
 from app.ui.widgets.manifest_pdf_dialog import show_manifest_pdfs, urls_from_scan_forms
 
@@ -49,7 +54,7 @@ class ManifestsView(QWidget):
         self._synced_modes: set[str] = set()
 
         layout = QVBoxLayout(self)
-        layout.addWidget(QLabel(f"<h2>{tr('manifests.title')}</h2>"))
+        layout.addWidget(page_title(tr("manifests.title")))
         intro = QLabel(tr("manifests.intro"))
         intro.setWordWrap(True)
         layout.addWidget(intro)
@@ -74,11 +79,9 @@ class ManifestsView(QWidget):
         self._create_btn = QPushButton(tr("manifests.create_button"))
         self._create_btn.clicked.connect(self._on_create)
 
-        buttons = QHBoxLayout()
-        buttons.addWidget(self._select_all_btn)
-        buttons.addWidget(self._refresh_eligible_btn)
-        buttons.addStretch(1)
-        buttons.addWidget(self._create_btn)
+        buttons = wrapping_button_grid(
+            (self._select_all_btn, self._refresh_eligible_btn, self._create_btn)
+        )
 
         group_layout = QVBoxLayout()
         eligible_lbl = QLabel(tr("manifests.eligible_label"))
@@ -100,10 +103,9 @@ class ManifestsView(QWidget):
             tr("manifests.col_created"),
             "",
         ])
-        self._table.horizontalHeader().setSectionResizeMode(
-            QHeaderView.ResizeMode.Stretch
-        )
+        configure_action_table(self._table, action_col=_TABLE_COLUMNS - 1, stretch_cols=(2,))
         self._table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
+        self._table.setWordWrap(False)
         layout = QVBoxLayout()
         layout.addWidget(self._table)
         group.setLayout(layout)
@@ -272,6 +274,7 @@ class ManifestsView(QWidget):
                 actions_layout.addWidget(pdf_btn)
 
             self._table.setCellWidget(row, _TABLE_COLUMNS - 1, actions)
+        size_action_column(self._table, _TABLE_COLUMNS - 1)
 
     def _on_refresh_status(self, scan_form_id: str) -> None:
         self._pending_task = run_async(

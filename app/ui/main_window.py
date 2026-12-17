@@ -48,6 +48,7 @@ from app.ui.views.reports_view import ReportsView
 from app.ui.views.settings_view import SettingsView
 from app.ui.views.setup_wizard import SetupWizard
 from app.ui.views.tracking_view import TrackingView
+from app.ui.layout import fit_nav_width, fit_widget_to_screen
 from app.ui.widgets.async_worker import run_async
 from app.ui.widgets.mode_banner import ModeBanner
 from app.ui.widgets.touch_scroll import enable_touch_scrolling_tree
@@ -114,17 +115,10 @@ class MainWindow(QMainWindow):
         (important on the cloud Mac, whose desktop may be smaller than a
         typical Windows display), then centre the window."""
         preferred_w, preferred_h = 1100, 720
-        screen = self.screen()
-        if screen is not None:
-            available = screen.availableGeometry()
-            width = min(preferred_w, available.width() - 80)
-            height = min(preferred_h, available.height() - 80)
-            self.resize(max(880, width), max(600, height))
-            frame = self.frameGeometry()
-            frame.moveCenter(available.center())
-            self.move(frame.topLeft())
-        else:
-            self.resize(preferred_w, preferred_h)
+        # 880×600 is comfortable on a typical display, but must not be forced
+        # when the desktop is smaller — that hung the chrome off the screen
+        # on the cloud Mac.
+        fit_widget_to_screen(self, preferred_w, preferred_h, min_w=880, min_h=600)
 
     def _ensure_app_shell(self) -> None:
         """Build the shell if it does not exist, or rebuild it if the language
@@ -192,9 +186,9 @@ class MainWindow(QMainWindow):
 
         self._nav = QListWidget()
         self._nav.setObjectName("navSidebar")
-        self._nav.setFixedWidth(196)
         self._nav_actions: dict[int, object] = {}
         self._build_nav()
+        fit_nav_width(self._nav)
         self._nav.currentRowChanged.connect(self._on_nav_changed)
 
         body_layout.addWidget(self._nav)

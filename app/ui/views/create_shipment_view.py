@@ -65,6 +65,7 @@ from app.services.shipments import (
     save_shipment_locally,
 )
 from app.core.review_prompt import mark_session_friction, note_successful_shipment
+from app.ui.layout import configure_form
 from app.ui.open_file import open_label
 from app.ui.theme import TEXT_MUTED
 from app.ui.widgets.manifest_pdf_dialog import show_manifest_pdfs, urls_from_scan_forms
@@ -590,7 +591,7 @@ class CreateShipmentView(QWidget):
         form = QFormLayout()
         # A label beside a field that cannot fit moves above it instead of
         # widening the page.
-        form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
+        configure_form(form)
 
         self._from_combo = _narrowable_combo()
         self._to_combo = _narrowable_combo()
@@ -783,7 +784,7 @@ class CreateShipmentView(QWidget):
         widget.setVisible(False)
         form = QFormLayout(widget)
         form.setContentsMargins(8, 4, 0, 4)
-        form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
+        configure_form(form)
 
         self._inline_name = QLineEdit()
         self._inline_company = QLineEdit()
@@ -1149,6 +1150,7 @@ class CreateShipmentView(QWidget):
         self._customs_certify_checkbox = QCheckBox(tr("create_shipment.customs_certify_checkbox"))
 
         form = QFormLayout()
+        configure_form(form)
         form.addRow(tr("create_shipment.contents_type_label"), self._contents_type_combo)
         form.addRow(tr("create_shipment.contents_explanation_label"), self._contents_explanation_input)
         form.addRow(tr("create_shipment.restriction_type_label"), self._restriction_type_combo)
@@ -1178,6 +1180,7 @@ class CreateShipmentView(QWidget):
         add_item_btn = QPushButton(tr("create_shipment.add_customs_item_button"))
         add_item_btn.clicked.connect(self._on_add_customs_item)
         hts_hint = QLabel(tr("create_shipment.customs_hts_hint"))
+        hts_hint.setWordWrap(True)
 
         items_layout = QVBoxLayout()
         items_layout.addWidget(self._customs_items_table)

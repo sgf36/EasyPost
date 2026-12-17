@@ -14,8 +14,6 @@ from PySide6.QtWidgets import (
     QDateTimeEdit,
     QFormLayout,
     QGroupBox,
-    QHBoxLayout,
-    QHeaderView,
     QLabel,
     QLineEdit,
     QListWidget,
@@ -34,6 +32,12 @@ from app.services.addresses import address_choice_label, list_addresses
 from app.services.formatting import display_carrier, display_service, display_status
 from app.services.pickups import buy_pickup, cancel_pickup, create_pickup, list_pickups, save_pickup_locally
 from app.services.shipments import list_shipments
+from app.ui.layout import (
+    configure_action_table,
+    configure_form,
+    page_title,
+    size_action_column,
+)
 from app.ui.widgets.async_worker import run_async
 from app.ui.widgets.purchase_confirm import confirm_if_production
 
@@ -49,7 +53,7 @@ class PickupsView(QWidget):
         self._current_shipment_ids: list[str] = []
 
         layout = QVBoxLayout(self)
-        layout.addWidget(QLabel(f"<h2>{tr('pickups.title')}</h2>"))
+        layout.addWidget(page_title(tr("pickups.title")))
         layout.addWidget(self._build_form_group())
         layout.addWidget(self._build_rates_group())
         layout.addWidget(self._build_scheduled_group(), stretch=1)
@@ -60,6 +64,7 @@ class PickupsView(QWidget):
     def _build_form_group(self) -> QGroupBox:
         group = QGroupBox(tr("pickups.form_group_title"))
         form = QFormLayout()
+        configure_form(form)
 
         self._address_combo = QComboBox()
         self._shipments_list = QListWidget()
@@ -108,10 +113,11 @@ class PickupsView(QWidget):
             tr("pickups.rate_col_currency"),
             "",
         ])
-        self._rates_table.horizontalHeader().setSectionResizeMode(
-            QHeaderView.ResizeMode.Stretch
+        configure_action_table(
+            self._rates_table, action_col=len(_RATE_COLUMNS) - 1, stretch_cols=(1,)
         )
         self._rates_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
+        self._rates_table.setWordWrap(False)
         layout = QVBoxLayout()
         layout.addWidget(self._rates_table)
         group.setLayout(layout)
@@ -127,10 +133,11 @@ class PickupsView(QWidget):
             tr("pickups.pickup_col_status"),
             "",
         ])
-        self._scheduled_table.horizontalHeader().setSectionResizeMode(
-            QHeaderView.ResizeMode.Stretch
+        configure_action_table(
+            self._scheduled_table, action_col=len(_PICKUP_COLUMNS) - 1, stretch_cols=(0,)
         )
         self._scheduled_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
+        self._scheduled_table.setWordWrap(False)
         layout = QVBoxLayout()
         layout.addWidget(self._scheduled_table)
         group.setLayout(layout)
@@ -218,6 +225,7 @@ class PickupsView(QWidget):
             buy_btn = QPushButton(tr("pickups.buy_button"))
             buy_btn.clicked.connect(partial(self._on_buy_clicked, rate))
             self._rates_table.setCellWidget(row, len(_RATE_COLUMNS) - 1, buy_btn)
+        size_action_column(self._rates_table, len(_RATE_COLUMNS) - 1)
 
         if not rates:
             # As with shipment rates, the carrier's reason for declining lives
@@ -275,6 +283,7 @@ class PickupsView(QWidget):
                 cancel_btn = QPushButton(tr("pickups.cancel_button"))
                 cancel_btn.clicked.connect(partial(self._on_cancel_clicked, rec.id))
                 self._scheduled_table.setCellWidget(row, len(_PICKUP_COLUMNS) - 1, cancel_btn)
+        size_action_column(self._scheduled_table, len(_PICKUP_COLUMNS) - 1)
 
     def _on_cancel_clicked(self, pickup_id: str) -> None:
         if (

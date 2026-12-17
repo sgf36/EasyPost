@@ -7,7 +7,15 @@ until something newer still ships.
 """
 
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QFileDialog, QHBoxLayout, QLabel, QMessageBox, QPushButton, QWidget
+from PySide6.QtWidgets import (
+    QFileDialog,
+    QHBoxLayout,
+    QLabel,
+    QMessageBox,
+    QPushButton,
+    QSizePolicy,
+    QWidget,
+)
 
 from app.core.settings import load_settings, save_settings
 from app.core.update_check import download_release_asset, latest_release_asset
@@ -42,16 +50,18 @@ class UpdateBanner(QWidget):
         self._download_btn.setObjectName("updateDownloadButton")
         self._download_btn.setStyleSheet(_LINK_STYLE)
         self._download_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        self._download_btn.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
         self._download_btn.clicked.connect(self._on_download)
 
         self._close_btn = QPushButton("×")  # ×
         self._close_btn.setStyleSheet(_CLOSE_STYLE)
         self._close_btn.setCursor(Qt.CursorShape.PointingHandCursor)
-        self._close_btn.setFixedWidth(28)
+        self._close_btn.setFixedSize(28, 28)
         self._close_btn.clicked.connect(self._on_dismiss)
 
         layout = QHBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(8)
         layout.addWidget(self._label, stretch=1)
         layout.addWidget(self._download_btn)
         layout.addWidget(self._close_btn)

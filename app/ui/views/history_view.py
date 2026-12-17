@@ -45,6 +45,7 @@ from app.services.shipments import (
     save_shipment_locally,
 )
 from app.ui.open_file import open_label
+from app.ui.layout import page_title, size_action_column, wrapping_button_grid
 from app.ui.widgets.async_worker import run_async
 from app.ui.widgets.manifest_pdf_dialog import show_manifest_pdfs, urls_from_scan_forms
 from app.ui.widgets.print_sheet_dialog import PrintSheetDialog
@@ -71,7 +72,7 @@ class HistoryView(QWidget):
         self._records = []
 
         layout = QVBoxLayout(self)
-        layout.addWidget(QLabel(f"<h2>{tr('history.title')}</h2>"))
+        layout.addWidget(page_title(tr("history.title")))
         layout.addWidget(self._build_table_group(), stretch=1)
 
         self.refresh_table()
@@ -117,11 +118,7 @@ class HistoryView(QWidget):
         manifest_btn = QPushButton(tr("history.create_manifest_button"))
         manifest_btn.clicked.connect(self._on_create_manifest)
 
-        buttons = QHBoxLayout()
-        buttons.addWidget(reload_btn)
-        buttons.addWidget(export_btn)
-        buttons.addWidget(manifest_btn)
-        buttons.addStretch(1)
+        buttons = wrapping_button_grid((reload_btn, export_btn, manifest_btn))
 
         layout = QVBoxLayout()
         layout.addWidget(self._table)
@@ -149,8 +146,6 @@ class HistoryView(QWidget):
         records = list_shipments()
         self._records = records
         self._table.setRowCount(len(records))
-        actions_width = 0
-        actions_height = 0
         for row, rec in enumerate(records):
             values = [
                 rec.tracking_code or "",
@@ -194,15 +189,7 @@ class HistoryView(QWidget):
                 actions_layout.addWidget(check_btn)
 
             self._table.setCellWidget(row, len(_COLUMN_KEYS) - 1, actions)
-            actions.adjustSize()
-            actions_width = max(actions_width, actions.sizeHint().width())
-            actions_height = max(actions_height, actions.sizeHint().height())
-
-        if records:
-            self._table.setColumnWidth(len(_COLUMN_KEYS) - 1, actions_width + 12)
-            row_height = actions_height + 10
-            for row in range(len(records)):
-                self._table.setRowHeight(row, row_height)
+        size_action_column(self._table, len(_COLUMN_KEYS) - 1)
 
     def _on_insure_clicked(self, shipment_id: str) -> None:
         amount, ok = QInputDialog.getText(

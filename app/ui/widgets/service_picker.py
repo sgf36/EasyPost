@@ -41,6 +41,7 @@ from app.services.carriers import (
     list_service_levels,
 )
 from app.services.insurance import INSURANCE_MAX_USD
+from app.ui.layout import configure_form
 from app.ui.theme import TEXT_MUTED
 from app.ui.widgets.async_worker import run_async
 from app.ui.widgets.carrier_combo import CarrierCombo, widen
@@ -81,13 +82,6 @@ class ServicePicker(QGroupBox):
         self._show_all_check = QCheckBox(tr("batch_shipments.show_all_carriers"))
         self._show_all_check.setToolTip(tr("batch_shipments.show_all_carriers_tip"))
         self._show_all_check.toggled.connect(lambda _: self._on_show_all_toggled())
-
-        carrier_row = QHBoxLayout()
-        carrier_row.setContentsMargins(0, 0, 0, 0)
-        carrier_row.addWidget(self._carrier_combo, stretch=1)
-        carrier_row.addWidget(self._show_all_check)
-        carrier_row_widget = QWidget()
-        carrier_row_widget.setLayout(carrier_row)
 
         # Royal Mail alone publishes 243 services, so a plain dropdown is not
         # navigable — the filter is what makes the list usable.
@@ -135,7 +129,9 @@ class ServicePicker(QGroupBox):
         self._note_label.setStyleSheet(f"color: {TEXT_MUTED};")
 
         form = QFormLayout()
-        form.addRow(tr("batch_shipments.carrier_label"), carrier_row_widget)
+        configure_form(form)
+        form.addRow(tr("batch_shipments.carrier_label"), self._carrier_combo)
+        form.addRow("", self._show_all_check)
         form.addRow(tr("batch_shipments.service_label"), service_widget)
         form.addRow("", self._signature_check)
         form.addRow(tr("batch_shipments.insurance_row_label"), insurance_widget)

@@ -129,7 +129,7 @@ class DashboardView(QWidget):
         self.setStyleSheet(_STYLE)
 
         layout = QVBoxLayout(self)
-        layout.addWidget(QLabel(tr("dashboard.title")))
+        layout.addWidget(_label(tr("dashboard.title"), "dashboardHeading"))
         self._scope_label = _label("", "dashboardMuted")
         layout.addWidget(self._scope_label)
 
