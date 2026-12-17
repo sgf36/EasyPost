@@ -89,11 +89,26 @@ def test_nav_never_narrower_than_minimum(qapp):
     assert nav.width() == 196
 
 
-def test_fit_widget_to_screen_honours_preferred_when_no_screen(qapp):
+def test_fit_widget_to_screen_never_exceeds_the_display(qapp):
+    """CI runners (and small laptops) have a short virtual desktop. The helper
+    must shrink rather than hang chrome off the edge; on a large display it
+    still uses the preferred size."""
     widget = QWidget()
-    fit_widget_to_screen(widget, 900, 720, min_w=640, min_h=480)
-    assert widget.width() == 900
-    assert widget.height() == 720
+    preferred_w, preferred_h = 900, 720
+    margin = 40
+    fit_widget_to_screen(widget, preferred_w, preferred_h, min_w=640, min_h=480, margin=margin)
+    screen = widget.screen()
+    if screen is None:
+        assert widget.width() == preferred_w
+        assert widget.height() == preferred_h
+        return
+    available = screen.availableGeometry()
+    max_w = max(320, available.width() - margin)
+    max_h = max(240, available.height() - margin)
+    assert widget.width() == min(preferred_w, max_w)
+    assert widget.height() == min(preferred_h, max_h)
+    assert widget.width() <= available.width()
+    assert widget.height() <= available.height()
 
 
 def test_form_wraps_long_rows(qapp):
