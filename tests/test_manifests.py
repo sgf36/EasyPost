@@ -272,18 +272,18 @@ def test_wait_keeps_polling_after_retrieve_error(monkeypatch):
     assert manifests.wait_until_scan_form_ready(creating) is ready
 
 
-def test_manifests_pdf_opens_through_open_label(monkeypatch):
-    """MAS Guideline 4: never QDesktopServices on the https ScanForm URL."""
+def test_manifests_pdf_opens_in_app_dialog(monkeypatch):
+    """Create Manifest and View PDF must not open a browser."""
     pytest.importorskip("PySide6")
     from app.ui.views.manifests_view import ManifestsView
 
     seen = []
     monkeypatch.setattr(
-        "app.ui.views.manifests_view.open_label",
-        lambda url, file_type=None: seen.append((url, file_type)),
+        "app.ui.views.manifests_view.show_manifest_pdfs",
+        lambda urls, parent=None: seen.append(list(urls)),
     )
-    ManifestsView._open_pdf("https://example.com/m.pdf")
-    assert seen == [("https://example.com/m.pdf", "application/pdf")]
+    ManifestsView._open_pdf(ManifestsView, "https://example.com/m.pdf")
+    assert seen == [["https://example.com/m.pdf"]]
 
 
 def test_wait_polls_until_created(monkeypatch):

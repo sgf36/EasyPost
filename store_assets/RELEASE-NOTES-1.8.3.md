@@ -7,7 +7,9 @@ database created in 1.6/1.7 showed an empty table even though scan forms were
 on disk, and Create Manifest did not save or open a PDF. The missing
 `address`, `batch_id` and `num_shipments` columns are now added on startup.
 Create Manifest waits for the Royal Mail document (up to five minutes) and
-opens it.
+shows every bag — domestic and international — as one PDF inside the app,
+with Save PDF, the same way as Export print labels. Nothing opens in a
+browser.
 
 **Signed For rows in a mixed batch now buy.** When every spreadsheet row names
 its own service, the batch picker is skipped. Royal Mail Signed For and
@@ -18,4 +20,4 @@ in the same file stay unsigned.
 
 English master.
 
-> Manifest history is restored on existing installs, Create Manifest opens the Royal Mail PDF, and Signed For rows in a mixed batch purchase correctly.
+> Manifest history is restored on existing installs, Create Manifest shows every bag in one in-app PDF, and Signed For rows in a mixed batch purchase correctly.

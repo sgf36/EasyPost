@@ -67,6 +67,7 @@ from app.services.shipments import (
 from app.core.review_prompt import mark_session_friction, note_successful_shipment
 from app.ui.open_file import open_label
 from app.ui.theme import TEXT_MUTED
+from app.ui.widgets.manifest_pdf_dialog import show_manifest_pdfs, urls_from_scan_forms
 from app.ui.widgets.async_worker import run_async
 from app.ui.widgets.carrier_combo import CarrierCombo
 from app.ui.widgets.chips import badge
@@ -2439,17 +2440,11 @@ class CreateShipmentView(QWidget):
         self._pending_task.failed.connect(self._on_manifest_error)
 
     def _on_manifest_done(self, scan_form) -> None:
+        self._manifest_btn.setEnabled(True)
         save_scan_form_locally(scan_form)
-        path_to_open = getattr(scan_form, "form_url", None)
-        if path_to_open:
-            reply = QMessageBox.question(
-                self,
-                tr("create_shipment.manifest_created_title"),
-                tr("create_shipment.manifest_created_body"),
-                QMessageBox.StandardButton.Open | QMessageBox.StandardButton.Close,
-            )
-            if reply == QMessageBox.StandardButton.Open:
-                open_label(path_to_open)
+        urls = urls_from_scan_forms([scan_form])
+        if urls:
+            show_manifest_pdfs(urls, self)
         else:
             QMessageBox.information(
                 self,

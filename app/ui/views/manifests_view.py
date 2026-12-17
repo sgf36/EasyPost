@@ -33,8 +33,8 @@ from app.services.manifests import (
     save_scan_form_locally,
     save_scan_forms_locally,
 )
-from app.ui.open_file import open_label
 from app.ui.widgets.async_worker import run_async
+from app.ui.widgets.manifest_pdf_dialog import show_manifest_pdfs, urls_from_scan_forms
 
 logger = logging.getLogger(__name__)
 
@@ -213,10 +213,10 @@ class ManifestsView(QWidget):
                 logger.exception("Could not save ScanForm %s after create", getattr(sf, "id", "?"))
         self._refresh_eligible()
         self._refresh_table()
-        for sf in scan_forms:
-            url = getattr(sf, "form_url", None)
-            if url:
-                self._open_pdf(url)
+        urls = urls_from_scan_forms(scan_forms)
+        if urls:
+            show_manifest_pdfs(urls, self)
+            return
         if len(scan_forms) == 1:
             status = getattr(scan_forms[0], "status", "creating")
             QMessageBox.information(
@@ -292,9 +292,5 @@ class ManifestsView(QWidget):
         self._refresh_eligible()
         self._refresh_table()
 
-    @staticmethod
-    def _open_pdf(url: str) -> None:
-        # Same helper as History / Batch / Create Shipment. On MAS this downloads
-        # the PDF and opens Preview; QDesktopServices on the https URL would
-        # launch Safari (Guideline 4) and fail in the sandbox.
-        open_label(url, file_type="application/pdf")
+    def _open_pdf(self, url: str, _checked: bool = False) -> None:
+        show_manifest_pdfs([url], self)

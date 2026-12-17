@@ -46,6 +46,7 @@ from app.services.shipments import (
 )
 from app.ui.open_file import open_label
 from app.ui.widgets.async_worker import run_async
+from app.ui.widgets.manifest_pdf_dialog import show_manifest_pdfs, urls_from_scan_forms
 from app.ui.widgets.print_sheet_dialog import PrintSheetDialog
 from app.ui.widgets.purchase_confirm import confirm_if_production
 
@@ -331,20 +332,9 @@ class HistoryView(QWidget):
             save_scan_form_locally(sf)
         self.refresh_table()
         count = len(shipment_ids)
-        form_urls = [getattr(sf, "form_url", None) for sf in scan_forms if getattr(sf, "form_url", None)]
+        form_urls = urls_from_scan_forms(scan_forms)
         if form_urls:
-            msg = tr("history.manifest_created_body", count=count)
-            if len(scan_forms) > 1:
-                msg += "\n" + tr("history.manifest_split_note", manifests=len(scan_forms))
-            reply = QMessageBox.question(
-                self,
-                tr("history.manifest_created_title"),
-                msg,
-                QMessageBox.StandardButton.Open | QMessageBox.StandardButton.Close,
-            )
-            if reply == QMessageBox.StandardButton.Open:
-                for url in form_urls:
-                    open_label(url)
+            show_manifest_pdfs(form_urls, self)
         else:
             QMessageBox.information(
                 self,
