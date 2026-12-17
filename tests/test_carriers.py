@@ -200,6 +200,15 @@ def test_ordinary_services_are_not_flagged(name):
     assert not C.ServiceLevel(carrier="royalmailv3", name=name).requires_signature
 
 
+@pytest.mark.parametrize(
+    "name",
+    ["InternationalUnsignedOnAccount", "RoyalMail2ndClassUnsigned"],
+)
+def test_unsigned_in_the_name_is_not_treated_as_signed(name):
+    """The letters signed appear inside unsigned."""
+    assert not C.ServiceLevel(carrier="royalmailv3", name=name).requires_signature
+
+
 # ---------------------------------------------------------------------------
 # Enabled carrier accounts
 # ---------------------------------------------------------------------------

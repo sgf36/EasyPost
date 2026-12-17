@@ -46,7 +46,7 @@ from app.services.addresses import (
     save_address_locally,
     verify_address,
 )
-from app.services.carriers import carriers_present_in, for_carrier
+from app.services.carriers import carriers_present_in, for_carrier, service_requires_signature
 from app.services.formatting import display_carrier, humanize_code
 from app.services import rates as rate_rules
 from app.services.insurance import INSURANCE_MAX_USD
@@ -167,7 +167,7 @@ def _service_enhancements(rate) -> list[str]:
     enhancements: list[str] = []
     if "tracked" in name:
         enhancements.append("tracked")
-    if "signed" in name or "signature" in name:
+    if service_requires_signature(name):
         enhancements.append("signed")
     if getattr(rate, "delivery_date_guaranteed", False) or "guaranteed" in name:
         enhancements.append("guaranteed")

@@ -3,8 +3,7 @@
 import logging
 from functools import partial
 
-from PySide6.QtCore import Qt, QUrl
-from PySide6.QtGui import QDesktopServices
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QGroupBox,
@@ -34,6 +33,7 @@ from app.services.manifests import (
     save_scan_form_locally,
     save_scan_forms_locally,
 )
+from app.ui.open_file import open_label
 from app.ui.widgets.async_worker import run_async
 
 logger = logging.getLogger(__name__)
@@ -294,4 +294,7 @@ class ManifestsView(QWidget):
 
     @staticmethod
     def _open_pdf(url: str) -> None:
-        QDesktopServices.openUrl(QUrl(url))
+        # Same helper as History / Batch / Create Shipment. On MAS this downloads
+        # the PDF and opens Preview; QDesktopServices on the https URL would
+        # launch Safari (Guideline 4) and fail in the sandbox.
+        open_label(url, file_type="application/pdf")

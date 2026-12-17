@@ -120,7 +120,13 @@ def wait_until_scan_form_ready(scan_form):
         if time.monotonic() >= deadline:
             return sf
         time.sleep(_SCAN_FORM_POLL_SECONDS)
-        sf = retrieve_scan_form(sf.id)
+        try:
+            sf = retrieve_scan_form(sf.id)
+        except Exception:
+            logger.exception(
+                "Could not retrieve ScanForm %s while polling", getattr(sf, "id", "?")
+            )
+            continue
         try:
             save_scan_form_locally(sf)
         except Exception:

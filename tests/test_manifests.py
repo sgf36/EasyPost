@@ -252,6 +252,40 @@ def test_wait_returns_immediately_when_already_created(monkeypatch):
     assert manifests.wait_until_scan_form_ready(sf) is sf
 
 
+def test_wait_keeps_polling_after_retrieve_error(monkeypatch):
+    creating = SimpleNamespace(
+        id="sf_1", status="creating", message=None, address=None,
+        tracking_codes=[], form_url=None, batch_id=None, created_at="2026-12-17",
+    )
+    ready = _form("sf_1", ["TRK_1"])
+    calls = {"n": 0}
+
+    def retrieve(_id):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise RuntimeError("transient")
+        return ready
+
+    monkeypatch.setattr(manifests, "_SCAN_FORM_POLL_SECONDS", 0)
+    monkeypatch.setattr(manifests, "retrieve_scan_form", retrieve)
+    monkeypatch.setattr(manifests, "save_scan_form_locally", lambda *a, **k: None)
+    assert manifests.wait_until_scan_form_ready(creating) is ready
+
+
+def test_manifests_pdf_opens_through_open_label(monkeypatch):
+    """MAS Guideline 4: never QDesktopServices on the https ScanForm URL."""
+    pytest.importorskip("PySide6")
+    from app.ui.views.manifests_view import ManifestsView
+
+    seen = []
+    monkeypatch.setattr(
+        "app.ui.views.manifests_view.open_label",
+        lambda url, file_type=None: seen.append((url, file_type)),
+    )
+    ManifestsView._open_pdf("https://example.com/m.pdf")
+    assert seen == [("https://example.com/m.pdf", "application/pdf")]
+
+
 def test_wait_polls_until_created(monkeypatch):
     creating = SimpleNamespace(
         id="sf_1", status="creating", message=None, address=None,

@@ -82,6 +82,8 @@ def service_requires_signature(name: str, human_readable: str = "") -> bool:
     service code without constructing a catalogue entry.
     """
     haystack = f"{name} {human_readable}".casefold()
+    if "unsigned" in haystack:
+        return False
     return "signed" in haystack or "signature" in haystack
 
 
