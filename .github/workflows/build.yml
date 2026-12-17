@@ -89,8 +89,11 @@ jobs:
       matrix:
         os: [windows-latest, macos-latest]
         include:
+          # Check name stays `build (macos-latest)`. xcode-27 has no capacity
+          # tonight (15 min cancel, same as #108). macos-26 is the OS image,
+          # not the Xcode 27 toolchain.
           - os: macos-latest
-            runner: xcode-27
+            runner: macos-26
           - os: windows-latest
             runner: windows-latest
     runs-on: ${{ matrix.runner }}
