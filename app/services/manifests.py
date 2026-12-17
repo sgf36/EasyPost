@@ -14,6 +14,7 @@ shipments produces one ScanForm per group (domestic, international).
 """
 
 import logging
+import time
 from dataclasses import dataclass
 from typing import Optional
 
@@ -97,7 +98,33 @@ def _create_and_save(shipment_ids: list[str]):
         # The form exists at the carrier whatever happened here. Reporting the
         # request as failed would invite a second one; sync can recover this.
         logger.exception("Could not save ScanForm %s locally", scan_form.id)
-    return scan_form
+    return wait_until_scan_form_ready(scan_form)
+
+
+# EasyPost documents Royal Mail manifests as asynchronous: the create call
+# returns status ``creating`` with no ``form_url``, and the PDF can take up to
+# five minutes. Polling here (on the worker thread) is what lets Create
+# Manifest open the document instead of leaving an empty history row.
+_SCAN_FORM_POLL_SECONDS = 3
+_SCAN_FORM_WAIT_SECONDS = 300
+
+
+def wait_until_scan_form_ready(scan_form):
+    """Poll until the ScanForm is ``created``/``failed`` or the wait elapses."""
+    deadline = time.monotonic() + _SCAN_FORM_WAIT_SECONDS
+    sf = scan_form
+    while True:
+        status = getattr(sf, "status", None)
+        if status in ("created", "failed") or getattr(sf, "form_url", None):
+            return sf
+        if time.monotonic() >= deadline:
+            return sf
+        time.sleep(_SCAN_FORM_POLL_SECONDS)
+        sf = retrieve_scan_form(sf.id)
+        try:
+            save_scan_form_locally(sf)
+        except Exception:
+            logger.exception("Could not save ScanForm %s while polling", sf.id)
 
 
 def retrieve_scan_form(scan_form_id: str):
@@ -226,7 +253,15 @@ class ScanFormRecord:
     created_at: Optional[str]
 
 
-_SCAN_FORM_FIELDS = list(ScanFormRecord.__dataclass_fields__)
+def _row_get(row, *keys, default=None):
+    """Read a sqlite3.Row column that may be missing on a pre-1.8 database."""
+    names = row.keys()
+    for key in keys:
+        if key in names:
+            val = row[key]
+            if val is not None:
+                return val
+    return default
 
 
 def list_local_scan_forms() -> list[ScanFormRecord]:
@@ -237,19 +272,37 @@ def list_local_scan_forms() -> list[ScanFormRecord]:
             (mode,),
         )
         rows = cur.fetchall()
-    return [ScanFormRecord(**{k: row[k] for k in _SCAN_FORM_FIELDS}) for row in rows]
+    return [
+        ScanFormRecord(
+            id=row["id"],
+            mode=row["mode"],
+            status=_row_get(row, "status"),
+            message=_row_get(row, "message"),
+            address=_row_get(row, "address"),
+            tracking_codes=_row_get(row, "tracking_codes"),
+            form_url=_row_get(row, "form_url"),
+            batch_id=_row_get(row, "batch_id"),
+            num_shipments=_row_get(row, "num_shipments", "shipment_count"),
+            created_at=_row_get(row, "created_at"),
+        )
+        for row in rows
+    ]
 
 
 # True when shipment ``s`` is in a ScanForm that has not failed. A form with no
 # recorded status counts: refusing a retry is safer than repeating a manifest.
+# tracking_codes is comma-separated on 1.8+ writes and a JSON array on 1.6/1.7.
 _MANIFESTED_SQL = """(
     s.scan_form_id IS NOT NULL
     OR EXISTS (
         SELECT 1 FROM scan_forms sf
         WHERE sf.mode = s.mode
           AND COALESCE(sf.status, '') <> 'failed'
-          AND (',' || sf.tracking_codes || ',')
-              LIKE ('%,' || s.tracking_code || ',%')
+          AND (
+              (',' || sf.tracking_codes || ',')
+                  LIKE ('%,' || s.tracking_code || ',%')
+              OR sf.tracking_codes LIKE ('%"' || s.tracking_code || '"%')
+          )
     )
 )"""
 

@@ -180,7 +180,12 @@ def test_entries_missing_a_name_are_dropped():
 
 @pytest.mark.parametrize(
     "name",
-    ["RoyalMail2ndClassSignedFor", "Tracked48Signature", "RoyalMail1stClassSignedFor"],
+    [
+        "RoyalMail2ndClassSignedFor",
+        "Tracked48Signature",
+        "RoyalMail1stClassSignedFor",
+        "InternationalSignedOnAccount",
+    ],
 )
 def test_signed_services_are_flagged_as_needing_the_signature_option(name):
     """Verified live: a batch naming a SignedFor service without

@@ -137,7 +137,11 @@ class ManifestsView(QWidget):
         # a switch must not be saved into the other mode.
         if client_manager.active_mode != mode:
             return
-        save_scan_forms_locally(forms)
+        try:
+            save_scan_forms_locally(forms)
+        except Exception:
+            logger.exception("Could not save manifests fetched from EasyPost")
+            return
         self._synced_modes.add(mode)
         self._refresh_eligible()
         self._refresh_table()
@@ -203,9 +207,16 @@ class ManifestsView(QWidget):
     def _on_created(self, scan_forms: list) -> None:
         self._create_btn.setEnabled(True)
         for sf in scan_forms:
-            save_scan_form_locally(sf)
+            try:
+                save_scan_form_locally(sf)
+            except Exception:
+                logger.exception("Could not save ScanForm %s after create", getattr(sf, "id", "?"))
         self._refresh_eligible()
         self._refresh_table()
+        for sf in scan_forms:
+            url = getattr(sf, "form_url", None)
+            if url:
+                self._open_pdf(url)
         if len(scan_forms) == 1:
             status = getattr(scan_forms[0], "status", "creating")
             QMessageBox.information(
@@ -230,7 +241,11 @@ class ManifestsView(QWidget):
         )
 
     def _refresh_table(self) -> None:
-        records = list_local_scan_forms()
+        try:
+            records = list_local_scan_forms()
+        except Exception:
+            logger.exception("Could not list local manifests")
+            return
         self._table.setRowCount(len(records))
         for row, rec in enumerate(records):
             values = [
