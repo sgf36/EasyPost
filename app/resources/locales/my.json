@@ -400,6 +400,15 @@
   "dashboard.scope_test": "စမ်းသပ်မုဒ် မှတ်တမ်းများကိုသာ ပြသထားသည်။ ထုတ်လုပ်မှုမုဒ် မှတ်တမ်းများကို သီးခြားသိမ်းဆည်းထားသည်။",
   "dashboard.spend_includes_pending_refunds": "ပြန်အမ်းငွေ စောင့်ဆိုင်းနေသော {amount} ပါဝင်သည်",
   "dashboard.title": "<h2>ဒက်ရှ်ဘုတ်</h2>",
+  "document.binary_body": "This file is not a previewable image or PDF. Use Save to keep a copy.",
+  "document.error_title": "Document",
+  "document.fetch_failed": "Could not load the file: {error}",
+  "document.loading": "Loading…",
+  "document.preview_group": "Preview",
+  "document.save_dialog_title": "Save file",
+  "document.saved_body": "Saved to {path}.",
+  "document.saved_title": "Saved",
+  "document.title": "Document",
   "history.check_refund_status_button": "ပြန်အမ်းငွေ အခြေအနေကို စစ်ဆေးရန်",
   "history.check_status_failed": "အခြေအနေကို စစ်ဆေး၍ မရပါ:\n{error}",
   "history.column_carrier": "သယ်ယူပို့ဆောင်သူ",
@@ -805,5 +814,11 @@
   "update_banner.available": "ဗားရှင်း {version} ကို ရရှိနိုင်ပါပြီ။",
   "update_banner.dismiss": "ပိတ်ပါ",
   "update_banner.download": "ဒေါင်းလုဒ်လုပ်ပါ",
-  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested."
+  "batch_shipments.all_already_manifested": "All shipments in this batch have already been manifested.",
+  "update_banner.download_failed": "Could not download the update: {error}",
+  "update_banner.error_title": "Update",
+  "update_banner.no_asset": "No installer for this computer was listed on the latest release.",
+  "update_banner.save_dialog_title": "Save update",
+  "update_banner.saved_body": "Saved to {path}. Close Easy-Post Desktop, then open that file to install.",
+  "update_banner.saved_title": "Update downloaded"
 }
