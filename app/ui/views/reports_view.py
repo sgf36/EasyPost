@@ -16,6 +16,7 @@ from PySide6.QtWidgets import (
 )
 
 from app.i18n import tr
+from app.ui.layout import page_title, wrapping_label
 from app.services.formatting import display_carrier, display_status, format_money_map
 from app.services.reports import (
     label_counts_by_status,
@@ -35,9 +36,9 @@ class ReportsView(QWidget):
         super().__init__(parent)
 
         layout = QVBoxLayout(self)
-        layout.addWidget(QLabel(f"<h2>{tr('reports.title')}</h2>"))
+        layout.addWidget(page_title(tr("reports.title")))
 
-        self._summary_label = QLabel()
+        self._summary_label = wrapping_label()
         layout.addWidget(self._summary_label)
         self._refunds_label = QLabel()
         self._refunds_label.setWordWrap(True)

@@ -10,7 +10,6 @@ from PySide6.QtWidgets import (
     QFormLayout,
     QGroupBox,
     QHBoxLayout,
-    QHeaderView,
     QLabel,
     QLineEdit,
     QMessageBox,
@@ -34,6 +33,12 @@ from app.services.addresses import (
     save_address_locally,
     set_favorite,
     verify_address,
+)
+from app.ui.layout import (
+    configure_action_table,
+    configure_form,
+    page_title,
+    size_action_column,
 )
 from app.ui.widgets.async_worker import run_async
 
@@ -63,7 +68,7 @@ class AddressBookView(QWidget):
         self._editing_address_id = None
 
         layout = QVBoxLayout(self)
-        layout.addWidget(QLabel(f"<h2>{tr('address_book.title')}</h2>"))
+        layout.addWidget(page_title(tr("address_book.title")))
 
         splitter = QSplitter(Qt.Orientation.Vertical)
         form_group = self._build_form_group()
@@ -84,6 +89,7 @@ class AddressBookView(QWidget):
         group = QGroupBox(tr("address_book.form_group_title"))
         self._form_group = group
         form = QFormLayout()
+        configure_form(form)
 
         self._label_input = QLineEdit()
         self._name_input = QLineEdit()
@@ -161,17 +167,10 @@ class AddressBookView(QWidget):
         ]
         self._table = QTableWidget(0, _COLUMN_COUNT)
         self._table.setHorizontalHeaderLabels(columns)
-        self._table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
-        # The actions column holds three buttons (Favorite/Edit/Delete). Neither a
-        # hard-coded width nor ResizeToContents works: a fixed width clips the
-        # buttons once labels are localised, and ResizeToContents measures only the
-        # cell's (empty) item text — not the embedded widget — so it collapses the
-        # column and clips them too. Instead we keep the section Fixed and set its
-        # width from the buttons' actual sizeHint each refresh (see refresh_table),
-        # so it always fits exactly, in any style, font or language.
-        self._table.horizontalHeader().setSectionResizeMode(
-            _COLUMN_COUNT - 1, QHeaderView.ResizeMode.Fixed
-        )
+        # Street absorbs leftover width; the actions column is Fixed and sized
+        # from the buttons themselves (see size_action_column). Stretch on that
+        # column clipped Favorite/Edit/Delete once labels were localised.
+        configure_action_table(self._table, action_col=_COLUMN_COUNT - 1, stretch_cols=(2,))
         self._table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         # Keep cell text on a single elided line so rows stay a uniform height;
         # wrapping made rows uneven and clipped the button widgets (see
@@ -346,8 +345,6 @@ class AddressBookView(QWidget):
     def refresh_table(self) -> None:
         records = list_addresses()
         self._table.setRowCount(len(records))
-        actions_width = 0
-        actions_height = 0
         for row, rec in enumerate(records):
             street = " ".join(filter(None, [rec.street1, rec.street2]))
             values = [
@@ -385,19 +382,7 @@ class AddressBookView(QWidget):
             actions_layout.addWidget(edit_btn)
             actions_layout.addWidget(delete_btn)
             self._table.setCellWidget(row, _COLUMN_COUNT - 1, actions)
-            actions.adjustSize()
-            actions_width = max(actions_width, actions.sizeHint().width())
-            actions_height = max(actions_height, actions.sizeHint().height())
-
-        # The (Fixed) actions column is sized to the widest button row so the
-        # three buttons are always fully visible; every row gets the SAME height,
-        # tall enough to fit the buttons, so rows are uniform and nothing clips
-        # vertically — regardless of locale, style or font.
-        if records:
-            self._table.setColumnWidth(_COLUMN_COUNT - 1, actions_width + 12)
-            row_height = actions_height + 10
-            for row in range(len(records)):
-                self._table.setRowHeight(row, row_height)
+        size_action_column(self._table, _COLUMN_COUNT - 1)
 
     def _toggle_favorite(self, address_id: str, favorite: bool) -> None:
         set_favorite(address_id, favorite)

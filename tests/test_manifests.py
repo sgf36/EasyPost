@@ -182,3 +182,117 @@ def test_backfill_follows_pages_and_links_shipments(monkeypatch):
     manifests.save_scan_forms_locally(manifests.fetch_all_scan_forms())
     assert _linked("shp_1") == "sf_1"
     assert {r.id for r in manifests.list_local_scan_forms()} == {"sf_1", "sf_2"}
+
+
+def test_pre_1_8_scan_forms_schema_lists_and_saves_after_migration():
+    """1.6/1.7 databases have shipment_count and no address/batch_id/num_shipments.
+
+    1.8.2 listed those rows by ScanFormRecord(**row[k] for k in new fields),
+    which KeyError'd, and INSERT used the new columns, so history stayed blank
+    and Create Manifest never persisted (17 Dec 2026).
+    """
+    from app.core.db import init_db
+
+    with db_cursor() as cur:
+        cur.execute("DROP TABLE scan_forms")
+        cur.execute(
+            """
+            CREATE TABLE scan_forms (
+                id TEXT PRIMARY KEY,
+                mode TEXT NOT NULL,
+                status TEXT,
+                form_url TEXT,
+                tracking_codes TEXT,
+                shipment_count INTEGER,
+                message TEXT,
+                created_at TEXT,
+                local_form_path TEXT
+            )
+            """
+        )
+        cur.execute(
+            "INSERT INTO scan_forms "
+            "(id, mode, status, form_url, tracking_codes, shipment_count, created_at) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (
+                "sf_old",
+                "test",
+                "created",
+                "https://example.com/m.pdf",
+                '["OK872640186GB"]',
+                1,
+                "2026-12-01 14:16:25",
+            ),
+        )
+    init_db()
+    records = manifests.list_local_scan_forms()
+    assert [r.id for r in records] == ["sf_old"]
+    assert records[0].num_shipments == 1
+    assert records[0].form_url.endswith("m.pdf")
+    assert records[0].address is None
+    save_scan_form_locally(_form("sf_new", ["TRK_NEW"]))
+    assert {r.id for r in manifests.list_local_scan_forms()} == {"sf_old", "sf_new"}
+
+
+def test_json_tracking_codes_count_as_manifested():
+    _insert_shipment("shp_1", "OK872640186GB")
+    with db_cursor() as cur:
+        cur.execute(
+            "INSERT INTO scan_forms (id, mode, tracking_codes, status) VALUES (?, ?, ?, ?)",
+            ("sf_json", "test", '["OK872640186GB"]', "created"),
+        )
+    assert filter_manifestable(["shp_1"]) == []
+
+
+def test_wait_returns_immediately_when_already_created(monkeypatch):
+    sf = _form("sf_1", ["TRK_1"])
+    monkeypatch.setattr(
+        manifests, "retrieve_scan_form", lambda _id: (_ for _ in ()).throw(AssertionError("poll"))
+    )
+    assert manifests.wait_until_scan_form_ready(sf) is sf
+
+
+def test_wait_keeps_polling_after_retrieve_error(monkeypatch):
+    creating = SimpleNamespace(
+        id="sf_1", status="creating", message=None, address=None,
+        tracking_codes=[], form_url=None, batch_id=None, created_at="2026-12-17",
+    )
+    ready = _form("sf_1", ["TRK_1"])
+    calls = {"n": 0}
+
+    def retrieve(_id):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise RuntimeError("transient")
+        return ready
+
+    monkeypatch.setattr(manifests, "_SCAN_FORM_POLL_SECONDS", 0)
+    monkeypatch.setattr(manifests, "retrieve_scan_form", retrieve)
+    monkeypatch.setattr(manifests, "save_scan_form_locally", lambda *a, **k: None)
+    assert manifests.wait_until_scan_form_ready(creating) is ready
+
+
+def test_manifests_pdf_opens_in_app_dialog(monkeypatch):
+    """Create Manifest and View PDF must not open a browser."""
+    pytest.importorskip("PySide6")
+    from app.ui.views.manifests_view import ManifestsView
+
+    seen = []
+    monkeypatch.setattr(
+        "app.ui.views.manifests_view.show_manifest_pdfs",
+        lambda urls, parent=None: seen.append(list(urls)),
+    )
+    ManifestsView._open_pdf(ManifestsView, "https://example.com/m.pdf")
+    assert seen == [["https://example.com/m.pdf"]]
+
+
+def test_wait_polls_until_created(monkeypatch):
+    creating = SimpleNamespace(
+        id="sf_1", status="creating", message=None, address=None,
+        tracking_codes=[], form_url=None, batch_id=None, created_at="2026-12-17",
+    )
+    ready = _form("sf_1", ["TRK_1"])
+    monkeypatch.setattr(manifests, "_SCAN_FORM_POLL_SECONDS", 0)
+    monkeypatch.setattr(manifests, "retrieve_scan_form", lambda _id: ready)
+    monkeypatch.setattr(manifests, "save_scan_form_locally", lambda *a, **k: None)
+    assert manifests.wait_until_scan_form_ready(creating) is ready

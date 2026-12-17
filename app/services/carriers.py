@@ -72,8 +72,19 @@ class ServiceLevel:
         behaviour rather than a contract — it is a name-shape heuristic, used to
         set the option automatically, never to block a purchase.
         """
-        haystack = f"{self.name} {self.human_readable or ''}".casefold()
-        return "signed" in haystack or "signature" in haystack
+        return service_requires_signature(self.name, self.human_readable or "")
+
+
+def service_requires_signature(name: str, human_readable: str = "") -> bool:
+    """Name-shape test used by :attr:`ServiceLevel.requires_signature`.
+
+    Kept as a function so batch create can apply the same rule to a per-row
+    service code without constructing a catalogue entry.
+    """
+    haystack = f"{name} {human_readable}".casefold()
+    if "unsigned" in haystack:
+        return False
+    return "signed" in haystack or "signature" in haystack
 
 
 @dataclass(frozen=True)

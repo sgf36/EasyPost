@@ -62,7 +62,9 @@ from app.services.batches import (
 from app.services.label_sheets import build_combined_labels
 from app.services.manifests import create_scan_forms_split, filter_manifestable, save_scan_form_locally
 from app.ui.open_file import open_label
+from app.ui.layout import configure_form, page_title, wrapping_label
 from app.ui.widgets.async_worker import run_async
+from app.ui.widgets.manifest_pdf_dialog import show_manifest_pdfs, urls_from_scan_forms
 from app.ui.widgets.print_sheet_dialog import PrintSheetDialog
 from app.ui.widgets.purchase_confirm import confirm_if_production
 from app.ui.widgets.review_nudge import schedule_review_prompt
@@ -113,7 +115,7 @@ class BatchView(QWidget):
         self._per_row_service_label.setVisible(False)
 
         layout = QVBoxLayout(self)
-        layout.addWidget(QLabel(f"<h2>{tr('batch_shipments.title')}</h2>"))
+        layout.addWidget(page_title(tr("batch_shipments.title")))
         layout.addWidget(self._build_import_group())
         layout.addWidget(self._build_preview_group(), stretch=1)
         layout.addWidget(self._build_customs_group())
@@ -167,7 +169,6 @@ class BatchView(QWidget):
 
     def _build_import_group(self) -> QGroupBox:
         group = QGroupBox(tr("batch_shipments.import_group_title"))
-        row = QHBoxLayout()
 
         self._from_combo = QComboBox()
         self._from_combo.setMinimumContentsLength(12)
@@ -193,11 +194,21 @@ class BatchView(QWidget):
         browse_btn = QPushButton(tr("batch_shipments.choose_csv_button"))
         browse_btn.clicked.connect(self._on_browse_csv)
 
-        row.addWidget(QLabel(tr("batch_shipments.ship_from_label")))
-        row.addWidget(self._from_combo, stretch=1)
-        row.addWidget(template_btn)
-        row.addWidget(browse_btn)
-        group.setLayout(row)
+        from_row = QHBoxLayout()
+        from_row.setContentsMargins(0, 0, 0, 0)
+        from_row.addWidget(QLabel(tr("batch_shipments.ship_from_label")))
+        from_row.addWidget(self._from_combo, stretch=1)
+        file_row = QHBoxLayout()
+        file_row.setContentsMargins(0, 0, 0, 0)
+        file_row.addWidget(template_btn)
+        file_row.addWidget(browse_btn)
+        file_row.addStretch(1)
+        stack = QVBoxLayout()
+        stack.setContentsMargins(0, 0, 0, 0)
+        stack.setSpacing(8)
+        stack.addLayout(from_row)
+        stack.addLayout(file_row)
+        group.setLayout(stack)
         return group
 
     def _build_preview_group(self) -> QGroupBox:
@@ -213,7 +224,7 @@ class BatchView(QWidget):
         self._preview_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
         self._preview_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
 
-        self._summary_label = QLabel(tr("batch_shipments.no_csv_loaded"))
+        self._summary_label = wrapping_label(tr("batch_shipments.no_csv_loaded"))
 
         # Rating belongs here rather than beside Create batch: it is a question
         # about the parcels just imported, and its answer narrows the carrier
@@ -318,6 +329,7 @@ class BatchView(QWidget):
         self._customs_certify_checkbox.stateChanged.connect(self._update_create_enabled)
 
         form = QFormLayout()
+        configure_form(form)
         self._customs_form = form
         # A QLabel that does not wrap reports its whole single line as its
         # minimum width, and a QScrollArea with setWidgetResizable honours that
@@ -1002,20 +1014,9 @@ class BatchView(QWidget):
         for sf in scan_forms:
             save_scan_form_locally(sf)
         count = len(shipment_ids)
-        form_urls = [getattr(sf, "form_url", None) for sf in scan_forms if getattr(sf, "form_url", None)]
+        form_urls = urls_from_scan_forms(scan_forms)
         if form_urls:
-            msg = tr("batch_shipments.manifest_created_body", count=count)
-            if len(scan_forms) > 1:
-                msg += "\n" + tr("batch_shipments.manifest_split_note", manifests=len(scan_forms))
-            reply = QMessageBox.question(
-                self,
-                tr("batch_shipments.manifest_created_title"),
-                msg,
-                QMessageBox.StandardButton.Open | QMessageBox.StandardButton.Close,
-            )
-            if reply == QMessageBox.StandardButton.Open:
-                for url in form_urls:
-                    open_label(url)
+            show_manifest_pdfs(form_urls, self)
         else:
             QMessageBox.information(
                 self,

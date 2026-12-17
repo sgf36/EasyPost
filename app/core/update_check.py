@@ -14,6 +14,7 @@ a version check must never get between the user and their app.
 from __future__ import annotations
 
 import json
+import sys
 import urllib.request
 from typing import Optional, Tuple
 
@@ -22,11 +23,6 @@ from app.config import APP_VERSION, MAS_BUILD, STORE_BUILD
 # The repository's "latest published release" endpoint. Returns the newest
 # non-prerelease, non-draft release — exactly what a user should be nudged to.
 RELEASES_API = "https://api.github.com/repos/sgf36/EasyPost/releases/latest"
-
-# Where the banner sends the user — the download page, not a raw asset, so they
-# read the SmartScreen/checksum guidance and pick the right platform.
-RELEASES_PAGE = "https://easy-post.spencerfields.com/download.html"
-
 
 def update_check_supported() -> bool:
     """True only for direct-download builds. The Store and Mac App Store builds
@@ -55,9 +51,7 @@ def _parse_version(text: str) -> Tuple[int, ...]:
     return tuple(parts) or (0,)
 
 
-def latest_release_tag(timeout: float = 6.0) -> Optional[str]:
-    """The latest published release's tag (e.g. ``"v1.0.8"``), or None if the
-    API could not be reached or returned nothing usable. Never raises."""
+def _latest_release_payload(timeout: float = 6.0) -> Optional[dict]:
     request = urllib.request.Request(
         RELEASES_API,
         headers={
@@ -70,8 +64,68 @@ def latest_release_tag(timeout: float = 6.0) -> Optional[str]:
             payload = json.load(response)
     except Exception:
         return None
+    return payload if isinstance(payload, dict) else None
+
+
+def latest_release_tag(timeout: float = 6.0) -> Optional[str]:
+    """The latest published release's tag (e.g. ``"v1.0.8"``), or None if the
+    API could not be reached or returned nothing usable. Never raises."""
+    payload = _latest_release_payload(timeout)
+    if not payload:
+        return None
     tag = payload.get("tag_name")
     return tag if isinstance(tag, str) and tag else None
+
+
+def _preferred_asset(assets: list) -> Optional[dict]:
+    """The zip or dmg for this OS, never the Store MSIX or MAS pkg."""
+    named = [
+        (str(a.get("name") or ""), a)
+        for a in assets
+        if isinstance(a, dict) and a.get("browser_download_url")
+    ]
+    if sys.platform.startswith("win"):
+        for name, asset in named:
+            lower = name.lower()
+            if lower.endswith(".zip") and "windows" in lower:
+                return asset
+        for name, asset in named:
+            if name.lower().endswith(".zip"):
+                return asset
+    elif sys.platform == "darwin":
+        for name, asset in named:
+            lower = name.lower()
+            if lower.endswith(".dmg") and "mas" not in lower:
+                return asset
+    return None
+
+
+def latest_release_asset(timeout: float = 12.0) -> Optional[Tuple[str, str]]:
+    """``(filename, download_url)`` for this platform's direct-download build.
+
+    None if the API failed or this OS has no matching asset. Never raises.
+    """
+    payload = _latest_release_payload(timeout)
+    if not payload:
+        return None
+    asset = _preferred_asset(payload.get("assets") or [])
+    if not asset:
+        return None
+    name = str(asset.get("name") or "EasyPostDesktop-update")
+    url = str(asset.get("browser_download_url") or "")
+    return (name, url) if url else None
+
+
+def download_release_asset(url: str, dest: str, timeout: float = 120.0) -> None:
+    """Write the GitHub asset at *url* to *dest*. Raises on HTTP errors."""
+    request = urllib.request.Request(
+        url,
+        headers={"User-Agent": "EasyPostDesktop-update-check"},
+    )
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        data = response.read()
+    with open(dest, "wb") as handle:
+        handle.write(data)
 
 
 def check_for_update() -> Optional[str]:

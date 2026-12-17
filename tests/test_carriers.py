@@ -180,7 +180,12 @@ def test_entries_missing_a_name_are_dropped():
 
 @pytest.mark.parametrize(
     "name",
-    ["RoyalMail2ndClassSignedFor", "Tracked48Signature", "RoyalMail1stClassSignedFor"],
+    [
+        "RoyalMail2ndClassSignedFor",
+        "Tracked48Signature",
+        "RoyalMail1stClassSignedFor",
+        "InternationalSignedOnAccount",
+    ],
 )
 def test_signed_services_are_flagged_as_needing_the_signature_option(name):
     """Verified live: a batch naming a SignedFor service without
@@ -192,6 +197,15 @@ def test_signed_services_are_flagged_as_needing_the_signature_option(name):
 
 @pytest.mark.parametrize("name", ["RoyalMail1stClass", "Tracked48", "First"])
 def test_ordinary_services_are_not_flagged(name):
+    assert not C.ServiceLevel(carrier="royalmailv3", name=name).requires_signature
+
+
+@pytest.mark.parametrize(
+    "name",
+    ["InternationalUnsignedOnAccount", "RoyalMail2ndClassUnsigned"],
+)
+def test_unsigned_in_the_name_is_not_treated_as_signed(name):
+    """The letters signed appear inside unsigned."""
     assert not C.ServiceLevel(carrier="royalmailv3", name=name).requires_signature
 
 

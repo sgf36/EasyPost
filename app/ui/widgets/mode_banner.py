@@ -1,7 +1,7 @@
 """Persistent banner showing the active EasyPost mode (test vs production)."""
 
 from PySide6.QtCore import Signal
-from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QWidget
+from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QSizePolicy, QWidget
 
 from app.config import MODE_PRODUCTION, MODE_TEST
 from app.core.client import client_manager
@@ -36,13 +36,16 @@ class ModeBanner(QWidget):
         super().__init__(parent)
 
         self._label = QLabel()
+        self._label.setWordWrap(True)
         self._selector = QComboBox()
+        self._selector.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
         self._selector.addItem(tr("mode_banner.test_mode_item"), MODE_TEST)
         self._selector.addItem(tr("mode_banner.production_mode_item"), MODE_PRODUCTION)
         self._selector.currentIndexChanged.connect(self._on_selection_changed)
 
         layout = QHBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(12)
         layout.addWidget(self._label, stretch=1)
         layout.addWidget(self._selector)
 

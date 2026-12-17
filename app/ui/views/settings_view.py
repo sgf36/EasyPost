@@ -47,6 +47,7 @@ from app.services.mobile_pairing import (
     record_no_phones_paired,
     revoke_all_phones,
 )
+from app.ui.layout import configure_form
 from app.ui.views.pair_mobile_view import unpair_error_text
 from app.ui.widgets.async_worker import run_async
 from app.ui.widgets.key_verification import FIELD_TEST, mark_field, verify_key_slots
@@ -58,6 +59,7 @@ class SettingsView(QWidget):
         self._pending_webhook_task = None
 
         title = QLabel(tr("settings.title"))
+        title.setWordWrap(True)
 
         self._test_key_input = QLineEdit()
         self._prod_key_input = QLineEdit()
@@ -72,6 +74,7 @@ class SettingsView(QWidget):
             show_keys_btn.hide()
 
         form = QFormLayout()
+        configure_form(form)
         form.addRow(tr("settings.test_key_label"), self._test_key_input)
         form.addRow(tr("settings.prod_key_label"), self._prod_key_input)
 
@@ -208,6 +211,7 @@ class SettingsView(QWidget):
         self._offset_y_spin = self._make_offset_spin(settings.label_offset_y_mm)
 
         form = QFormLayout()
+        configure_form(form)
         form.addRow(tr("settings.label_format_label"), self._label_format_combo)
         form.addRow(tr("settings.label_size_label"), self._label_size_combo)
         form.addRow(tr("print_sheet.template_label"), self._sheet_combo)

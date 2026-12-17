@@ -46,7 +46,7 @@ from app.services.addresses import (
     save_address_locally,
     verify_address,
 )
-from app.services.carriers import carriers_present_in, for_carrier
+from app.services.carriers import carriers_present_in, for_carrier, service_requires_signature
 from app.services.formatting import display_carrier, humanize_code
 from app.services import rates as rate_rules
 from app.services.insurance import INSURANCE_MAX_USD
@@ -65,8 +65,10 @@ from app.services.shipments import (
     save_shipment_locally,
 )
 from app.core.review_prompt import mark_session_friction, note_successful_shipment
+from app.ui.layout import configure_form
 from app.ui.open_file import open_label
 from app.ui.theme import TEXT_MUTED
+from app.ui.widgets.manifest_pdf_dialog import show_manifest_pdfs, urls_from_scan_forms
 from app.ui.widgets.async_worker import run_async
 from app.ui.widgets.carrier_combo import CarrierCombo
 from app.ui.widgets.chips import badge
@@ -167,7 +169,7 @@ def _service_enhancements(rate) -> list[str]:
     enhancements: list[str] = []
     if "tracked" in name:
         enhancements.append("tracked")
-    if "signed" in name or "signature" in name:
+    if service_requires_signature(name):
         enhancements.append("signed")
     if getattr(rate, "delivery_date_guaranteed", False) or "guaranteed" in name:
         enhancements.append("guaranteed")
@@ -589,7 +591,7 @@ class CreateShipmentView(QWidget):
         form = QFormLayout()
         # A label beside a field that cannot fit moves above it instead of
         # widening the page.
-        form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
+        configure_form(form)
 
         self._from_combo = _narrowable_combo()
         self._to_combo = _narrowable_combo()
@@ -782,7 +784,7 @@ class CreateShipmentView(QWidget):
         widget.setVisible(False)
         form = QFormLayout(widget)
         form.setContentsMargins(8, 4, 0, 4)
-        form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
+        configure_form(form)
 
         self._inline_name = QLineEdit()
         self._inline_company = QLineEdit()
@@ -1148,6 +1150,7 @@ class CreateShipmentView(QWidget):
         self._customs_certify_checkbox = QCheckBox(tr("create_shipment.customs_certify_checkbox"))
 
         form = QFormLayout()
+        configure_form(form)
         form.addRow(tr("create_shipment.contents_type_label"), self._contents_type_combo)
         form.addRow(tr("create_shipment.contents_explanation_label"), self._contents_explanation_input)
         form.addRow(tr("create_shipment.restriction_type_label"), self._restriction_type_combo)
@@ -1177,6 +1180,7 @@ class CreateShipmentView(QWidget):
         add_item_btn = QPushButton(tr("create_shipment.add_customs_item_button"))
         add_item_btn.clicked.connect(self._on_add_customs_item)
         hts_hint = QLabel(tr("create_shipment.customs_hts_hint"))
+        hts_hint.setWordWrap(True)
 
         items_layout = QVBoxLayout()
         items_layout.addWidget(self._customs_items_table)
@@ -2439,17 +2443,11 @@ class CreateShipmentView(QWidget):
         self._pending_task.failed.connect(self._on_manifest_error)
 
     def _on_manifest_done(self, scan_form) -> None:
+        self._manifest_btn.setEnabled(True)
         save_scan_form_locally(scan_form)
-        path_to_open = getattr(scan_form, "form_url", None)
-        if path_to_open:
-            reply = QMessageBox.question(
-                self,
-                tr("create_shipment.manifest_created_title"),
-                tr("create_shipment.manifest_created_body"),
-                QMessageBox.StandardButton.Open | QMessageBox.StandardButton.Close,
-            )
-            if reply == QMessageBox.StandardButton.Open:
-                open_label(path_to_open)
+        urls = urls_from_scan_forms([scan_form])
+        if urls:
+            show_manifest_pdfs(urls, self)
         else:
             QMessageBox.information(
                 self,

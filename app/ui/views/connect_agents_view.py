@@ -45,6 +45,7 @@ from app.core.mcp_relay_client import (
 )
 from app.core.settings import load_settings, save_settings
 from app.i18n import tr
+from app.ui.layout import configure_form, page_title
 from app.services.mcp_runner import (
     ABANDONED_AFTER_SECONDS,
     execute_approved,
@@ -67,7 +68,7 @@ class ConnectAgentsView(QWidget):
 
         content = QWidget()
         layout = QVBoxLayout(content)
-        layout.addWidget(QLabel(f"<h2>{tr('connect_agents.title')}</h2>"))
+        layout.addWidget(page_title(tr("connect_agents.title")))
 
         if not MCP_SUPPORTED:
             layout.addWidget(self._build_unsupported_notice())
@@ -280,6 +281,7 @@ class ConnectAgentsView(QWidget):
         self._limit_currency.currentTextChanged.connect(self._on_settings_changed)
 
         limits = QFormLayout()
+        configure_form(limits)
         limits.addRow(tr("connect_agents.max_purchase_label"), self._max_purchase)
         limits.addRow(tr("connect_agents.daily_limit_label"), self._daily_limit)
         limits.addRow(tr("connect_agents.limit_currency_label"), self._limit_currency)

@@ -58,6 +58,27 @@ def test_no_op_on_store_build(monkeypatch):
     assert uc.check_for_update() is None
 
 
+def test_preferred_asset_picks_windows_zip(monkeypatch):
+    monkeypatch.setattr(uc.sys, "platform", "win32")
+    assets = [
+        {"name": "EasyPostDesktop.msix", "browser_download_url": "https://x/msix"},
+        {"name": "EasyPostDesktop-Windows-x64.zip", "browser_download_url": "https://x/zip"},
+        {"name": "EasyPostDesktop-macOS.dmg", "browser_download_url": "https://x/dmg"},
+    ]
+    picked = uc._preferred_asset(assets)
+    assert picked["name"].endswith(".zip")
+
+
+def test_preferred_asset_skips_mas_dmg(monkeypatch):
+    monkeypatch.setattr(uc.sys, "platform", "darwin")
+    assets = [
+        {"name": "EasyPostDesktop-MAS.dmg", "browser_download_url": "https://x/mas"},
+        {"name": "EasyPostDesktop-macOS.dmg", "browser_download_url": "https://x/dmg"},
+    ]
+    picked = uc._preferred_asset(assets)
+    assert picked["name"] == "EasyPostDesktop-macOS.dmg"
+
+
 def test_no_op_on_mas_build(monkeypatch):
     monkeypatch.setattr(uc, "STORE_BUILD", False)
     monkeypatch.setattr(uc, "MAS_BUILD", True)

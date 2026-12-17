@@ -1,17 +1,26 @@
 """Dismissable "a newer version is available" banner (direct-download builds).
 
-Hidden until :meth:`show_update` is called with a release tag. Offers a link to
-the download page and a dismiss control; dismissing records the version in
-settings so the banner stays quiet until something newer still ships.
+Hidden until :meth:`show_update` is called with a release tag. Download saves
+the GitHub zip/dmg through a Save dialog inside the app; the website is not
+opened. Dismissing records the version in settings so the banner stays quiet
+until something newer still ships.
 """
 
-from PySide6.QtCore import Qt, QUrl
-from PySide6.QtGui import QDesktopServices
-from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QWidget
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (
+    QFileDialog,
+    QHBoxLayout,
+    QLabel,
+    QMessageBox,
+    QPushButton,
+    QSizePolicy,
+    QWidget,
+)
 
 from app.core.settings import load_settings, save_settings
-from app.core.update_check import RELEASES_PAGE
+from app.core.update_check import download_release_asset, latest_release_asset
 from app.i18n import tr
+from app.ui.widgets.async_worker import run_async
 
 _BANNER_STYLE = (
     "background-color: #2f855a; color: white; padding: 6px 12px;"
@@ -32,6 +41,7 @@ class UpdateBanner(QWidget):
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self._version = ""
+        self._pending_task = None
 
         self._label = QLabel()
         self._label.setWordWrap(True)
@@ -40,16 +50,18 @@ class UpdateBanner(QWidget):
         self._download_btn.setObjectName("updateDownloadButton")
         self._download_btn.setStyleSheet(_LINK_STYLE)
         self._download_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        self._download_btn.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
         self._download_btn.clicked.connect(self._on_download)
 
         self._close_btn = QPushButton("×")  # ×
         self._close_btn.setStyleSheet(_CLOSE_STYLE)
         self._close_btn.setCursor(Qt.CursorShape.PointingHandCursor)
-        self._close_btn.setFixedWidth(28)
+        self._close_btn.setFixedSize(28, 28)
         self._close_btn.clicked.connect(self._on_dismiss)
 
         layout = QHBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(8)
         layout.addWidget(self._label, stretch=1)
         layout.addWidget(self._download_btn)
         layout.addWidget(self._close_btn)
@@ -70,7 +82,50 @@ class UpdateBanner(QWidget):
         self.show()
 
     def _on_download(self) -> None:
-        QDesktopServices.openUrl(QUrl(RELEASES_PAGE))
+        self._download_btn.setEnabled(False)
+        self._pending_task = run_async(latest_release_asset, self)
+        self._pending_task.succeeded.connect(self._on_asset_ready)
+        self._pending_task.failed.connect(self._on_download_failed)
+
+    def _on_asset_ready(self, asset) -> None:
+        self._download_btn.setEnabled(True)
+        if not asset:
+            QMessageBox.warning(
+                self.window(),
+                tr("update_banner.error_title"),
+                tr("update_banner.no_asset"),
+            )
+            return
+        name, url = asset
+        path, _ = QFileDialog.getSaveFileName(
+            self.window(),
+            tr("update_banner.save_dialog_title"),
+            name,
+        )
+        if not path:
+            return
+        self._download_btn.setEnabled(False)
+        self._pending_task = run_async(
+            lambda: download_release_asset(url, path), self
+        )
+        self._pending_task.succeeded.connect(lambda _=None: self._on_saved(path))
+        self._pending_task.failed.connect(self._on_download_failed)
+
+    def _on_saved(self, path: str) -> None:
+        self._download_btn.setEnabled(True)
+        QMessageBox.information(
+            self.window(),
+            tr("update_banner.saved_title"),
+            tr("update_banner.saved_body", path=path),
+        )
+
+    def _on_download_failed(self, exc: Exception) -> None:
+        self._download_btn.setEnabled(True)
+        QMessageBox.warning(
+            self.window(),
+            tr("update_banner.error_title"),
+            tr("update_banner.download_failed", error=str(exc)),
+        )
 
     def _on_dismiss(self) -> None:
         settings = load_settings()

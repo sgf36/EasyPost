@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QMessageBox,
     QPushButton,
+    QSizePolicy,
     QTableWidget,
     QTableWidgetItem,
     QVBoxLayout,
@@ -22,6 +23,7 @@ from app.core.webhook_manager import webhook_manager
 from app.i18n import tr
 from app.services.formatting import display_carrier, display_status
 from app.services.tracking import create_tracker, list_trackers, refresh_all_trackers, save_tracker_locally
+from app.ui.layout import page_title
 from app.ui.widgets.async_worker import run_async
 from app.ui.widgets.carrier_combo import CarrierCombo
 
@@ -47,7 +49,7 @@ class TrackingView(QWidget):
         self._status_label.setVisible(False)
 
         layout = QVBoxLayout(self)
-        layout.addWidget(QLabel(f"<h2>{tr('tracking.title')}</h2>"))
+        layout.addWidget(page_title(tr("tracking.title")))
         layout.addWidget(self._build_add_group())
         layout.addWidget(self._status_label)
         layout.addWidget(self._build_table_group(), stretch=1)
@@ -72,13 +74,17 @@ class TrackingView(QWidget):
         # dropdown offers the known names without making them the only ones.
         self._carrier_input = CarrierCombo(free_text=True)
         self._carrier_input.set_placeholder(tr("tracking.carrier_placeholder"))
+        self._carrier_input.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Fixed)
+        self._carrier_input.setMaximumWidth(220)
         self._carrier_input.load_catalogue()
 
         add_btn = QPushButton(tr("tracking.add_button"))
+        add_btn.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
         add_btn.clicked.connect(self._on_add_clicked)
         self._add_btn = add_btn
 
         row = QHBoxLayout()
+        row.setSpacing(8)
         row.addWidget(self._tracking_code_input, stretch=1)
         row.addWidget(self._carrier_input)
         row.addWidget(add_btn)
@@ -90,8 +96,11 @@ class TrackingView(QWidget):
         columns = [tr(key) for key in _COLUMN_KEYS]
         self._table = QTableWidget(0, len(columns))
         self._table.setHorizontalHeaderLabels(columns)
-        self._table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        header = self._table.horizontalHeader()
+        header.setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
+        header.setSectionResizeMode(2, QHeaderView.ResizeMode.Stretch)
         self._table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
+        self._table.setWordWrap(False)
 
         refresh_btn = QPushButton(tr("tracking.refresh_all_button"))
         refresh_btn.clicked.connect(self._refresh_all)

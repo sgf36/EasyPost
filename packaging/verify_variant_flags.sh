@@ -29,13 +29,15 @@ if [ "$missing" -ne 0 ]; then
   exit 1
 fi
 
-# The Store-only flag must NOT be here: on a direct build it would gate
-# production behind a Store add-on that this variant cannot sell.
-stray="$(find "$root" -name store_build.flag -print -quit 2>/dev/null || true)"
-if [ -n "$stray" ]; then
-  echo "::error::store_build.flag leaked into the direct-download bundle: $stray"
-  echo "::error::Production would be gated behind a Store add-on that isn't sold here."
-  exit 1
-fi
+# Store-only flags must NOT be here: they would gate production behind a
+# Microsoft Store add-on or Mac App Store IAP this variant cannot sell.
+for stray_name in store_build.flag mas_build.flag; do
+  stray="$(find "$root" -name "$stray_name" -print -quit 2>/dev/null || true)"
+  if [ -n "$stray" ]; then
+    echo "::error::$stray_name leaked into the direct-download bundle: $stray"
+    echo "::error::Production would be gated behind a store IAP that isn't sold here."
+    exit 1
+  fi
+done
 
-echo "Both variant flags are present, and store_build.flag is absent, as required."
+echo "Both variant flags are present, and store/MAS flags are absent, as required."

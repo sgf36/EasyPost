@@ -22,6 +22,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QMessageBox,
     QPushButton,
+    QSizePolicy,
     QVBoxLayout,
     QWidget,
 )
@@ -30,19 +31,20 @@ from app.core import label_sheet
 from app.core.settings import load_settings
 from app.i18n import tr
 from app.services.label_sheets import build_print_sheet, fetch_label_images, remember_defaults
+from app.ui.layout import configure_form, fit_widget_to_screen
 from app.ui.widgets.async_worker import run_async
-
-_PREVIEW_W = 360
-_PREVIEW_H = 480
 
 
 class PrintSheetDialog(QDialog):
     def __init__(self, label_urls: list[str], parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setWindowTitle(tr("print_sheet.title"))
+        self.setSizeGripEnabled(True)
+        fit_widget_to_screen(self, 820, 620, min_w=520, min_h=400)
         self._urls = [u for u in label_urls if u]
         self._images: list[bytes] = []
         self._failed: list[str] = []
+        self._preview_image: QImage | None = None
         self._pending_task = None
         settings = load_settings()
 
@@ -50,6 +52,7 @@ class PrintSheetDialog(QDialog):
 
         # --- Left: controls ------------------------------------------------
         form = QFormLayout()
+        configure_form(form)
         self._template_combo = QComboBox()
         for t in label_sheet.list_templates():
             self._template_combo.addItem(t.name, t.key)
@@ -90,7 +93,8 @@ class PrintSheetDialog(QDialog):
         # --- Right: preview ------------------------------------------------
         preview_group = QGroupBox(tr("print_sheet.preview_group"))
         self._preview = QLabel()
-        self._preview.setFixedSize(_PREVIEW_W, _PREVIEW_H)
+        self._preview.setMinimumSize(200, 260)
+        self._preview.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         self._preview.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self._preview.setStyleSheet("background:#f4f4f4;border:1px solid #ccc;")
         pv = QVBoxLayout()
@@ -177,16 +181,28 @@ class PrintSheetDialog(QDialog):
                 self._images, template, printer_type=ptype, offset_x_mm=ox, offset_y_mm=oy
             )
         except Exception:
+            self._preview_image = None
             self._preview.clear()
             return
-        img = QImage.fromData(png, "PNG")
-        pix = QPixmap.fromImage(img).scaled(
-            _PREVIEW_W,
-            _PREVIEW_H,
+        self._preview_image = QImage.fromData(png, "PNG")
+        self._scale_preview()
+
+    def _scale_preview(self) -> None:
+        if self._preview_image is None or self._preview_image.isNull():
+            return
+        target = self._preview.size()
+        if target.width() < 8 or target.height() < 8:
+            target = self._preview.minimumSize()
+        pix = QPixmap.fromImage(self._preview_image).scaled(
+            target,
             Qt.AspectRatioMode.KeepAspectRatio,
             Qt.TransformationMode.SmoothTransformation,
         )
         self._preview.setPixmap(pix)
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self._scale_preview()
 
     # -- save ---------------------------------------------------------------
     def _on_save(self) -> None:

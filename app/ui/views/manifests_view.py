@@ -3,13 +3,11 @@
 import logging
 from functools import partial
 
-from PySide6.QtCore import Qt, QUrl
-from PySide6.QtGui import QDesktopServices
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QGroupBox,
     QHBoxLayout,
-    QHeaderView,
     QLabel,
     QListWidget,
     QListWidgetItem,
@@ -34,7 +32,14 @@ from app.services.manifests import (
     save_scan_form_locally,
     save_scan_forms_locally,
 )
+from app.ui.layout import (
+    configure_action_table,
+    page_title,
+    size_action_column,
+    wrapping_button_grid,
+)
 from app.ui.widgets.async_worker import run_async
+from app.ui.widgets.manifest_pdf_dialog import show_manifest_pdfs, urls_from_scan_forms
 
 logger = logging.getLogger(__name__)
 
@@ -49,7 +54,7 @@ class ManifestsView(QWidget):
         self._synced_modes: set[str] = set()
 
         layout = QVBoxLayout(self)
-        layout.addWidget(QLabel(f"<h2>{tr('manifests.title')}</h2>"))
+        layout.addWidget(page_title(tr("manifests.title")))
         intro = QLabel(tr("manifests.intro"))
         intro.setWordWrap(True)
         layout.addWidget(intro)
@@ -74,11 +79,9 @@ class ManifestsView(QWidget):
         self._create_btn = QPushButton(tr("manifests.create_button"))
         self._create_btn.clicked.connect(self._on_create)
 
-        buttons = QHBoxLayout()
-        buttons.addWidget(self._select_all_btn)
-        buttons.addWidget(self._refresh_eligible_btn)
-        buttons.addStretch(1)
-        buttons.addWidget(self._create_btn)
+        buttons = wrapping_button_grid(
+            (self._select_all_btn, self._refresh_eligible_btn, self._create_btn)
+        )
 
         group_layout = QVBoxLayout()
         eligible_lbl = QLabel(tr("manifests.eligible_label"))
@@ -100,10 +103,9 @@ class ManifestsView(QWidget):
             tr("manifests.col_created"),
             "",
         ])
-        self._table.horizontalHeader().setSectionResizeMode(
-            QHeaderView.ResizeMode.Stretch
-        )
+        configure_action_table(self._table, action_col=_TABLE_COLUMNS - 1, stretch_cols=(2,))
         self._table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
+        self._table.setWordWrap(False)
         layout = QVBoxLayout()
         layout.addWidget(self._table)
         group.setLayout(layout)
@@ -137,7 +139,11 @@ class ManifestsView(QWidget):
         # a switch must not be saved into the other mode.
         if client_manager.active_mode != mode:
             return
-        save_scan_forms_locally(forms)
+        try:
+            save_scan_forms_locally(forms)
+        except Exception:
+            logger.exception("Could not save manifests fetched from EasyPost")
+            return
         self._synced_modes.add(mode)
         self._refresh_eligible()
         self._refresh_table()
@@ -203,9 +209,16 @@ class ManifestsView(QWidget):
     def _on_created(self, scan_forms: list) -> None:
         self._create_btn.setEnabled(True)
         for sf in scan_forms:
-            save_scan_form_locally(sf)
+            try:
+                save_scan_form_locally(sf)
+            except Exception:
+                logger.exception("Could not save ScanForm %s after create", getattr(sf, "id", "?"))
         self._refresh_eligible()
         self._refresh_table()
+        urls = urls_from_scan_forms(scan_forms)
+        if urls:
+            show_manifest_pdfs(urls, self)
+            return
         if len(scan_forms) == 1:
             status = getattr(scan_forms[0], "status", "creating")
             QMessageBox.information(
@@ -230,7 +243,11 @@ class ManifestsView(QWidget):
         )
 
     def _refresh_table(self) -> None:
-        records = list_local_scan_forms()
+        try:
+            records = list_local_scan_forms()
+        except Exception:
+            logger.exception("Could not list local manifests")
+            return
         self._table.setRowCount(len(records))
         for row, rec in enumerate(records):
             values = [
@@ -257,6 +274,7 @@ class ManifestsView(QWidget):
                 actions_layout.addWidget(pdf_btn)
 
             self._table.setCellWidget(row, _TABLE_COLUMNS - 1, actions)
+        size_action_column(self._table, _TABLE_COLUMNS - 1)
 
     def _on_refresh_status(self, scan_form_id: str) -> None:
         self._pending_task = run_async(
@@ -277,6 +295,5 @@ class ManifestsView(QWidget):
         self._refresh_eligible()
         self._refresh_table()
 
-    @staticmethod
-    def _open_pdf(url: str) -> None:
-        QDesktopServices.openUrl(QUrl(url))
+    def _open_pdf(self, url: str, _checked: bool = False) -> None:
+        show_manifest_pdfs([url], self)

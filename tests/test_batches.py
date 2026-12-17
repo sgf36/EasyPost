@@ -291,6 +291,41 @@ def test_per_row_carrier_service_passes_to_shipment_params():
     params = _row_to_shipment_params(row, "adr_uk")
     assert params["carrier"] == "RoyalMailV3"
     assert params["service"] == "RoyalMail2ndClassSignedFor"
+    # Skip-picker trap: a per-row SignedFor service must still carry SIGNATURE
+    # even though the batch ServicePicker never ran.
+    assert params["options"]["delivery_confirmation"] == "SIGNATURE"
+
+
+def test_per_row_unsigned_service_does_not_set_signature():
+    params = _row_to_shipment_params(
+        _gb_row(carrier="RoyalMailV3", service="RoyalMail2ndClass"),
+        "adr_uk",
+    )
+    assert params["carrier"] == "RoyalMailV3"
+    assert params["service"] == "RoyalMail2ndClass"
+    assert "delivery_confirmation" not in params["options"]
+
+
+def test_per_row_international_signed_sets_signature():
+    params = _row_to_shipment_params(
+        _gb_row(
+            to_city="Augsburg", to_zip="86150", to_country="DE",
+            carrier="RoyalMailV3", service="InternationalSignedOnAccount",
+        ),
+        "adr_uk",
+    )
+    assert params["service"] == "InternationalSignedOnAccount"
+    assert params["options"]["delivery_confirmation"] == "SIGNATURE"
+
+
+def test_picker_delivery_confirmation_is_kept_on_unsigned_row():
+    """A batch-level checkbox still wins over the per-row heuristic."""
+    params = _row_to_shipment_params(
+        _gb_row(carrier="RoyalMailV3", service="RoyalMail2ndClass"),
+        "adr_uk",
+        delivery_confirmation="ADULT_SIGNATURE",
+    )
+    assert params["options"]["delivery_confirmation"] == "ADULT_SIGNATURE"
 
 
 def test_per_row_carrier_service_overrides_batch_level():

@@ -270,6 +270,14 @@ _COLUMN_MIGRATIONS = [
     ("shipments", "provider", "TEXT DEFAULT 'easypost'"),
     ("shipments", "to_country", "TEXT"),
     ("shipments", "from_country", "TEXT"),
+    # 1.8.x renamed/added ScanForm columns. Databases created on 1.6/1.7 have
+    # `shipment_count` and no `address`/`batch_id`/`num_shipments`. CREATE TABLE
+    # IF NOT EXISTS leaves those installs untouched, so listing manifests
+    # KeyError'd on the missing fields and every new ScanForm INSERT failed —
+    # history stayed blank and Create Manifest never saved (17 Dec 2026).
+    ("scan_forms", "address", "TEXT"),
+    ("scan_forms", "batch_id", "TEXT"),
+    ("scan_forms", "num_shipments", "INTEGER"),
 ]
 
 
@@ -292,6 +300,22 @@ def _apply_column_migrations(conn) -> list[str]:
         conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {definition}")
         applied.append(f"{table}.{column}")
     return applied
+
+
+def _backfill_scan_form_shipment_counts(conn) -> None:
+    """Copy 1.6/1.7 ``shipment_count`` onto the 1.8 ``num_shipments`` column."""
+    tables = {
+        row["name"]
+        for row in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")
+    }
+    if "scan_forms" not in tables:
+        return
+    cols = _existing_columns(conn, "scan_forms")
+    if "num_shipments" in cols and "shipment_count" in cols:
+        conn.execute(
+            "UPDATE scan_forms SET num_shipments = shipment_count "
+            "WHERE num_shipments IS NULL AND shipment_count IS NOT NULL"
+        )
 
 
 def _reset_untrustworthy_verified_flags(conn) -> int:
@@ -361,6 +385,7 @@ def init_db() -> None:
         if _needs_migration(conn):
             _backup_database()
         added = _apply_column_migrations(conn)
+        _backfill_scan_form_shipment_counts(conn)
         cleared = _reset_untrustworthy_verified_flags(conn)
     if added:
         logger.info("Added database columns: %s", ", ".join(added))

@@ -36,5 +36,9 @@ def test_plain_service_has_no_enhancements():
     assert _service_enhancements(_rate("RoyalMail1stClass")) == []
 
 
+def test_unsigned_service_is_not_badged_signed():
+    assert _service_enhancements(_rate("InternationalUnsignedOnAccount")) == []
+
+
 def test_missing_service_name_is_safe():
     assert _service_enhancements(SimpleNamespace()) == []

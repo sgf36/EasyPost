@@ -37,8 +37,9 @@ from PySide6.QtWidgets import (
 from app.core import activation
 from app.core.license import PADDLE_CHECKOUT_URL, activate, deactivate, verify_license
 from app.i18n import is_rtl, tr
+from app.ui.layout import fit_widget_to_screen
 
-_CARD_MAX_WIDTH = 460
+_CARD_MAX_WIDTH = 520
 
 _CARD_STYLE = """
 QFrame#licenseCard {
@@ -240,6 +241,7 @@ class _ReleaseDialog(QDialog):
         super().__init__(parent)
         self.selected = ""
         self.setWindowTitle(tr("license_gate.release_title"))
+        fit_widget_to_screen(self, 460, 360, min_w=360, min_h=280)
 
         layout = QVBoxLayout(self)
         heading = QLabel(tr("license_gate.release_body", seats=info.seats))

@@ -126,6 +126,8 @@ def pack() -> None:
 # Store package would gate a Store purchase behind the app's own second paywall,
 # which breaches Microsoft's policies.
 DIRECT_ONLY_FLAGS = ("license_required.flag", "mcp_supported.flag")
+# mas_build.flag would send the Windows Store gate down the StoreKit path.
+FORBIDDEN_STORE_FLAGS = DIRECT_ONLY_FLAGS + ("mas_build.flag",)
 # The Store build must carry exactly this one, so production is gated behind the
 # Store "Production unlock" add-on rather than being free-for-all.
 REQUIRED_STORE_FLAG = "store_build.flag"
@@ -147,10 +149,10 @@ def verify_store_variant() -> None:
     with zipfile.ZipFile(output_msix) as archive:
         names = archive.namelist()
 
-    strays = [n for n in names if any(n.endswith(f) for f in DIRECT_ONLY_FLAGS)]
+    strays = [n for n in names if any(n.endswith(f) for f in FORBIDDEN_STORE_FLAGS)]
     if strays:
         raise SystemExit(
-            "MSIX contains files that belong only to the direct download:\n  "
+            "MSIX contains files that belong to another channel:\n  "
             + "\n  ".join(strays)
         )
     if not any(n.endswith(REQUIRED_STORE_FLAG) for n in names):

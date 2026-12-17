@@ -9,7 +9,6 @@ from PySide6.QtWidgets import (
     QFormLayout,
     QGroupBox,
     QHBoxLayout,
-    QHeaderView,
     QLabel,
     QLineEdit,
     QListWidget,
@@ -39,6 +38,13 @@ from app.services.claims import (
     refresh_claim_status,
     save_claim_locally,
 )
+from app.ui.layout import (
+    configure_action_table,
+    configure_form,
+    page_title,
+    size_action_column,
+    wrapping_label,
+)
 from app.ui.widgets.async_worker import run_async
 from app.ui.widgets.purchase_confirm import confirm_if_production
 
@@ -60,7 +66,7 @@ class ClaimsView(QWidget):
         self._pending_task = None
 
         layout = QVBoxLayout(self)
-        layout.addWidget(QLabel(f"<h2>{tr('claims.title')}</h2>"))
+        layout.addWidget(page_title(tr("claims.title")))
         # Wrapped, or the sentence sets the minimum width of the whole page —
         # every view sits in a QScrollArea with setWidgetResizable(True), which
         # honours a non-wrapping label's full single-line width.
@@ -75,6 +81,7 @@ class ClaimsView(QWidget):
     def _build_form_group(self) -> QGroupBox:
         group = QGroupBox(tr("claims.form_group_title"))
         form = QFormLayout()
+        configure_form(form)
 
         self._tracking_code_input = QLineEdit()
         self._type_combo = QComboBox()
@@ -96,7 +103,7 @@ class ClaimsView(QWidget):
         # document, so the files have to be collectable here.
         self._attachments: list[str] = []
         self._attachments_list = QListWidget()
-        self._attachments_list.setMaximumHeight(72)
+        self._attachments_list.setMaximumHeight(120)
         add_file_btn = QPushButton(tr("claims.add_attachment_button"))
         add_file_btn.clicked.connect(self._on_add_attachment)
         clear_files_btn = QPushButton(tr("claims.clear_attachments_button"))
@@ -125,7 +132,7 @@ class ClaimsView(QWidget):
         form.addRow(tr("claims.payment_method_label"), self._payment_combo)
         form.addRow(tr("claims.attachments_label"), files_widget)
         form.addRow("", self._attachment_note)
-        form.addRow("", QLabel(tr("claims.filing_window_note")))
+        form.addRow("", wrapping_label(tr("claims.filing_window_note")))
 
         self._on_type_changed()
 
@@ -148,8 +155,9 @@ class ClaimsView(QWidget):
             tr("claims.col_status"),
             "",
         ])
-        self._table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
+        configure_action_table(self._table, action_col=len(_COLUMNS) - 1, stretch_cols=(3,))
         self._table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
+        self._table.setWordWrap(False)
         layout = QVBoxLayout()
         layout.addWidget(self._table)
         group.setLayout(layout)
@@ -264,6 +272,7 @@ class ClaimsView(QWidget):
             cancel_btn.clicked.connect(partial(self._on_cancel_claim, rec.id))
             actions_layout.addWidget(cancel_btn)
             self._table.setCellWidget(row, len(_COLUMNS) - 1, actions)
+        size_action_column(self._table, len(_COLUMNS) - 1)
 
     def _on_check_status(self, claim_id: str) -> None:
         self._pending_task = run_async(lambda: refresh_claim_status(claim_id), self)

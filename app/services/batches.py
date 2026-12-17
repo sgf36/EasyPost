@@ -26,6 +26,7 @@ from app.services.carriers import (
     carrier_display_name,
     carrier_is_known,
     service_levels_for_carrier,
+    service_requires_signature,
 )
 from app.services.packages import package_code_from_choice
 from app.services.shipments import preferred_label_options
@@ -626,12 +627,36 @@ def _row_to_shipment_params(
             "width": float(parse_file_number(f["width"])),
             "height": float(parse_file_number(f["height"])),
         })
+    # THE reason a batch can be bought at all. Unlike a single shipment — where
+    # the user picks a rate from the rates table and buys that rate id — a batch
+    # is never rated: `batch.buy` takes no body and EasyPost selects nothing for
+    # you. The carrier and service must be declared here, at creation time, or
+    # every shipment fails at purchase with "A carrier and service must be
+    # provided to purchase through a Batch."
+    #
+    # Per-row values override the batch-level defaults, so a single spreadsheet
+    # can mix carriers (e.g. Royal Mail domestic + DHL eCS international).
+    row_carrier = f.get("carrier", "").strip()
+    row_service = f.get("service", "").strip()
+    effective_carrier = row_carrier or carrier
+    effective_service = row_service or service
+
     # Same printed-label format/size as a single shipment — label_size is only
     # honoured at creation time, so a batch has to carry it too. A signature
     # request rides along in the same options object.
+    #
+    # Live trap, 17 Dec 2026: when every row names its own carrier/service the
+    # Batch page skips the ServicePicker, so SIGNATURE was never set. Royal Mail
+    # then refused SignedFor / InternationalSigned at purchase with "does not
+    # offer service … for this shipment". The picker already locks the checkbox
+    # on for a *batch-level* signed service; a per-row signed service needs the
+    # same option on that shipment only, so unsigned rows in the same file stay
+    # unsigned.
     options = dict(preferred_label_options())
     if delivery_confirmation:
         options["delivery_confirmation"] = delivery_confirmation
+    elif service_requires_signature(effective_service or ""):
+        options["delivery_confirmation"] = "SIGNATURE"
 
     params = {
         "to_address": {
@@ -653,19 +678,6 @@ def _row_to_shipment_params(
         "options": options,
     }
 
-    # THE reason a batch can be bought at all. Unlike a single shipment — where
-    # the user picks a rate from the rates table and buys that rate id — a batch
-    # is never rated: `batch.buy` takes no body and EasyPost selects nothing for
-    # you. The carrier and service must be declared here, at creation time, or
-    # every shipment fails at purchase with "A carrier and service must be
-    # provided to purchase through a Batch."
-    #
-    # Per-row values override the batch-level defaults, so a single spreadsheet
-    # can mix carriers (e.g. Royal Mail domestic + DHL eCS international).
-    row_carrier = f.get("carrier", "").strip()
-    row_service = f.get("service", "").strip()
-    effective_carrier = row_carrier or carrier
-    effective_service = row_service or service
     if effective_carrier:
         params["carrier"] = effective_carrier
     if effective_service:

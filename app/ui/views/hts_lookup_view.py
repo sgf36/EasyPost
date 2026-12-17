@@ -10,7 +10,6 @@ from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import (
     QGroupBox,
     QHBoxLayout,
-    QHeaderView,
     QLabel,
     QLineEdit,
     QPushButton,
@@ -23,6 +22,7 @@ from PySide6.QtWidgets import (
 from app.core.errors import format_api_error
 from app.i18n import tr
 from app.services.hts_lookup import search_hts_codes
+from app.ui.layout import configure_action_table, page_title, size_action_column
 from app.ui.widgets.async_worker import run_async
 
 _COLUMN_COUNT = 6
@@ -34,7 +34,7 @@ class HtsLookupView(QWidget):
         self._pending_task = None
 
         layout = QVBoxLayout(self)
-        layout.addWidget(QLabel(f"<h2>{tr('hts_lookup.title')}</h2>"))
+        layout.addWidget(page_title(tr("hts_lookup.title")))
 
         intro = QLabel(tr("hts_lookup.intro"))
         intro.setWordWrap(True)
@@ -76,10 +76,9 @@ class HtsLookupView(QWidget):
                 "",
             ]
         )
-        self._table.horizontalHeader().setSectionResizeMode(
-            1, QHeaderView.ResizeMode.Stretch
-        )
+        configure_action_table(self._table, action_col=_COLUMN_COUNT - 1, stretch_cols=(1,))
         self._table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
+        self._table.setWordWrap(False)
 
         layout = QVBoxLayout()
         layout.addWidget(self._status_label)
@@ -114,6 +113,7 @@ class HtsLookupView(QWidget):
             copy_btn.setEnabled(bool(r.htsno))
             copy_btn.clicked.connect(partial(self._on_copy_clicked, r.htsno))
             self._table.setCellWidget(row, _COLUMN_COUNT - 1, copy_btn)
+        size_action_column(self._table, _COLUMN_COUNT - 1)
 
         if not results:
             self._status_label.setText(tr("hts_lookup.status_no_results"))
