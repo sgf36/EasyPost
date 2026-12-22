@@ -11,15 +11,16 @@
  * So the banner below is drawn for them instead, pointing at whichever store
  * can actually serve the machine they are on:
  *
- *   macOS          the Mac App Store
- *   Windows        the Microsoft Store
- *   iOS, no Safari the App Store, for the iPhone companion
- *   anything else  nothing, because nothing is published for it
+ *   macOS           the Mac App Store
+ *   Windows         the Microsoft Store
+ *   iOS, no Safari  the App Store, for the iPhone and iPad companion
+ *   Android tablet  Google Play, for Easy-Post for Tablets
+ *   Android phone   Google Play, for the Android companion
+ *   anything else   nothing, because nothing is published for it
  *
- * That last case is the one worth stating plainly. The Android companion is in
- * testing on Google Play but has no public listing yet, so an Android visitor
- * is shown no banner rather than a link that would take them to a page they
- * cannot install from.
+ * Easy-Post for Tablets is listed for tablets only, so a phone must never be
+ * sent to it: Android browsers put "Mobile" in the user agent on phones and
+ * leave it out on tablets, which is the only signal used to tell them apart.
  *
  * Both variants ship in the HTML rather than being written here, so their text
  * goes through the translation pipeline like everything else. This file only
@@ -45,10 +46,13 @@
     ua = ua || "";
     platform = platform || "";
 
-    // Nothing is published for either, and the Android companion is in testing
-    // on Google Play with no public listing yet. A link would reach a page they
-    // cannot install from, which is worse than no banner.
-    if (/Android|CrOS/.test(ua)) return null;
+    // Nothing is published for ChromeOS. A link would reach a page it cannot
+    // install from, which is worse than no banner.
+    if (/CrOS/.test(ua)) return null;
+
+    // Phones get the companion; tablets get the tablet console, which Google
+    // Play will not offer to a phone.
+    if (/Android/.test(ua)) return /Mobile/.test(ua) ? "android" : "android-tablet";
 
     // iPadOS reports itself as MacIntel and is distinguished only by the touch
     // points. Without this an iPad is offered the Mac App Store.

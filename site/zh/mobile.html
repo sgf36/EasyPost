@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=20261222">
 <link rel="canonical" href="https://easy-post.spencerfields.com/zh/mobile.html"><!-- i18n:begin --><link rel="alternate" hreflang="x-default" href="https://easy-post.spencerfields.com/mobile.html"><link rel="alternate" hreflang="en" href="https://easy-post.spencerfields.com/mobile.html"><link rel="alternate" hreflang="ar" href="https://easy-post.spencerfields.com/ar/mobile.html"><link rel="alternate" hreflang="bn" href="https://easy-post.spencerfields.com/bn/mobile.html"><link rel="alternate" hreflang="de" href="https://easy-post.spencerfields.com/de/mobile.html"><link rel="alternate" hreflang="es" href="https://easy-post.spencerfields.com/es/mobile.html"><link rel="alternate" hreflang="fr" href="https://easy-post.spencerfields.com/fr/mobile.html"><link rel="alternate" hreflang="hi" href="https://easy-post.spencerfields.com/hi/mobile.html"><link rel="alternate" hreflang="id" href="https://easy-post.spencerfields.com/id/mobile.html"><link rel="alternate" hreflang="ja" href="https://easy-post.spencerfields.com/ja/mobile.html"><link rel="alternate" hreflang="mr" href="https://easy-post.spencerfields.com/mr/mobile.html"><link rel="alternate" hreflang="pt" href="https://easy-post.spencerfields.com/pt/mobile.html"><link rel="alternate" hreflang="ru" href="https://easy-post.spencerfields.com/ru/mobile.html"><link rel="alternate" hreflang="sv" href="https://easy-post.spencerfields.com/sv/mobile.html"><link rel="alternate" hreflang="te" href="https://easy-post.spencerfields.com/te/mobile.html"><link rel="alternate" hreflang="ur" href="https://easy-post.spencerfields.com/ur/mobile.html"><link rel="alternate" hreflang="zh" href="https://easy-post.spencerfields.com/zh/mobile.html"><!-- i18n:end --></head>
 <body>
 
@@ -27,9 +27,19 @@
       <strong>Easy-Post Mobile Companion</strong>
       <span>用您的 iPhone 追踪每一个包裹</span>
     </span>
+    <span class="app-banner-text" data-store="android-tablet" hidden>
+      <strong>Easy-Post for Tablets</strong>
+      <span>在平板电脑上处理运输标签、费率和跟踪</span>
+    </span>
+    <span class="app-banner-text" data-store="android" hidden>
+      <strong>Easy-Post Mobile Companion</strong>
+      <span>在手机上跟踪每一件货件</span>
+    </span>
     <a class="app-banner-cta" data-store="mac" hidden href="https://apps.apple.com/app/apple-store/id6797912453?pt=129201947&amp;ct=site-easypost-app-banner&amp;mt=8">查看</a>
-    <a class="app-banner-cta" data-store="windows" hidden href="https://apps.microsoft.com/detail/9ndsdl5lv5b5">查看</a>
+    <a class="app-banner-cta" data-store="windows" hidden href="https://apps.microsoft.com/detail/9NDSDL5LV5B5?cid=site-easypost-app-banner">查看</a>
     <a class="app-banner-cta" data-store="ios" hidden href="https://apps.apple.com/app/apple-store/id6798723985?pt=129201947&amp;ct=site-easypost-app-banner&amp;mt=8">查看</a>
+    <a class="app-banner-cta" data-store="android-tablet" hidden href="https://play.google.com/store/apps/details?id=com.spencerfields.easypostfortablets&amp;referrer=utm_source%3Deasypost-site%26utm_medium%3Dweb%26utm_campaign%3Dsite-easypost-app-banner">查看</a>
+    <a class="app-banner-cta" data-store="android" hidden href="https://play.google.com/store/apps/details?id=com.spencerfields.easypostmobilecompanion&amp;referrer=utm_source%3Deasypost-site%26utm_medium%3Dweb%26utm_campaign%3Dsite-easypost-app-banner">查看</a>
     <button class="app-banner-close" type="button" aria-label="Dismiss this banner">×</button></div>
 </div>
 
@@ -53,7 +63,7 @@
   <div class="wrap">
     <p class="eyebrow">移动版</p>
     <h1>Easy-Post Mobile Companion</h1>
-    <p class="lede">手机上的包裹追踪功能,作为 Easy-Post Desktop 的伴侣应用。已在 App Store 上架 iPhone 版,Android 版正在 Google Play 上进行测试。</p>
+    <p class="lede">手机上的包裹追踪功能,作为 Easy-Post Desktop 的伴侣应用。iPhone 和 iPad 版可在 App Store 获取，Android 版可在 Google Play 获取。</p>
   </div>
 </div>
 
@@ -61,10 +71,11 @@
   <div class="wrap prose">
     <h2>获取应用</h2>
     <p><strong>iPhone</strong> —— 已在 App Store 上架,支持 iOS 15 及以上版本。</p>
-    <ul class="store-badges">
-      <li><a href="https://apps.apple.com/app/apple-store/id6798723985?pt=129201947&amp;ct=site-easypost-mobile&amp;mt=8"><img src="../badge-appstore-zh.svg" width="120" height="44" alt="在 App Store 下载"></a></li>
+    <ul class="store-grid" id="store-status" data-store-status data-label-listed="已上架" data-label-coming="即将推出" data-label-not-listed="尚未上架" data-label-version="版本 {version}" data-label-error="暂时无法检查">
+      <li class="store-card" data-store="companion-ios"><p class="store-name">App Store · Mobile Companion</p><p class="store-meta">正在检查应用商店…</p><a class="store-badge" href="https://apps.apple.com/app/apple-store/id6798723985?pt=129201947&amp;ct=site-easypost-mobile&amp;mt=8" rel="noopener"><img src="../badges/v2/apple/zh.svg" height="44" alt="在 App Store 下载"></a></li>
+      <li class="store-card" data-store="companion-play"><p class="store-name">Google Play · Mobile Companion</p><p class="store-meta">正在检查应用商店…</p><a class="store-badge" href="https://play.google.com/store/apps/details?id=com.spencerfields.easypostmobilecompanion&amp;referrer=utm_source%3Deasypost-site%26utm_medium%3Dweb%26utm_campaign%3Dsite-easypost-mobile" rel="noopener"><img src="../badges/v2/play/zh.png" height="44" alt="Google Play"></a></li>
     </ul>
-    <p><strong>Android</strong> —— 正在 Google Play 上进行测试。此前在本页提供的直接下载方式已下架:以该方式安装的应用无法自动更新,因此每次发布新版本,都会让之前安装的版本被搁置一旁,却毫无提示告知其已被取代。Google Play 版本将以常规方式进行更新。</p>
+    <p><strong>Android</strong> —— 可在 Google Play 获取。此前在本页提供的直接下载方式已下架:以该方式安装的应用无法自动更新,因此每次发布新版本,都会让之前安装的版本被搁置一旁,却毫无提示告知其已被取代。Google Play 版本将以常规方式进行更新。</p>
     <p class="muted">无论在哪个平台上,配对都需要一份已付费的 Easy-Post Desktop 生产环境许可证。</p>
   </div>
 </section>
@@ -93,50 +104,17 @@
 </section>
 
 <footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-cols">
-      <div>
-        <h4>产品</h4>
-        <ul>
-          <li><a href="index.html">概览</a></li>
-          <li><a href="mobile.html">移动应用</a></li>
-          <li><a href="download.html">下载</a></li>
-          <li><a href="pricing.html">价格</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>法律信息</h4>
-        <ul>
-          <li><a href="terms.html">服务条款</a></li>
-          <li><a href="privacy.html">隐私政策</a></li>
-          <li><a href="mobile-privacy.html">移动端隐私政策</a></li>
-          <li><a href="refunds.html">退款政策</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>联系方式</h4>
-        <ul>
-          <li><a href="index.html#support">联系表单</a></li>
-          <li><a href="index.html#support">电子邮件与电话</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Spencer Fields 的其他作品</h4>
-        <ul>
-          <li><a href="https://wren.spencerfields.com">Wren</a></li>
-          <li><a href="https://dawnlist.spencerfields.com">Dawnlist</a></li>
-          <li><a href="https://software.spencerfields.com">全部软件</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="legal-line">Easy-Post Desktop 是 Spencer Fields 的产品,一家在英国注册成立的个体经营者。
-      已在英国信息专员办公室（Information Commissioner's Office）注册为数据控制者。
-      订单由我们授权的经销商及记录商户 Paddle.com Market Ltd 处理,由其负责账单、开票以及任何适用的销售税或增值税事宜。</p>
-    <p class="copyright">© 2026 Spencer Fields。</p>
+  <div class="wrap foot-grid">
+    <div class="foot-col foot-brand"><p>Easy-Post Desktop 是 Spencer Fields 的产品,一家在英国注册成立的个体经营者。已在英国信息专员办公室（Information Commissioner's Office）注册为数据控制者。订单由我们授权的经销商及记录商户 Paddle.com Market Ltd 处理,由其负责账单、开票以及任何适用的销售税或增值税事宜。</p><p class="foot-copy">© 2026 Spencer Fields。</p></div>
+    <nav class="foot-col" aria-label="Easy-Post"><h2>Easy-Post</h2><ul><li><a href="index.html">概览</a></li><li><a href="pricing.html">价格</a></li><li><a href="apps.html">应用</a></li><li><a href="download.html">下载</a></li><li><a href="mobile.html">移动应用</a></li><li><a href="faq.html">常见问题</a></li><li><a href="easypost-desktop-app.html">EasyPost 桌面应用</a></li><li><a href="easypost-without-code.html">无需代码使用 EasyPost</a></li><li><a href="terms.html">服务条款</a></li><li><a href="privacy.html">隐私政策</a></li><li><a href="mobile-privacy.html">移动端隐私政策</a></li><li><a href="refunds.html">退款政策</a></li><li><a href="index.html#support">联系表单</a></li><li><a href="https://github.com/sgf36/EasyPost">源代码</a></li></ul></nav>
+    <nav class="foot-col" aria-label="获取应用"><h2>获取应用</h2><ul><li data-foot-store="mac"><a href="https://apps.apple.com/app/apple-store/id6797912453?pt=129201947&amp;ct=site-easypost-footer&amp;mt=8">Mac App Store</a></li><li data-foot-store="microsoft"><a href="https://apps.microsoft.com/detail/9NDSDL5LV5B5?cid=site-easypost-footer">Microsoft Store</a></li><li data-foot-store="play"><a href="https://play.google.com/store/apps/details?id=com.spencerfields.easypostfortablets&amp;referrer=utm_source%3Deasypost-site%26utm_medium%3Dweb%26utm_campaign%3Dsite-easypost-footer">Google Play · Android 平板电脑</a></li><li data-foot-store="companion-ios"><a href="https://apps.apple.com/app/apple-store/id6798723985?pt=129201947&amp;ct=site-easypost-footer&amp;mt=8">App Store · Mobile Companion</a></li><li data-foot-store="companion-play"><a href="https://play.google.com/store/apps/details?id=com.spencerfields.easypostmobilecompanion&amp;referrer=utm_source%3Deasypost-site%26utm_medium%3Dweb%26utm_campaign%3Dsite-easypost-footer">Google Play · Mobile Companion</a></li></ul></nav>
+    <nav class="foot-col" aria-label="Spencer Fields 的其他作品"><h2>Spencer Fields 的其他作品</h2><ul data-sf-apps="with-all"><li><a href="https://ivemoved.spencerfields.com/?utm_source=easy-post.spencerfields.com&amp;utm_medium=footer&amp;utm_campaign=sf-apps-footer">I&#x27;ve Moved</a></li><li><a href="https://wren.spencerfields.com/?utm_source=easy-post.spencerfields.com&amp;utm_medium=footer&amp;utm_campaign=sf-apps-footer">Wren</a></li><li><a href="https://dawnlist.spencerfields.com/?utm_source=easy-post.spencerfields.com&amp;utm_medium=footer&amp;utm_campaign=sf-apps-footer">Dawnlist</a></li><li><a href="https://software.spencerfields.com/?utm_source=easy-post.spencerfields.com&amp;utm_medium=footer&amp;utm_campaign=sf-apps-footer">全部软件</a></li></ul></nav>
   </div>
 </footer>
 
-<script src="../appbanner.js" defer></script>
+<script src="../stores.js?v=20261222" defer></script>
+<script src="../appbanner.js?v=20261222" defer></script>
 <script src="../analytics.js" defer></script>
+<script src="https://software.spencerfields.com/apps-footer.php" defer></script>
 </body>
 </html>
