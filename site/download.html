@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261222">
   <link rel="canonical" href="https://easy-post.spencerfields.com/download.html"><!-- i18n:begin --><link rel="alternate" hreflang="x-default" href="https://easy-post.spencerfields.com/download.html"><link rel="alternate" hreflang="en" href="https://easy-post.spencerfields.com/download.html"><link rel="alternate" hreflang="ar" href="https://easy-post.spencerfields.com/ar/download.html"><link rel="alternate" hreflang="bn" href="https://easy-post.spencerfields.com/bn/download.html"><link rel="alternate" hreflang="de" href="https://easy-post.spencerfields.com/de/download.html"><link rel="alternate" hreflang="es" href="https://easy-post.spencerfields.com/es/download.html"><link rel="alternate" hreflang="fr" href="https://easy-post.spencerfields.com/fr/download.html"><link rel="alternate" hreflang="hi" href="https://easy-post.spencerfields.com/hi/download.html"><link rel="alternate" hreflang="id" href="https://easy-post.spencerfields.com/id/download.html"><link rel="alternate" hreflang="ja" href="https://easy-post.spencerfields.com/ja/download.html"><link rel="alternate" hreflang="mr" href="https://easy-post.spencerfields.com/mr/download.html"><link rel="alternate" hreflang="pt" href="https://easy-post.spencerfields.com/pt/download.html"><link rel="alternate" hreflang="ru" href="https://easy-post.spencerfields.com/ru/download.html"><link rel="alternate" hreflang="sv" href="https://easy-post.spencerfields.com/sv/download.html"><link rel="alternate" hreflang="te" href="https://easy-post.spencerfields.com/te/download.html"><link rel="alternate" hreflang="ur" href="https://easy-post.spencerfields.com/ur/download.html"><link rel="alternate" hreflang="zh" href="https://easy-post.spencerfields.com/zh/download.html"><!-- i18n:end --></head>
 <body>
 
@@ -28,9 +28,19 @@
       <strong>Easy-Post Mobile Companion</strong>
       <span>Track every shipment from your iPhone</span>
     </span>
+    <span class="app-banner-text" data-store="android-tablet" hidden>
+      <strong>Easy-Post for Tablets</strong>
+      <span>Shipping labels, rates and tracking on your tablet</span>
+    </span>
+    <span class="app-banner-text" data-store="android" hidden>
+      <strong>Easy-Post Mobile Companion</strong>
+      <span>Track every shipment from your phone</span>
+    </span>
     <a class="app-banner-cta" data-store="mac" hidden href="https://apps.apple.com/app/apple-store/id6797912453?pt=129201947&amp;ct=site-easypost-app-banner&amp;mt=8">View</a>
-    <a class="app-banner-cta" data-store="windows" hidden href="https://apps.microsoft.com/detail/9ndsdl5lv5b5">View</a>
+    <a class="app-banner-cta" data-store="windows" hidden href="https://apps.microsoft.com/detail/9NDSDL5LV5B5?cid=site-easypost-app-banner">View</a>
     <a class="app-banner-cta" data-store="ios" hidden href="https://apps.apple.com/app/apple-store/id6798723985?pt=129201947&amp;ct=site-easypost-app-banner&amp;mt=8">View</a>
+    <a class="app-banner-cta" data-store="android-tablet" hidden href="https://play.google.com/store/apps/details?id=com.spencerfields.easypostfortablets&amp;referrer=utm_source%3Deasypost-site%26utm_medium%3Dweb%26utm_campaign%3Dsite-easypost-app-banner">View</a>
+    <a class="app-banner-cta" data-store="android" hidden href="https://play.google.com/store/apps/details?id=com.spencerfields.easypostmobilecompanion&amp;referrer=utm_source%3Deasypost-site%26utm_medium%3Dweb%26utm_campaign%3Dsite-easypost-app-banner">View</a>
     <button class="app-banner-close" type="button" aria-label="Dismiss this banner">×</button>
   </div>
 </div>
@@ -80,21 +90,16 @@
         <a class="btn" href="https://github.com/sgf36/EasyPost/releases/download/v1.8.3/EasyPostDesktop-macOS-arm64.dmg">Download for macOS</a>
       </div>
 
-      <div class="tier">
-        <p class="tag">Microsoft Store</p>
-        <h3>Windows, from the Store</h3>
-        <p class="seats">No licence key needed</p>
-        <p class="per-seat">Signed by Microsoft · updates automatically</p>
-        <a class="btn" href="https://apps.microsoft.com/detail/9ndsdl5lv5b5">View in the Store</a>
-      </div>
-        <div class="tier">
-        <p class="tag">Mac App Store</p>
-        <h3>macOS, from the Store</h3>
-        <p class="seats">No licence key needed</p>
-        <p class="per-seat">Signed by Apple · updates automatically</p>
-        <a class="btn" href="https://apps.apple.com/app/apple-store/id6797912453?pt=129201947&amp;ct=site-easypost-download&amp;mt=8">View in the Store</a>
-      </div>
+    </div>
 
+    <div class="prose" style="margin-top:2.5rem;">
+      <h2>Get the app</h2>
+      <p>The store editions update themselves and need no licence key.</p>
+    <ul class="store-grid" id="store-status" data-store-status data-label-listed="Listed" data-label-coming="Coming soon" data-label-not-listed="Not listed yet" data-label-version="Version {version}" data-label-error="Could not check right now">
+      <li class="store-card" data-store="mac"><p class="store-name">Mac App Store</p><p class="store-meta">Checking store listings…</p><a class="store-badge" href="https://apps.apple.com/app/apple-store/id6797912453?pt=129201947&amp;ct=site-easypost-download&amp;mt=8" rel="noopener"><img src="badges/v2/mac/en.svg" height="44" alt="Download on the Mac App Store"></a></li>
+      <li class="store-card" data-store="microsoft"><p class="store-name">Microsoft Store</p><p class="store-meta">Checking store listings…</p><a class="store-badge" href="https://apps.microsoft.com/detail/9NDSDL5LV5B5?cid=site-easypost-download" rel="noopener"><img src="badges/v2/microsoft/en.svg" height="44" alt="Download from the Microsoft Store"></a></li>
+      <li class="store-card" data-store="play"><p class="store-name">Google Play · Android tablets</p><p class="store-meta">Checking store listings…</p><a class="store-badge" href="https://play.google.com/store/apps/details?id=com.spencerfields.easypostfortablets&amp;referrer=utm_source%3Deasypost-site%26utm_medium%3Dweb%26utm_campaign%3Dsite-easypost-download" rel="noopener"><img src="badges/v2/play/en.png" height="44" alt="Google Play"></a></li>
+    </ul>
     </div>
 
     <div class="prose" style="margin-top:2.5rem;">
@@ -134,19 +139,17 @@ d5664d58bac6be2898d3997c594adc32b1a305c747574cf084e2d0f6371432ad  EasyPostDeskto
 </section>
 
 <footer class="site-foot">
-  <div class="wrap">
-    <p>
-      Easy-Post Desktop is a product of Spencer Fields, a sole trader established in the United Kingdom.
-      Registered with the UK Information Commissioner's Office as a data controller.
-      Orders are processed by our authorised reseller and Merchant of Record, Paddle.com Market Ltd, who handle
-      billing, invoicing and the collection and remittance of any applicable tax.
-    </p>
-    <p style="font-size:.88rem;">Also by Spencer Fields: <a href="https://wren.spencerfields.com">Wren</a> · <a href="https://dawnlist.spencerfields.com">Dawnlist</a> · <a href="https://software.spencerfields.com">All software</a></p>
-    <p class="copyright">© 2026 Spencer Fields.</p>
+  <div class="wrap foot-grid">
+    <div class="foot-col foot-brand"><p>Easy-Post Desktop is a product of Spencer Fields, a sole trader established in the United Kingdom. Registered with the UK Information Commissioner's Office as a data controller. Orders are processed by our authorised reseller and Merchant of Record, Paddle.com Market Ltd, who handle billing, invoicing and the collection and remittance of any applicable tax.</p><p class="foot-copy">© 2026 Spencer Fields.</p></div>
+    <nav class="foot-col" aria-label="Easy-Post"><h2>Easy-Post</h2><ul><li><a href="index.html">Overview</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="apps.html">Apps</a></li><li><a href="download.html">Download</a></li><li><a href="mobile.html">Mobile app</a></li><li><a href="faq.html">FAQ</a></li><li><a href="easypost-desktop-app.html">Desktop app for EasyPost</a></li><li><a href="easypost-without-code.html">Use EasyPost without code</a></li><li><a href="terms.html">Terms of service</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="mobile-privacy.html">Mobile privacy policy</a></li><li><a href="refunds.html">Refund policy</a></li><li><a href="index.html#support">Contact form</a></li><li><a href="https://github.com/sgf36/EasyPost">Source code</a></li></ul></nav>
+    <nav class="foot-col" aria-label="Get the app"><h2>Get the app</h2><ul><li data-foot-store="mac"><a href="https://apps.apple.com/app/apple-store/id6797912453?pt=129201947&amp;ct=site-easypost-footer&amp;mt=8">Mac App Store</a></li><li data-foot-store="microsoft"><a href="https://apps.microsoft.com/detail/9NDSDL5LV5B5?cid=site-easypost-footer">Microsoft Store</a></li><li data-foot-store="play"><a href="https://play.google.com/store/apps/details?id=com.spencerfields.easypostfortablets&amp;referrer=utm_source%3Deasypost-site%26utm_medium%3Dweb%26utm_campaign%3Dsite-easypost-footer">Google Play · Android tablets</a></li><li data-foot-store="companion-ios"><a href="https://apps.apple.com/app/apple-store/id6798723985?pt=129201947&amp;ct=site-easypost-footer&amp;mt=8">App Store · Mobile Companion</a></li><li data-foot-store="companion-play"><a href="https://play.google.com/store/apps/details?id=com.spencerfields.easypostmobilecompanion&amp;referrer=utm_source%3Deasypost-site%26utm_medium%3Dweb%26utm_campaign%3Dsite-easypost-footer">Google Play · Mobile Companion</a></li></ul></nav>
+    <nav class="foot-col" aria-label="Also by Spencer Fields"><h2>Also by Spencer Fields</h2><ul data-sf-apps="with-all"><li><a href="https://ivemoved.spencerfields.com/?utm_source=easy-post.spencerfields.com&amp;utm_medium=footer&amp;utm_campaign=sf-apps-footer">I&#x27;ve Moved</a></li><li><a href="https://wren.spencerfields.com/?utm_source=easy-post.spencerfields.com&amp;utm_medium=footer&amp;utm_campaign=sf-apps-footer">Wren</a></li><li><a href="https://dawnlist.spencerfields.com/?utm_source=easy-post.spencerfields.com&amp;utm_medium=footer&amp;utm_campaign=sf-apps-footer">Dawnlist</a></li><li><a href="https://software.spencerfields.com/?utm_source=easy-post.spencerfields.com&amp;utm_medium=footer&amp;utm_campaign=sf-apps-footer">All software</a></li></ul></nav>
   </div>
 </footer>
 
-<script src="appbanner.js" defer></script>
+<script src="stores.js?v=20261222" defer></script>
+<script src="appbanner.js?v=20261222" defer></script>
 <script src="analytics.js" defer></script>
+<script src="https://software.spencerfields.com/apps-footer.php" defer></script>
 </body>
 </html>

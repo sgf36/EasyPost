@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=20261222">
 <link rel="canonical" href="https://easy-post.spencerfields.com/mr/mobile.html"><!-- i18n:begin --><link rel="alternate" hreflang="x-default" href="https://easy-post.spencerfields.com/mobile.html"><link rel="alternate" hreflang="en" href="https://easy-post.spencerfields.com/mobile.html"><link rel="alternate" hreflang="ar" href="https://easy-post.spencerfields.com/ar/mobile.html"><link rel="alternate" hreflang="bn" href="https://easy-post.spencerfields.com/bn/mobile.html"><link rel="alternate" hreflang="de" href="https://easy-post.spencerfields.com/de/mobile.html"><link rel="alternate" hreflang="es" href="https://easy-post.spencerfields.com/es/mobile.html"><link rel="alternate" hreflang="fr" href="https://easy-post.spencerfields.com/fr/mobile.html"><link rel="alternate" hreflang="hi" href="https://easy-post.spencerfields.com/hi/mobile.html"><link rel="alternate" hreflang="id" href="https://easy-post.spencerfields.com/id/mobile.html"><link rel="alternate" hreflang="ja" href="https://easy-post.spencerfields.com/ja/mobile.html"><link rel="alternate" hreflang="mr" href="https://easy-post.spencerfields.com/mr/mobile.html"><link rel="alternate" hreflang="pt" href="https://easy-post.spencerfields.com/pt/mobile.html"><link rel="alternate" hreflang="ru" href="https://easy-post.spencerfields.com/ru/mobile.html"><link rel="alternate" hreflang="sv" href="https://easy-post.spencerfields.com/sv/mobile.html"><link rel="alternate" hreflang="te" href="https://easy-post.spencerfields.com/te/mobile.html"><link rel="alternate" hreflang="ur" href="https://easy-post.spencerfields.com/ur/mobile.html"><link rel="alternate" hreflang="zh" href="https://easy-post.spencerfields.com/zh/mobile.html"><!-- i18n:end --></head>
 <body>
 
@@ -27,9 +27,19 @@
       <strong>Easy-Post Mobile Companion</strong>
       <span>तुमच्या iPhone वरून प्रत्येक शिपमेंट ट्रॅक करा</span>
     </span>
+    <span class="app-banner-text" data-store="android-tablet" hidden>
+      <strong>Easy-Post for Tablets</strong>
+      <span>तुमच्या टॅबलेटवर शिपिंग लेबल, दर आणि ट्रॅकिंग</span>
+    </span>
+    <span class="app-banner-text" data-store="android" hidden>
+      <strong>Easy-Post Mobile Companion</strong>
+      <span>तुमच्या फोनवरून प्रत्येक शिपमेंट ट्रॅक करा</span>
+    </span>
     <a class="app-banner-cta" data-store="mac" hidden href="https://apps.apple.com/app/apple-store/id6797912453?pt=129201947&amp;ct=site-easypost-app-banner&amp;mt=8">पहा</a>
-    <a class="app-banner-cta" data-store="windows" hidden href="https://apps.microsoft.com/detail/9ndsdl5lv5b5">पहा</a>
+    <a class="app-banner-cta" data-store="windows" hidden href="https://apps.microsoft.com/detail/9NDSDL5LV5B5?cid=site-easypost-app-banner">पहा</a>
     <a class="app-banner-cta" data-store="ios" hidden href="https://apps.apple.com/app/apple-store/id6798723985?pt=129201947&amp;ct=site-easypost-app-banner&amp;mt=8">पहा</a>
+    <a class="app-banner-cta" data-store="android-tablet" hidden href="https://play.google.com/store/apps/details?id=com.spencerfields.easypostfortablets&amp;referrer=utm_source%3Deasypost-site%26utm_medium%3Dweb%26utm_campaign%3Dsite-easypost-app-banner">पहा</a>
+    <a class="app-banner-cta" data-store="android" hidden href="https://play.google.com/store/apps/details?id=com.spencerfields.easypostmobilecompanion&amp;referrer=utm_source%3Deasypost-site%26utm_medium%3Dweb%26utm_campaign%3Dsite-easypost-app-banner">पहा</a>
     <button class="app-banner-close" type="button" aria-label="Dismiss this banner">×</button></div>
 </div>
 
@@ -53,7 +63,7 @@
   <div class="wrap">
     <p class="eyebrow">मोबाइल</p>
     <h1>Easy-Post Mobile Companion</h1>
-    <p class="lede">फोनवर शिपमेंट ट्रॅकिंग, Easy-Post Desktop चा सोबती म्हणून. iPhone साठी App Store वर उपलब्ध, तर Android आवृत्ती Google Play वर चाचणीत आहे.</p>
+    <p class="lede">फोनवर शिपमेंट ट्रॅकिंग, Easy-Post Desktop चा सोबती म्हणून. iPhone आणि iPad साठी App Store वर, आणि Android साठी Google Play वर उपलब्ध.</p>
   </div>
 </div>
 
@@ -61,10 +71,11 @@
   <div class="wrap prose">
     <h2>अॅप मिळवा</h2>
     <p><strong>iPhone</strong> — App Store वर, iOS 15 आणि नंतरच्या आवृत्त्यांसाठी.</p>
-    <ul class="store-badges">
-      <li><a href="https://apps.apple.com/app/apple-store/id6798723985?pt=129201947&amp;ct=site-easypost-mobile&amp;mt=8"><img src="../badge-appstore-en.svg" width="132" height="44" alt="App Store वरून डाउनलोड करा"></a></li>
+    <ul class="store-grid" id="store-status" data-store-status data-label-listed="उपलब्ध" data-label-coming="लवकरच येत आहे" data-label-not-listed="अद्याप सूचीबद्ध नाही" data-label-version="आवृत्ती {version}" data-label-error="आत्ता तपासता आले नाही">
+      <li class="store-card" data-store="companion-ios"><p class="store-name">App Store · Mobile Companion</p><p class="store-meta">स्टोअर सूची तपासत आहे…</p><a class="store-badge" href="https://apps.apple.com/app/apple-store/id6798723985?pt=129201947&amp;ct=site-easypost-mobile&amp;mt=8" rel="noopener"><img src="../badges/v2/apple/mr.svg" height="44" alt="App Store वरून डाउनलोड करा"></a></li>
+      <li class="store-card" data-store="companion-play"><p class="store-name">Google Play · Mobile Companion</p><p class="store-meta">स्टोअर सूची तपासत आहे…</p><a class="store-badge" href="https://play.google.com/store/apps/details?id=com.spencerfields.easypostmobilecompanion&amp;referrer=utm_source%3Deasypost-site%26utm_medium%3Dweb%26utm_campaign%3Dsite-easypost-mobile" rel="noopener"><img src="../badges/v2/play/mr.png" height="44" alt="Google Play"></a></li>
     </ul>
-    <p><strong>Android</strong> — Google Play वर चाचणीत. येथे आधी दिलेले थेट डाउनलोड मागे घेण्यात आले आहे: अशा प्रकारे इन्स्टॉल केलेले अॅप स्वतःहून अद्ययावत होऊ शकत नाही, त्यामुळे प्रत्येक नवीन बिल्डने आधीचे इन्स्टॉलेशन मागे सोडले, आणि ते जुने झाल्याची कोणतीही सूचना मिळाली नाही. Play प्रकाशन नेहमीच्या पद्धतीने अद्ययावत होईल.</p>
+    <p><strong>Android</strong> — Google Play वर उपलब्ध. येथे आधी दिलेले थेट डाउनलोड मागे घेण्यात आले आहे: अशा प्रकारे इन्स्टॉल केलेले अॅप स्वतःहून अद्ययावत होऊ शकत नाही, त्यामुळे प्रत्येक नवीन बिल्डने आधीचे इन्स्टॉलेशन मागे सोडले, आणि ते जुने झाल्याची कोणतीही सूचना मिळाली नाही. Play प्रकाशन नेहमीच्या पद्धतीने अद्ययावत होईल.</p>
     <p class="muted">जोडणीसाठी दोन्ही प्लॅटफॉर्मवर सशुल्क Easy-Post Desktop उत्पादन परवाना आवश्यक आहे.</p>
   </div>
 </section>
@@ -93,51 +104,17 @@
 </section>
 
 <footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-cols">
-      <div>
-        <h4>उत्पादन</h4>
-        <ul>
-          <li><a href="index.html">आढावा</a></li>
-          <li><a href="mobile.html">मोबाइल अ‍ॅप</a></li>
-          <li><a href="download.html">डाउनलोड</a></li>
-          <li><a href="pricing.html">किंमत</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>कायदेशीर</h4>
-        <ul>
-          <li><a href="terms.html">सेवा अटी</a></li>
-          <li><a href="privacy.html">गोपनीयता धोरण</a></li>
-          <li><a href="mobile-privacy.html">मोबाइल गोपनीयता धोरण</a></li>
-          <li><a href="refunds.html">परतावा धोरण</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>संपर्क</h4>
-        <ul>
-          <li><a href="index.html#support">संपर्क फॉर्म</a></li>
-          <li><a href="index.html#support">ईमेल आणि दूरध्वनी</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>स्पेन्सर फील्ड्स यांचे इतर कार्य</h4>
-        <ul>
-          <li><a href="https://wren.spencerfields.com">Wren</a></li>
-          <li><a href="https://dawnlist.spencerfields.com">Dawnlist</a></li>
-          <li><a href="https://software.spencerfields.com">सर्व सॉफ्टवेअर</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="legal-line">Easy-Post Desktop हे Spencer Fields चे उत्पादन आहे, जो युनायटेड किंगडममध्ये स्थापन झालेला एकल व्यापारी आहे.
-      यूके इन्फर्मेशन कमिशनर ऑफिसकडे डेटा नियंत्रक म्हणून नोंदणीकृत.
-      ऑर्डर्सची प्रक्रिया आमचे अधिकृत पुनर्विक्रेता आणि Merchant of Record, Paddle.com Market Ltd यांच्याकडून केली जाते, जे
-      बिलिंग, इनव्हॉइसिंग आणि लागू असलेला कोणताही विक्री कर किंवा व्हॅट हाताळतात.</p>
-    <p class="copyright">© 2026 Spencer Fields.</p>
+  <div class="wrap foot-grid">
+    <div class="foot-col foot-brand"><p>Easy-Post Desktop हे Spencer Fields चे उत्पादन आहे, जो युनायटेड किंगडममध्ये स्थापन झालेला एकल व्यापारी आहे. यूके इन्फर्मेशन कमिशनर ऑफिसकडे डेटा नियंत्रक म्हणून नोंदणीकृत. ऑर्डर्सची प्रक्रिया आमचे अधिकृत पुनर्विक्रेता आणि Merchant of Record, Paddle.com Market Ltd यांच्याकडून केली जाते, जे बिलिंग, इनव्हॉइसिंग आणि लागू असलेला कोणताही विक्री कर किंवा व्हॅट हाताळतात.</p><p class="foot-copy">© 2026 Spencer Fields.</p></div>
+    <nav class="foot-col" aria-label="Easy-Post"><h2>Easy-Post</h2><ul><li><a href="index.html">आढावा</a></li><li><a href="pricing.html">किंमत</a></li><li><a href="apps.html">अ‍ॅप्स</a></li><li><a href="download.html">डाउनलोड</a></li><li><a href="mobile.html">मोबाइल अ‍ॅप</a></li><li><a href="faq.html">वारंवार विचारले जाणारे प्रश्न</a></li><li><a href="easypost-desktop-app.html">EasyPost साठी डेस्कटॉप अ‍ॅप</a></li><li><a href="easypost-without-code.html">कोडशिवाय EasyPost वापरा</a></li><li><a href="terms.html">सेवा अटी</a></li><li><a href="privacy.html">गोपनीयता धोरण</a></li><li><a href="mobile-privacy.html">मोबाइल गोपनीयता धोरण</a></li><li><a href="refunds.html">परतावा धोरण</a></li><li><a href="index.html#support">संपर्क फॉर्म</a></li><li><a href="https://github.com/sgf36/EasyPost">स्रोत कोड</a></li></ul></nav>
+    <nav class="foot-col" aria-label="अॅप मिळवा"><h2>अॅप मिळवा</h2><ul><li data-foot-store="mac"><a href="https://apps.apple.com/app/apple-store/id6797912453?pt=129201947&amp;ct=site-easypost-footer&amp;mt=8">Mac App Store</a></li><li data-foot-store="microsoft"><a href="https://apps.microsoft.com/detail/9NDSDL5LV5B5?cid=site-easypost-footer">Microsoft Store</a></li><li data-foot-store="play"><a href="https://play.google.com/store/apps/details?id=com.spencerfields.easypostfortablets&amp;referrer=utm_source%3Deasypost-site%26utm_medium%3Dweb%26utm_campaign%3Dsite-easypost-footer">Google Play · Android टॅबलेट</a></li><li data-foot-store="companion-ios"><a href="https://apps.apple.com/app/apple-store/id6798723985?pt=129201947&amp;ct=site-easypost-footer&amp;mt=8">App Store · Mobile Companion</a></li><li data-foot-store="companion-play"><a href="https://play.google.com/store/apps/details?id=com.spencerfields.easypostmobilecompanion&amp;referrer=utm_source%3Deasypost-site%26utm_medium%3Dweb%26utm_campaign%3Dsite-easypost-footer">Google Play · Mobile Companion</a></li></ul></nav>
+    <nav class="foot-col" aria-label="स्पेन्सर फील्ड्स यांचे इतर कार्य"><h2>स्पेन्सर फील्ड्स यांचे इतर कार्य</h2><ul data-sf-apps="with-all"><li><a href="https://ivemoved.spencerfields.com/?utm_source=easy-post.spencerfields.com&amp;utm_medium=footer&amp;utm_campaign=sf-apps-footer">I&#x27;ve Moved</a></li><li><a href="https://wren.spencerfields.com/?utm_source=easy-post.spencerfields.com&amp;utm_medium=footer&amp;utm_campaign=sf-apps-footer">Wren</a></li><li><a href="https://dawnlist.spencerfields.com/?utm_source=easy-post.spencerfields.com&amp;utm_medium=footer&amp;utm_campaign=sf-apps-footer">Dawnlist</a></li><li><a href="https://software.spencerfields.com/?utm_source=easy-post.spencerfields.com&amp;utm_medium=footer&amp;utm_campaign=sf-apps-footer">सर्व सॉफ्टवेअर</a></li></ul></nav>
   </div>
 </footer>
 
-<script src="../appbanner.js" defer></script>
+<script src="../stores.js?v=20261222" defer></script>
+<script src="../appbanner.js?v=20261222" defer></script>
 <script src="../analytics.js" defer></script>
+<script src="https://software.spencerfields.com/apps-footer.php" defer></script>
 </body>
 </html>

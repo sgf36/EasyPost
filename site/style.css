@@ -323,3 +323,50 @@ section + section { border-top: 1px solid var(--rule); }
   padding: .2rem .4rem; border-radius: 6px;
 }
 .app-banner-close:hover { color: var(--white); }
+
+/* ── live store cards ────────────────────────────────────────────────── */
+/* One card per store listing. stores.js fills .store-meta from
+   /store-status.php with the live version, or "Not listed yet" with the badge
+   dimmed and disabled. Badges are the official artwork at one height. */
+.store-grid {
+  list-style: none; padding: 0; margin: 1.6rem 0 0;
+  display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+}
+.store-card {
+  margin: 0; background: var(--cream); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 1.4rem 1.1rem 1.2rem; display: flex; flex-direction: column;
+  align-items: center; text-align: center; gap: .55rem;
+}
+.store-card .store-badge {
+  order: -1; display: flex; align-items: center; justify-content: center;
+  min-height: 44px; line-height: 0; margin-bottom: .35rem;
+}
+.store-card .store-badge img { height: 44px; width: auto; max-width: 100%; display: block; }
+a.store-badge:hover img { opacity: .85; }
+.store-card .store-name { margin: 0; color: var(--ink); font-weight: 600; font-size: .95rem; line-height: 1.35; }
+.store-card .store-meta { margin: 0; color: var(--muted); font-size: .85rem; }
+.store-card.is-unlisted .store-badge img { opacity: .45; }
+.store-badge.is-disabled, .store-badge[aria-disabled="true"] { cursor: default; }
+
+/* ── footer: four columns shared by every Spencer Fields app site ─────── */
+.site-foot .foot-grid {
+  display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2rem 2.5rem;
+}
+.foot-col h2 {
+  font-family: Inter, sans-serif; font-size: .78rem; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--ink); margin: 0 0 .9em; font-weight: 600; line-height: 1.3;
+}
+.foot-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45em; }
+.foot-col li { margin: 0; }
+.foot-col a { color: var(--body); text-decoration: none; }
+.foot-col a:hover, .foot-col a:focus-visible { color: var(--green); text-decoration: underline; }
+.foot-brand p { margin: 0 0 .9em; color: var(--muted); line-height: 1.55; }
+.foot-brand .foot-copy { margin: 0; }
+.foot-unlisted { color: var(--muted); }
+@media (max-width: 960px) {
+  .site-foot .foot-grid { grid-template-columns: 1fr 1fr; }
+  .foot-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 620px) {
+  .site-foot .foot-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+}
