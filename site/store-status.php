@@ -18,7 +18,8 @@
 $SITE_ORIGIN = 'https://easy-post.spencerfields.com';
 $CACHE_KEY = 'easypost';
 // id: the data-store value on the page's store card.
-// type apple: kind 'software' (iPhone/iPad) or 'mac-software' (Mac App Store).
+// type apple: kind 'software' (iPhone/iPad), 'mac-software' (a native Mac App
+// Store app) or 'ipad-on-mac' (the iPad app offered on Apple-silicon Macs).
 $STORES = [
     ['id' => 'mac', 'name' => 'Mac App Store', 'type' => 'apple', 'appId' => '6797912453', 'kind' => 'mac-software'],
     ['id' => 'microsoft', 'name' => 'Microsoft Store', 'type' => 'microsoft', 'productId' => '9NDSDL5LV5B5'],
@@ -74,8 +75,21 @@ function http_get($url, $timeout = 12) {
     return [$code, $body, $err];
 }
 
+// Apple's lookup sits behind Akamai, which caches each exact URL for up to
+// ~12 hours (Cache-Control: max-age≈43000, X-Cache: TCP_HIT). On 23 Dec 2026
+// the UK answer for I've Moved still said 2.0.0 nine hours after 2.1.0 went
+// live, while the same URL with any extra parameter said 2.1.0. A token that
+// changes every ten minutes keys a fresh edge entry, so a release shows within
+// one cache period here. Do not remove it to "tidy" the URL.
+function apple_bust() {
+    return '&_t=' . intdiv(time(), 600);
+}
+
 function apple_lookup($appId, $kind) {
-    $url = 'https://itunes.apple.com/lookup?id=' . rawurlencode($appId) . '&country=gb';
+    if ($kind === 'ipad-on-mac') {
+        return apple_ipad_on_mac($appId);
+    }
+    $url = 'https://itunes.apple.com/lookup?id=' . rawurlencode($appId) . '&country=gb' . apple_bust();
     if ($kind === 'mac-software') {
         $url .= '&entity=macSoftware';
     }
@@ -95,6 +109,25 @@ function apple_lookup($appId, $kind) {
     }
     // Fail closed: no row of the wanted kind => not listed.
     return [false, null, null];
+}
+
+// An iPad app offered on Apple-silicon Macs ("Designed for iPad") has no
+// mac-software row, and the lookup data carries no Mac flag at all, so a
+// 'mac-software' check calls it unlisted while the Mac App Store sells it.
+// Only the store page says so ("Requires macOS ... Apple M1"). Listed = the
+// iPad app is listed AND its page carries that line; version = the iPad one.
+// Fails closed if the wording ever changes: the card then says "not listed".
+function apple_ipad_on_mac($appId) {
+    [$listed, $ver, $err] = apple_lookup($appId, 'software');
+    if ($err || !$listed) {
+        return [$listed, $ver, $err];
+    }
+    $url = 'https://apps.apple.com/gb/app/id' . rawurlencode($appId) . '?' . ltrim(apple_bust(), '&');
+    [$code, $body, $err] = http_get($url, 18);
+    if ($code !== 200 || !$body) {
+        return [false, null, $err ?: ('HTTP ' . $code)];
+    }
+    return stripos($body, 'Requires macOS') !== false ? [true, $ver, null] : [false, null, null];
 }
 
 function microsoft_lookup($productId) {
