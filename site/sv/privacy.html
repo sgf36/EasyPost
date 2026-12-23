@@ -62,12 +62,12 @@
 <section class="legal">
   <div class="wrap prose">
     <h1>Sekretesspolicy</h1>
-    <p class="updated">Senast uppdaterad 21 juli 2026</p>
+    <p class="updated">Senast uppdaterad 23 december 2026</p>
 
-    <p>Denna policy förklarar vad Easy-Post Desktop lagrar, vad den skickar och till vem. Personuppgiftsansvarig är <strong>Spencer Fields</strong>, en enskild näringsidkare etablerad i Storbritannien, som kan kontaktas på <a href="mailto:Apps@spencerfields.com">Apps@spencerfields.com</a>.</p>
+    <p>Denna policy förklarar vad Easy-Post Desktop lagrar, vad den skickar och till vem, i alla versioner: de direkta nedladdningarna, Microsoft Store-versionen och Mac App Store-versionen. Personuppgiftsansvarig är <strong>Spencer Fields</strong>, en enskild näringsidkare etablerad i Storbritannien, som kan kontaktas på <a href="mailto:Apps@spencerfields.com">Apps@spencerfields.com</a>. Easy-Post for Tablets och Easy-Post Mobile Companion omfattas av <a href="mobile-privacy.html">integritetspolicyn för mobilapparna</a>, där surfplatteappen har <a href="mobile-privacy.html#tablets">ett eget avsnitt</a>.</p>
 
     <h2>Kortversionen</h2>
-    <p>Fraktdata stannar på din egen dator. Programmet innehåller ingen analys, ingen telemetri, inga annonseringsidentifierare och ingen kraschrapportering. Leverantören tar emot exakt en enda uppgift från programmet, en gång: en post som visar att en given dator använder en av de platser som din licens omfattar, beskrivet i sin helhet nedan. Ingenting om vad du skickar, eller hur du använder programmet, överförs någonsin.</p>
+    <p>Fraktdata stannar på din egen dator. Programmet innehåller ingen analys, ingen telemetri, inga annonseringsidentifierare och ingen kraschrapportering. Om du inte aktiverar någon av de valfria funktioner som beskrivs nedan tar Leverantören emot exakt en enda uppgift från programmet, en gång och endast från de direkta nedladdningarna: en post som visar att en given dator använder en av de platser som din licens omfattar, beskrivet i sin helhet nedan. Ingenting om vad du skickar, eller hur du använder programmet, samlas någonsin in eller sparas av Leverantören.</p>
 
     <h2>Vad programmet lagrar på din dator</h2>
     <ul>
@@ -83,7 +83,10 @@
       <li><strong>U.S. International Trade Commission.</strong> När sökning av tullkod används skickas endast söktermen till kommissionens offentliga databas. Ingen försändelse- eller personuppgift medföljer.</li>
       <li><strong>Transportörens etikettbilder.</strong> Köpta etikettfiler hämtas från den adress som EasyPost tillhandahåller så att de kan visas och sparas.</li>
       <li><strong>Cloudflare, endast om ni aktiverar realtidsspårning.</strong> Den valfria webhook-funktionen är avaktiverad som standard. Att aktivera den startar en lokal mottagare och en Cloudflare-tunnel så att EasyPost kan leverera spårningshändelser till er dator. Den kan stängas av igen när som helst i Inställningar.</li>
-      <li><strong>Aktiveringstjänsten för licenser.</strong> Endast för byggen som laddats ner direkt, och endast vid aktivering eller frigöring av en dator. Vad som skickas anges i nästa avsnitt. Bygget för Microsoft Store kontaktar den aldrig.</li>
+      <li><strong>Aktiveringstjänsten för licenser.</strong> Endast för byggen som laddats ner direkt, och endast vid aktivering eller frigöring av en dator. Vad som skickas anges i nästa avsnitt. Byggena för Microsoft Store och Mac App Store kontaktar den aldrig.</li>
+      <li><strong>GitHub, för uppdateringsaviseringar.</strong> Endast för byggen som laddats ner direkt. För att meddela er när en nyare version finns frågar programmet GitHubs offentliga tjänst för versionsutgåvor efter det senaste versionsnumret. Ingenting om er eller era försändelser skickas; GitHub ser förfrågans IP-adress, som vilken webbplats som helst. Butiksbyggena uppdateras i stället av sin butik.</li>
+      <li><strong>AI-agentreläet, endast om ni ansluter en AI-agent via det.</strong> Åtkomst för AI-agenter är avstängd som standard. När ni aktiverar den i bygget för Mac App Store, eller aktiverar fjärråtkomst i ett annat bygge, öppnar programmet en utgående anslutning till ett relä som Leverantören driver på Cloudflare och som förmedlar meddelanden mellan er AI-agent och programmet. Dessa meddelanden kan innehålla de fraktdata som agenten begär. Reläet sparar ingen kopia av dem och tar aldrig emot era API-nycklar för EasyPost.</li>
+      <li><strong>Tjänsten för mobil parkoppling, endast om ni parkopplar Easy-Post Mobile Companion.</strong> Vad parkopplingen skickar och lagrar anges i <a href="mobile-privacy.html">integritetspolicyn för mobilapparna</a>.</li>
     </ul>
 
     <h2>Licensaktivering</h2>
@@ -98,6 +101,7 @@
     <p>Paddle vidarebefordrar köparens e-postadress och ordernummer till Leverantören, vilka används för att generera och skicka licensnyckeln. Paddles hantering av personuppgifter regleras av deras egen <a href="https://www.paddle.com/legal/privacy">integritetspolicy</a>.</p>
     <p>E-postmeddelandet med licensnyckeln skickas via <strong>Resend</strong>, en leverantör av e-postutskick, som behandlar mottagaradressen enbart för detta ändamål.</p>
     <p>Köparnas e-postadresser och orderreferenser sparas endast så länge det behövs för att stödja licensen och för att uppfylla bokföringsskyldigheter. De säljs, hyrs eller används aldrig för marknadsföring.</p>
+    <p><strong>Köp via en appbutik.</strong> Byggena för Microsoft Store och Mac App Store, och Easy-Post for Tablets på Google Play, låses upp med ett köp i appen från Microsoft, Apple eller Google. Butiken tar emot betalningen enligt sin egen integritetspolicy och meddelar programmet endast om köpet är giltigt. Leverantören tar inte emot några betalningsuppgifter och ingen e-postadress från dessa köp, och ingen licensnyckel utfärdas.</p>
 
     <h2>Denna webbplats</h2>
     <p>Dessa sidor sätter inga cookies förrän du väljer att tillåta det, och det finns inga besökarkonton.</p>

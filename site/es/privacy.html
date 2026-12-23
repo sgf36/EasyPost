@@ -62,12 +62,12 @@
 <section class="legal">
   <div class="wrap prose">
     <h1>Política de privacidad</h1>
-    <p class="updated">Última actualización: 21 de julio de 2026</p>
+    <p class="updated">Última actualización: 23 de diciembre de 2026</p>
 
-    <p>Esta política explica qué almacena Easy-Post Desktop, qué transmite y a quién. El responsable del tratamiento de datos es <strong>Spencer Fields</strong>, empresario individual establecido en el Reino Unido, con quien puede ponerse en contacto en <a href="mailto:Apps@spencerfields.com">Apps@spencerfields.com</a>.</p>
+    <p>Esta política explica qué almacena Easy-Post Desktop, qué transmite y a quién, en todas sus ediciones: las descargas directas, la versión de Microsoft Store y la versión de Mac App Store. El responsable del tratamiento de datos es <strong>Spencer Fields</strong>, empresario individual establecido en el Reino Unido, con quien puede ponerse en contacto en <a href="mailto:Apps@spencerfields.com">Apps@spencerfields.com</a>. Easy-Post for Tablets y Easy-Post Mobile Companion están cubiertas por la <a href="mobile-privacy.html">política de privacidad móvil</a>, donde la aplicación para tabletas tiene <a href="mobile-privacy.html#tablets">su propia sección</a>.</p>
 
     <h2>La versión breve</h2>
-    <p>Los datos de envío permanecen en su propio ordenador. La aplicación no contiene analítica, ni telemetría, ni identificadores publicitarios, ni informes de fallos. El Proveedor recibe exactamente una cosa de la aplicación, una sola vez: un registro de que un ordenador determinado está usando una de las plazas cubiertas por su licencia, descrito en detalle más abajo. Nunca se transmite nada sobre lo que envía ni sobre cómo utiliza la aplicación.</p>
+    <p>Los datos de envío permanecen en su propio ordenador. La aplicación no contiene analítica, ni telemetría, ni identificadores publicitarios, ni informes de fallos. Salvo que active alguna de las funciones opcionales descritas más abajo, el Proveedor recibe exactamente una cosa de la aplicación, una sola vez, y solo desde las descargas directas: un registro de que un ordenador determinado está usando una de las plazas cubiertas por su licencia, descrito en detalle más abajo. El Proveedor nunca recopila ni conserva nada sobre lo que envía ni sobre cómo utiliza la aplicación.</p>
 
     <h2>Qué almacena la aplicación en su ordenador</h2>
     <ul>
@@ -83,7 +83,10 @@
       <li><strong>La Comisión de Comercio Internacional de EE. UU.</strong> Cuando se utiliza la búsqueda de códigos arancelarios, solo el término de búsqueda se envía a la base de datos pública de la Comisión. No lo acompaña ningún dato de envío ni personal.</li>
       <li><strong>Imágenes de etiquetas del transportista.</strong> Los archivos de etiqueta comprados se descargan desde la dirección que proporciona EasyPost para poder mostrarlos y guardarlos.</li>
       <li><strong>Cloudflare, solo si activa el seguimiento en tiempo real.</strong> La función opcional de webhook está desactivada de forma predeterminada. Al activarla, se inicia un receptor local y un túnel de Cloudflare para que EasyPost pueda entregar eventos de seguimiento a su equipo. Puede desactivarse de nuevo en cualquier momento desde Ajustes.</li>
-      <li><strong>El servicio de activación de licencias.</strong> Solo en las versiones de descarga directa, y únicamente al activar o liberar un ordenador. Lo que se envía se detalla en la siguiente sección. La versión de Microsoft Store nunca se pone en contacto con él.</li>
+      <li><strong>El servicio de activación de licencias.</strong> Solo en las versiones de descarga directa, y únicamente al activar o liberar un ordenador. Lo que se envía se detalla en la siguiente sección. Las versiones de Microsoft Store y de Mac App Store nunca se ponen en contacto con él.</li>
+      <li><strong>GitHub, para los avisos de actualización.</strong> Solo en las versiones de descarga directa. Para avisarle cuando hay una versión más reciente, la aplicación consulta al servicio público de versiones de GitHub el número de la última versión. No se envía nada sobre usted ni sobre sus envíos; GitHub ve la dirección IP de la solicitud, como cualquier sitio web. Las versiones de tienda se actualizan, en cambio, a través de su tienda.</li>
+      <li><strong>El relé del agente de IA, solo si conecta un agente de IA a través de él.</strong> El acceso de agentes de IA está desactivado de forma predeterminada. Cuando lo activa en la versión de Mac App Store, o activa el acceso remoto en otra versión, la aplicación abre una conexión saliente hacia un relé que el Proveedor gestiona en Cloudflare, que transmite los mensajes entre su agente de IA y la aplicación. Esos mensajes pueden incluir los datos de envío que solicite el agente. El relé no conserva ninguna copia de ellos y nunca recibe sus claves de API de EasyPost.</li>
+      <li><strong>El servicio de emparejamiento móvil, solo si empareja Easy-Post Mobile Companion.</strong> Lo que el emparejamiento envía y almacena se detalla en la <a href="mobile-privacy.html">política de privacidad móvil</a>.</li>
     </ul>
 
     <h2>Activación de licencia</h2>
@@ -98,6 +101,7 @@
     <p>Paddle transmite al Proveedor la dirección de correo electrónico del comprador y la referencia del pedido, que se utilizan para generar y enviar la clave de licencia. El tratamiento de datos personales por parte de Paddle se rige por su propio <a href="https://www.paddle.com/legal/privacy">aviso de privacidad</a>.</p>
     <p>El correo con la clave de licencia se envía a través de <strong>Resend</strong>, un proveedor de entrega de correo electrónico, que procesa la dirección del destinatario únicamente con ese fin.</p>
     <p>Las direcciones de correo electrónico de los compradores y las referencias de pedido se conservan durante el tiempo necesario para dar soporte a la licencia y cumplir con las obligaciones contables. Nunca se venden, alquilan ni utilizan con fines de marketing.</p>
+    <p><strong>Compras a través de una tienda de aplicaciones.</strong> Las versiones de Microsoft Store y de Mac App Store, así como Easy-Post for Tablets en Google Play, se desbloquean mediante una compra dentro de la aplicación a Microsoft, Apple o Google. La tienda cobra el pago conforme a su propia política de privacidad y solo indica a la aplicación si la compra es válida. El Proveedor no recibe datos de pago ni dirección de correo electrónico de esas compras, y no se emite ninguna clave de licencia.</p>
 
     <h2>Este sitio web</h2>
     <p>Estas páginas no instalan cookies hasta que usted decide permitirlas, y no existen cuentas de visitante.</p>

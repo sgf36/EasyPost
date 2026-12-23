@@ -62,12 +62,12 @@
 <section class="legal">
   <div class="wrap prose">
     <h1>隐私政策</h1>
-    <p class="updated">最后更新：2026 年 7 月 21 日</p>
+    <p class="updated">最后更新：2026 年 12 月 23 日</p>
 
-    <p>本政策说明 Easy-Post Desktop 存储哪些数据、传输哪些数据以及传输给谁。数据控制者为 <strong>Spencer Fields</strong>，一名在英国注册的个体经营者，联系方式为 <a href="mailto:Apps@spencerfields.com">Apps@spencerfields.com</a>。</p>
+    <p>本政策说明 Easy-Post Desktop 在所有版本（直接下载版本、Microsoft Store 版本和 Mac App Store 版本）中存储哪些数据、传输哪些数据以及传输给谁。数据控制者为 <strong>Spencer Fields</strong>，一名在英国注册的个体经营者，联系方式为 <a href="mailto:Apps@spencerfields.com">Apps@spencerfields.com</a>。Easy-Post for Tablets 和 Easy-Post Mobile Companion 适用<a href="mobile-privacy.html">移动应用隐私政策</a>，其中平板电脑应用有<a href="mobile-privacy.html#tablets">单独的章节</a>。</p>
 
     <h2>简要说明</h2>
-    <p>运单数据保存在您自己的计算机上。该应用程序不含任何分析工具、遥测功能、广告标识符或崩溃报告。供应商只会从应用程序收到一件事，且仅收到一次：记录某台计算机正在使用您许可证所涵盖的一个席位，具体内容详见下文。您运送什么、如何使用该应用程序，这些信息永远不会被传输。</p>
+    <p>运单数据保存在您自己的计算机上。该应用程序不含任何分析工具、遥测功能、广告标识符或崩溃报告。除非您开启下文所述的某项可选功能，否则供应商只会从应用程序收到一件事，且仅收到一次，并且仅来自直接下载版本：记录某台计算机正在使用您许可证所涵盖的一个席位，具体内容详见下文。您运送什么、如何使用该应用程序，这些信息供应商从不收集或保留。</p>
 
     <h2>应用程序在您计算机上存储的内容</h2>
     <ul>
@@ -83,7 +83,10 @@
       <li><strong>美国国际贸易委员会。</strong> 使用关税代码查询功能时，仅搜索词会发送至该委员会的公共数据库，不会附带任何运单或个人数据。</li>
       <li><strong>承运商标签图像。</strong> 已购买的标签文件会从 EasyPost 提供的地址获取，以便显示和保存。</li>
       <li><strong>Cloudflare，仅在您启用实时追踪时使用。</strong> 该可选的 Webhook 功能默认关闭。开启后会启动一个本地接收器和一个 Cloudflare 隧道，以便 EasyPost 能够将追踪事件传送到您的计算机。您可以随时在“设置”中再次将其关闭。</li>
-      <li><strong>许可证激活服务。</strong> 仅适用于直接下载版本，且仅在激活或释放某台计算机时使用。发送的具体内容见下一节。Microsoft Store 版本从不会与该服务通信。</li>
+      <li><strong>许可证激活服务。</strong> 仅适用于直接下载版本，且仅在激活或释放某台计算机时使用。发送的具体内容见下一节。Microsoft Store 版本和 Mac App Store 版本从不会与该服务通信。</li>
+      <li><strong>GitHub，用于更新通知。</strong> 仅适用于直接下载版本。为了在有新版本发布时通知您，应用程序会向 GitHub 的公共发布服务查询最新版本号。不会发送任何关于您或您运单的信息；与任何网站一样，GitHub 会看到该请求的 IP 地址。应用商店版本则由其应用商店负责更新。</li>
+      <li><strong>AI 代理中继，仅在您通过它连接 AI 代理时使用。</strong> AI 代理访问默认关闭。当您在 Mac App Store 版本中开启该功能，或在其他版本中开启远程访问时，应用程序会向供应商在 Cloudflare 上运行的中继建立出站连接，该中继在您的 AI 代理与应用程序之间传递消息。这些消息可能包含代理所请求的运单数据。中继不会保留这些消息的任何副本，也从不接收您的 EasyPost API 密钥。</li>
+      <li><strong>移动配对服务，仅在您配对 Easy-Post Mobile Companion 时使用。</strong> 配对时发送和存储的内容详见<a href="mobile-privacy.html">移动应用隐私政策</a>。</li>
     </ul>
 
     <h2>许可证激活</h2>
@@ -98,6 +101,7 @@
     <p>Paddle 会将购买者的电子邮件地址和订单编号提供给供应商，用于生成并发送许可证密钥。Paddle 对个人数据的处理受其自身的<a href="https://www.paddle.com/legal/privacy">隐私声明</a>约束。</p>
     <p>许可证密钥邮件通过<strong>Resend</strong>（一家电子邮件发送服务商）发送，该服务商仅出于此目的处理收件人地址。</p>
     <p>购买者的电子邮件地址和订单编号会在支持许可证及满足会计义务所需的期间内予以保留。这些信息绝不会被出售、出租或用于营销。</p>
+    <p><strong>通过应用商店购买。</strong> Microsoft Store 版本和 Mac App Store 版本，以及 Google Play 上的 Easy-Post for Tablets，通过向 Microsoft、Apple 或 Google 进行应用内购买来解锁。应用商店根据其自身的隐私政策收取款项，并仅告知应用程序该购买是否有效。供应商不会从这些购买中收到任何付款信息或电子邮件地址，也不会签发许可证密钥。</p>
 
     <h2>本网站</h2>
     <p>本网站页面在您选择允许之前不会设置任何 Cookie，也没有访客账户。</p>
