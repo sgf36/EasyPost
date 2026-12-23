@@ -18,8 +18,8 @@
 $SITE_ORIGIN = 'https://easy-post.spencerfields.com';
 $CACHE_KEY = 'easypost';
 // id: the data-store value on the page's store card.
-// type apple: kind 'software' (iPhone/iPad), 'mac-software' (a native Mac App
-// Store app) or 'ipad-on-mac' (the iPad app offered on Apple-silicon Macs).
+// type apple: kind 'software' (iPhone/iPad), 'mac-software' (a Mac-only App
+// Store app) or 'mac-universal' (a macOS version added to an iPhone/iPad app).
 $STORES = [
     ['id' => 'mac', 'name' => 'Mac App Store', 'type' => 'apple', 'appId' => '6797912453', 'kind' => 'mac-software'],
     ['id' => 'microsoft', 'name' => 'Microsoft Store', 'type' => 'microsoft', 'productId' => '9NDSDL5LV5B5'],
@@ -41,7 +41,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'OPTIONS') {
 }
 
 $CACHE_TTL = 720; // seconds
-$cacheFile = sys_get_temp_dir() . '/' . $CACHE_KEY . '-store-status.json';
+// Keyed to this file's mtime, so a deploy is live at once rather than after
+// the cache expires.
+$cacheFile = sys_get_temp_dir() . '/' . $CACHE_KEY . '-' . filemtime(__FILE__) . '-store-status.json';
 
 if (is_file($cacheFile) && (time() - filemtime($cacheFile)) < $CACHE_TTL) {
     readfile($cacheFile);
@@ -86,8 +88,8 @@ function apple_bust() {
 }
 
 function apple_lookup($appId, $kind) {
-    if ($kind === 'ipad-on-mac') {
-        return apple_ipad_on_mac($appId);
+    if ($kind === 'mac-universal') {
+        return apple_mac_universal($appId);
     }
     $url = 'https://itunes.apple.com/lookup?id=' . rawurlencode($appId) . '&country=gb' . apple_bust();
     if ($kind === 'mac-software') {
@@ -111,15 +113,16 @@ function apple_lookup($appId, $kind) {
     return [false, null, null];
 }
 
-// An iPad app offered on Apple-silicon Macs ("Designed for iPad") has no
-// mac-software row, and the lookup data carries no Mac flag at all, so a
-// 'mac-software' check calls it unlisted while the Mac App Store sells it.
-// Only the store page says so ("Requires macOS ... Apple M1"). Listed = the
-// iPad app is listed AND its page carries that line; version = the iPad one.
-// Fails closed if the wording ever changes: the card then says "not listed".
-function apple_ipad_on_mac($appId) {
-    [$listed, $ver, $err] = apple_lookup($appId, 'software');
-    if ($err || !$listed) {
+// A macOS version added to an iPhone/iPad app shares the app's id. Apple's
+// page says "Requires macOS" for the iPad app alone too, because Apple-silicon
+// Macs can run it ("Designed for iPad. Not verified for macOS."), so that line
+// proves nothing: it showed I've Moved as on the Mac App Store while its macOS
+// version was still waiting for review (23 Dec 2026). Listed only on a real
+// macOS release: a mac-software row in the lookup, or a page that requires
+// macOS and no longer calls the app iPad-only. Otherwise fails closed.
+function apple_mac_universal($appId) {
+    [$listed, $ver, $err] = apple_lookup($appId, 'mac-software');
+    if ($err || $listed) {
         return [$listed, $ver, $err];
     }
     $url = 'https://apps.apple.com/gb/app/id' . rawurlencode($appId) . '?' . ltrim(apple_bust(), '&');
@@ -127,7 +130,12 @@ function apple_ipad_on_mac($appId) {
     if ($code !== 200 || !$body) {
         return [false, null, $err ?: ('HTTP ' . $code)];
     }
-    return stripos($body, 'Requires macOS') !== false ? [true, $ver, null] : [false, null, null];
+    $ipadOnly = stripos($body, 'Not verified for macOS') !== false
+        || stripos($body, '"isIOSBinaryMacOSCompatible":true') !== false;
+    if ($ipadOnly || stripos($body, 'Requires macOS') === false) {
+        return [false, null, null];
+    }
+    return [true, null, null];
 }
 
 function microsoft_lookup($productId) {
