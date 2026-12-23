@@ -66,12 +66,12 @@
 <section class="legal">
   <div class="wrap prose">
     <h1>Privacy policy</h1>
-    <p class="updated">Last updated 21 July 2026</p>
+    <p class="updated">Last updated 23 December 2026</p>
 
-    <p>This policy explains what Easy-Post Desktop stores, what it transmits and to whom. The data controller is <strong>Spencer Fields</strong>, a sole trader established in the United Kingdom, contactable at <a href="mailto:Apps@spencerfields.com">Apps@spencerfields.com</a>.</p>
+    <p>This policy explains what Easy-Post Desktop stores, what it transmits and to whom, in every edition: the direct downloads, the Microsoft Store build and the Mac App Store build. The data controller is <strong>Spencer Fields</strong>, a sole trader established in the United Kingdom, contactable at <a href="mailto:Apps@spencerfields.com">Apps@spencerfields.com</a>. Easy-Post for Tablets and Easy-Post Mobile Companion are covered by the <a href="mobile-privacy.html">mobile privacy policy</a>, where the tablet app has <a href="mobile-privacy.html#tablets">its own section</a>.</p>
 
     <h2>The short version</h2>
-    <p>Shipping data stays on your own computer. The application contains no analytics, no telemetry, no advertising identifiers and no crash reporting. The Supplier receives exactly one thing from the application, once: a record that a given computer is using one of the places your licence covers, described in full below. Nothing about what you ship, or how you use the application, is ever transmitted.</p>
+    <p>Shipping data stays on your own computer. The application contains no analytics, no telemetry, no advertising identifiers and no crash reporting. Unless you switch on one of the optional features described below, the Supplier receives exactly one thing from the application, once, and only from the direct downloads: a record that a given computer is using one of the places your licence covers, described in full below. Nothing about what you ship, or how you use the application, is ever collected or kept by the Supplier.</p>
 
     <h2>What the application stores on your computer</h2>
     <ul>
@@ -87,7 +87,10 @@
       <li><strong>The U.S. International Trade Commission.</strong> When the tariff-code lookup is used, the search term alone is sent to the Commission's public database. No shipment or personal data accompanies it.</li>
       <li><strong>Carrier label images.</strong> Purchased label files are fetched from the address EasyPost provides so they can be displayed and saved.</li>
       <li><strong>Cloudflare, only if you enable real-time tracking.</strong> The optional webhook feature is off by default. Turning it on starts a local receiver and a Cloudflare tunnel so that EasyPost can deliver tracking events to your machine. It can be turned off again at any time in Settings.</li>
-      <li><strong>The licence activation service.</strong> Direct-download builds only, and only when activating or releasing a computer. What is sent is set out in the next section. The Microsoft Store build never contacts it.</li>
+      <li><strong>The licence activation service.</strong> Direct-download builds only, and only when activating or releasing a computer. What is sent is set out in the next section. The Microsoft Store and Mac App Store builds never contact it.</li>
+      <li><strong>GitHub, for update notices.</strong> Direct-download builds only. To tell you when a newer version is out, the application asks GitHub's public releases service for the latest version number. Nothing about you or your shipments is sent; GitHub sees the request's IP address, as any website does. The store builds are updated by their store instead.</li>
+      <li><strong>The AI-agent relay, only if you connect an AI agent through it.</strong> AI-agent access is off by default. When you switch it on in the Mac App Store build, or switch on remote access in another build, the application opens an outbound connection to a relay the Supplier runs on Cloudflare, which passes messages between your AI agent and the application. Those messages can include the shipping data the agent asks for. The relay keeps no copy of them and never receives your EasyPost API keys.</li>
+      <li><strong>The mobile pairing service, only if you pair Easy-Post Mobile Companion.</strong> What pairing sends and stores is set out in the <a href="mobile-privacy.html">mobile privacy policy</a>.</li>
     </ul>
 
     <h2>Licence activation</h2>
@@ -102,6 +105,7 @@
     <p>Paddle passes the Supplier the purchaser's email address and the order reference, which are used to generate and send the licence key. Paddle's handling of personal data is governed by its own <a href="https://www.paddle.com/legal/privacy">privacy notice</a>.</p>
     <p>The licence key email is delivered through <strong>Resend</strong>, an email delivery provider, which processes the recipient address for that purpose alone.</p>
     <p>Purchaser email addresses and order references are retained for as long as necessary to support the licence and to meet accounting obligations. They are never sold, rented or used for marketing.</p>
+    <p><strong>Buying through an app store.</strong> The Microsoft Store and Mac App Store builds, and Easy-Post for Tablets on Google Play, are unlocked by an in-app purchase from Microsoft, Apple or Google. The store takes the payment under its own privacy policy and tells the application only whether the purchase is valid. The Supplier receives no payment details and no email address from those purchases, and no licence key is issued.</p>
 
     <h2>This website</h2>
     <p>These pages set no cookies until you choose to allow them, and there are no visitor accounts.</p>
