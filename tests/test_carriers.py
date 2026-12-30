@@ -257,3 +257,57 @@ def test_accounts_whose_type_does_not_match_are_recovered_by_their_label():
         codes = C.enabled_carrier_codes()
 
     assert {"evri", "dhlecommercesolutions", "dhlexpress"}.issubset(codes)
+
+
+def test_account_id_for_carrier_matches_royalmailv3_type_spelling():
+    """A batch names RoyalMailV3; the account type is RoyalMailV3Account."""
+    with patch("app.services.carriers.client_manager", _account_manager([
+        {"id": "ca_usps", "type": "UspsAccount", "readable": "USPS"},
+        {"id": "ca_rm", "type": "RoyalMailV3Account", "readable": "Royal Mail V3"},
+    ])):
+        assert C.account_id_for_carrier("RoyalMailV3") == "ca_rm"
+        assert C.account_id_for_carrier("royalmailv3") == "ca_rm"
+
+
+def test_account_id_for_carrier_matches_evri_by_label():
+    with patch("app.services.carriers.client_manager", _manager([
+        {"name": "evri", "human_readable": "Evri", "service_levels": []},
+    ])):
+        C.list_service_levels()
+    with patch("app.services.carriers.client_manager", _account_manager([
+        {"id": "ca_evri", "type": "HermesAccount", "readable": "Evri"},
+    ])):
+        assert C.account_id_for_carrier("evri") == "ca_evri"
+
+
+def test_account_id_for_carrier_matches_fedex_default_type():
+    with patch("app.services.carriers.client_manager", _account_manager([
+        {"id": "ca_fdx", "type": "FedExDefaultAccount", "readable": "FedEx Default"},
+    ])):
+        assert C.account_id_for_carrier("fedex") == "ca_fdx"
+        assert C.account_id_for_carrier("FedEx") == "ca_fdx"
+
+
+def test_account_id_for_carrier_does_not_confuse_royalmail_with_v3():
+    with patch("app.services.carriers.client_manager", _account_manager([
+        {"id": "ca_old", "type": "RoyalMailAccount", "readable": "Royal Mail"},
+        {"id": "ca_v3", "type": "RoyalMailV3Account", "readable": "Royal Mail V3"},
+    ])):
+        assert C.account_id_for_carrier("royalmailv3") == "ca_v3"
+        assert C.account_id_for_carrier("royalmail") == "ca_old"
+
+
+def test_account_id_for_carrier_picks_one_when_several_match():
+    """Unrated purchase allows exactly one id. First by id, not list order."""
+    with patch("app.services.carriers.client_manager", _account_manager([
+        {"id": "ca_b", "type": "RoyalMailV3Account", "readable": "Royal Mail V3"},
+        {"id": "ca_a", "type": "RoyalMailV3Account", "readable": "Royal Mail V3"},
+    ])):
+        assert C.account_id_for_carrier("RoyalMailV3") == "ca_a"
+
+
+def test_account_id_for_carrier_unknown_in_test_mode_is_none():
+    manager = Mock()
+    manager.get_client.return_value.carrier_account.all.side_effect = RuntimeError("Forbidden")
+    with patch("app.services.carriers.client_manager", manager):
+        assert C.account_id_for_carrier("RoyalMailV3") is None

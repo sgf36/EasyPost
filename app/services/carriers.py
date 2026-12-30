@@ -461,6 +461,75 @@ def enabled_carrier_codes() -> Optional[set[str]]:
     return codes or None
 
 
+def _account_codes(account: CarrierAccountRef) -> set[str]:
+    """Every spelling this account might be known by, for matching a carrier.
+
+    Same two routes as :func:`enabled_carrier_codes`: the type stripped of
+    ``Account``, plus the metadata code whose human_readable matches the
+    account's readable label (HermesAccount → evri). A trailing ``default``
+    on the type code is also recorded without it, so FedExDefaultAccount
+    still matches the carrier ``fedex``. Prefix matching is deliberately
+    not used: ``royalmail`` and ``royalmailv3`` are different carriers.
+    """
+    codes = {account.carrier_code}
+    if account.carrier_code.endswith("default") and len(account.carrier_code) > len("default"):
+        codes.add(account.carrier_code[: -len("default")])
+    if account.readable:
+        by_label = {
+            (v or "").casefold(): k for k, v in _carrier_name_map().items() if v
+        }
+        matched = by_label.get(account.readable.casefold())
+        if matched:
+            codes.add(matched)
+        codes.add(account.readable.casefold())
+    return {c for c in codes if c}
+
+
+def account_id_for_carrier(
+    carrier: str,
+    accounts: Optional[list[CarrierAccountRef]] = None,
+) -> Optional[str]:
+    """The one CarrierAccount id an unrated batch shipment must name.
+
+    EasyPost's batch-buy rules require each shipment to carry ``carrier``,
+    ``service``, and a ``carrier_accounts`` array with the single account
+    for that service. Naming carrier and service without that id is treated
+    as a purchase without rating: sending none is the same as sending every
+    account on the user, which production then refuses with "Only one
+    carrier_account_id can be supplied when purchasing a shipment without
+    rating."
+
+    Returns None when the accounts list is unknown (a test key) or no enabled
+    account matches this carrier. Several matches: prefer an exact type-code
+    hit, then the first id, stably.
+    """
+    if not carrier:
+        return None
+    if accounts is None:
+        accounts = list_carrier_accounts()
+    if accounts is None:
+        return None
+    hits = [
+        account
+        for account in accounts
+        if account.id
+        and any(carrier_matches(code, carrier) for code in _account_codes(account))
+    ]
+    if not hits:
+        return None
+    exact = [account for account in hits if carrier_matches(account.carrier_code, carrier)]
+    chosen = exact or hits
+    chosen.sort(key=lambda a: a.id)
+    if len(chosen) > 1:
+        logger.warning(
+            "Multiple EasyPost accounts for %s (%s); using %s",
+            carrier,
+            ", ".join(a.id for a in chosen),
+            chosen[0].id,
+        )
+    return chosen[0].id
+
+
 # ---------------------------------------------------------------------------
 # Matching a carrier: the one place it happens
 # ---------------------------------------------------------------------------

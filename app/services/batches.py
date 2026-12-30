@@ -22,9 +22,12 @@ from app.core.customs import build_customs_info, currency_for, customs_item, is_
 from app.core.db import db_cursor
 from app.i18n import tr
 from app.services.carriers import (
+    account_id_for_carrier,
     all_carrier_codes,
     carrier_display_name,
     carrier_is_known,
+    carrier_matches,
+    list_carrier_accounts,
     service_levels_for_carrier,
     service_requires_signature,
 )
@@ -610,6 +613,7 @@ def _row_to_shipment_params(
     insurance: Optional[str] = None,
     from_country: Optional[str] = None,
     declaration: Optional[dict] = None,
+    resolve_carrier_account: bool = True,
 ) -> dict:
     f = row.fields
     # A predefined package carries fixed dimensions, so send its code alone and
@@ -682,11 +686,23 @@ def _row_to_shipment_params(
         params["carrier"] = effective_carrier
     if effective_service:
         params["service"] = effective_service
-    # Documented alongside carrier/service. EasyPost accepted a batch without it
-    # in testing, but a stale or wrong id is a hard error rather than a silent
-    # skip, so it is sent only when known.
-    if carrier_account_id:
-        params["carrier_accounts"] = [carrier_account_id]
+    # EasyPost batch-buy criteria: each shipment needs carrier, service, and
+    # a carrier_accounts array with the single account for that service.
+    # Naming carrier + service without that id is a purchase without rating.
+    # Omitting the id lets EasyPost attach every account on the user, which
+    # production then refuses ("Only one carrier_account_id can be supplied
+    # when purchasing a shipment without rating") — live, 30 Dec 2026.
+    # Resolve from the named carrier when the caller did not pass an id.
+    account_id = carrier_account_id
+    if (
+        resolve_carrier_account
+        and not account_id
+        and effective_carrier
+        and effective_service
+    ):
+        account_id = account_id_for_carrier(effective_carrier)
+    if account_id:
+        params["carrier_accounts"] = [account_id]
     if insurance:
         params["insurance"] = insurance
 
@@ -789,21 +805,66 @@ def create_batch(
         if not declaration:
             raise ValueError("missing_customs_declaration")
 
-    client = client_manager.get_client()
-    shipments = [
-        _row_to_shipment_params(
+    # One accounts fetch for the whole file. list_carrier_accounts() is a
+    # production-only endpoint; a test key returns None and the id is omitted,
+    # which is what test-mode batch create has always done.
+    accounts = list_carrier_accounts()
+    if client_manager.is_production() and accounts is None:
+        raise ValueError(
+            "Could not list EasyPost carrier accounts. A production batch "
+            "needs exactly one carrier account on each shipment."
+        )
+
+    resolved: dict[str, Optional[str]] = {}
+
+    def _account_for_row(row: BatchRow) -> Optional[str]:
+        row_carrier = (row.fields.get("carrier") or "").strip()
+        effective = row_carrier or carrier
+        # A caller-supplied id belongs to the batch-level carrier. A mixed
+        # spreadsheet names its own carrier per row, so those rows look up
+        # their own account rather than inheriting the batch default's.
+        if (
+            carrier_account_id
+            and carrier
+            and effective
+            and carrier_matches(effective, carrier)
+        ):
+            return carrier_account_id
+        if not effective:
+            return None
+        key = effective.casefold()
+        if key not in resolved:
+            resolved[key] = account_id_for_carrier(effective, accounts=accounts)
+        return resolved[key]
+
+    shipments = []
+    for r in valid_rows:
+        account_id = _account_for_row(r)
+        params = _row_to_shipment_params(
             r,
             from_address_id,
             carrier=carrier,
             service=service,
-            carrier_account_id=carrier_account_id,
+            carrier_account_id=account_id,
             delivery_confirmation=delivery_confirmation,
             insurance=insurance,
             from_country=from_country,
             declaration=declaration,
+            resolve_carrier_account=False,
         )
-        for r in valid_rows
-    ]
+        if (
+            client_manager.is_production()
+            and params.get("carrier")
+            and params.get("service")
+            and not params.get("carrier_accounts")
+        ):
+            raise ValueError(
+                "No EasyPost carrier account found for "
+                f"{params['carrier']}. A production batch needs exactly one "
+                "carrier account on each shipment."
+            )
+        shipments.append(params)
+    client = client_manager.get_client()
     return client.batch.create(shipments=shipments)
 
 
