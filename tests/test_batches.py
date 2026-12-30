@@ -1,3 +1,5 @@
+from unittest.mock import Mock, patch
+
 from openpyxl import load_workbook
 
 from app.services.batches import (
@@ -160,6 +162,96 @@ def test_carrier_and_service_are_top_level_not_in_options():
     assert params["options"]["delivery_confirmation"] == "SIGNATURE"
     assert "carrier" not in params["options"]
     assert "service" not in params["options"]
+
+
+def test_unrated_batch_row_fills_one_carrier_account_id():
+    """Live 30 Dec 2026: omitting carrier_accounts made EasyPost attach every
+    account on the user, then refuse create with 'Only one carrier_account_id
+    can be supplied when purchasing a shipment without rating.'"""
+    with patch(
+        "app.services.batches.account_id_for_carrier",
+        return_value="ca_royalmailv3",
+    ):
+        params = _row_to_shipment_params(
+            _gb_row(), "adr_uk",
+            carrier="RoyalMailV3", service="RoyalMail2ndClass",
+        )
+    assert params["carrier_accounts"] == ["ca_royalmailv3"]
+
+
+def test_explicit_carrier_account_id_is_not_replaced_by_lookup():
+    with patch(
+        "app.services.batches.account_id_for_carrier",
+        return_value="ca_other",
+    ) as lookup:
+        params = _row_to_shipment_params(
+            _gb_row(), "adr_uk",
+            carrier="RoyalMailV3", service="RoyalMail2ndClass",
+            carrier_account_id="ca_explicit",
+        )
+    assert params["carrier_accounts"] == ["ca_explicit"]
+    lookup.assert_not_called()
+
+
+def test_unrated_batch_omits_carrier_accounts_when_lookup_unknown():
+    """Test keys cannot list accounts. Omit rather than guess, same as before."""
+    with patch("app.services.batches.account_id_for_carrier", return_value=None):
+        params = _row_to_shipment_params(
+            _gb_row(), "adr_uk",
+            carrier="RoyalMailV3", service="RoyalMail2ndClass",
+        )
+    assert "carrier_accounts" not in params
+
+
+def test_create_batch_pins_one_account_per_row_carrier():
+    """A mixed file must not stamp one batch-level account onto every row."""
+    from app.services.batches import create_batch
+    from app.services.carriers import CarrierAccountRef
+
+    rm = _gb_row(carrier="RoyalMailV3", service="RoyalMail2ndClass")
+    dhl = _gb_row(
+        carrier="DHLExpress", service="ExpressWorldwide",
+        to_city="Augsburg", to_zip="86150", to_country="DE",
+        customs_description="Cards", customs_value="5.00",
+        customs_origin_country="GB",
+    )
+    client = Mock()
+    client.batch.create.return_value = Mock(id="batch_1")
+    accounts = [
+        CarrierAccountRef(id="ca_rm", type="RoyalMailV3Account", readable="Royal Mail V3"),
+        CarrierAccountRef(id="ca_dhl", type="DhlExpressAccount", readable="DHL Express"),
+    ]
+    with patch("app.services.batches.client_manager") as manager, \
+            patch("app.services.batches.list_carrier_accounts", return_value=accounts), \
+            patch("app.services.batches.account_id_for_carrier", side_effect=lambda carrier, accounts=None: {
+                "royalmailv3": "ca_rm", "dhlexpress": "ca_dhl",
+            }.get(carrier.casefold())):
+        manager.get_client.return_value = client
+        manager.is_production.return_value = True
+        create_batch(
+            "adr_uk", [rm, dhl],
+            from_country="GB",
+            declaration={"customs_signer": "S Fields", "contents_type": "merchandise"},
+        )
+    sent = client.batch.create.call_args.kwargs["shipments"]
+    assert sent[0]["carrier_accounts"] == ["ca_rm"]
+    assert sent[1]["carrier_accounts"] == ["ca_dhl"]
+
+
+def test_create_batch_fails_in_production_when_account_unresolved():
+    from app.services.batches import create_batch
+
+    row = _gb_row(carrier="RoyalMailV3", service="RoyalMail2ndClass")
+    with patch("app.services.batches.client_manager") as manager, \
+            patch("app.services.batches.list_carrier_accounts", return_value=[]), \
+            patch("app.services.batches.account_id_for_carrier", return_value=None):
+        manager.is_production.return_value = True
+        try:
+            create_batch("adr_uk", [row], carrier="RoyalMailV3", service="RoyalMail2ndClass")
+            assert False, "expected ValueError when production cannot pin an account"
+        except ValueError as exc:
+            assert "carrier account" in str(exc).lower()
+    manager.get_client.assert_not_called()
 
 
 def test_absent_carrier_service_are_omitted_not_null():
